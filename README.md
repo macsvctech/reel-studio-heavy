@@ -1,54 +1,56 @@
-# Remotion video
+# reel-studio-heavy
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Vertical reel studio for **1080x1920 @ 30fps** edits: Remotion compositions, HyperFrames scenes,
+a Modal-hosted cloud GPU pipeline, locked brand kits and a taste library of proven editing recipes.
 
-Welcome to your Remotion project!
+This repository is the **source** of the studio. Raw recordings, rendered outputs and local
+runtimes are intentionally kept out of git.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/` | Remotion compositions, shared components, brand-locked motion |
+| `brand/` | Personal brand kit (`BRAND.md`, theme, grade) and `brand/clients/<client>/` kits |
+| `hyperframes/` | HyperFrames scenes and `rve-templates/` |
+| `heavy-stack-cloud-only/` | Modal cloud GPU pipeline (`cloud_session.py`, skills, templates) |
+| `scripts/` | Transcribe, asset fetch, storyboards, git sync helpers |
+| `taste-vault/` | Taste library books, playbooks and reference index |
+| `.agents/skills/` | Shared agent skill definitions (remotion-reel) |
+
+## Not tracked (on purpose)
+
+- `.env` and any `.env.*` (secrets live only on this machine)
+- `public/recordings/`, `public/hyperframes/`, `public/gen-clips/` — raw inputs and renders
+- `out/`, `hyperframes/**/renders/`, `staging/` — build output and scratch
+- `public/music pack/`, `public/sound pack/` — junctions into `reel-studio-v2`
+- `node_modules/`, `.venv/` — local runtimes (junctioned / thin)
+
+The `pre-commit` hook refuses `.env` and any file larger than 50 MB, because GitHub rejects
+blobs over 100 MB and this is a public repository.
 
 ## Commands
 
-**Install Dependencies**
-
 ```console
-npm i --loglevel=error
+npm run dev        # Remotion studio
+npm run build      # bundle
+npm run sync       # pull --rebase + push right now
 ```
 
-**Start Preview**
+## Git sync
 
-```console
-npm run dev
+Commits are pushed automatically by `.git/hooks` → `scripts/git-hooks/post-commit`, and a
+Windows Scheduled Task (`ReelStudioGitSync`) pulls remote changes every 15 minutes and retries
+any failed push.
+
+Authentication uses `scripts/git-credential-gh.ps1`, which reads the token already stored by
+Git Credential Manager from the Windows Credential Manager at runtime. No token is written to
+disk and no credential prompt can block a background sync.
+
+Re-create the whole setup on a fresh clone:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-git-sync.ps1
 ```
 
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Sync activity is logged to `%LOCALAPPDATA%\ReelStudioGitSync\sync.log`.
