@@ -40,6 +40,7 @@
     "studio": "node scripts/studio-server.mjs",
     "creator:storyboard": "node scripts/build-creator-storyboard.mjs",
     "check-setup": "node scripts/check-setup.mjs",
+    "sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/git-sync.ps1",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
