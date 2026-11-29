@@ -1,0 +1,754 @@
+{
+  "fps": 30,
+  "proofFrame": 309,
+  "music": {
+    "from": 1178,
+    "to": 1274
+  },
+  "beats": [
+    {
+      "id": "01",
+      "aim": {
+        "x": 41,
+        "y": 50
+      },
+      "title": "Which one would you stop watching?",
+      "note": "First word immediately. A short stepped punch-in and a still from the real demo, not a replacement for the sound comparison.",
+      "checks": [
+        4,
+        28
+      ],
+      "sourceFrame": 655,
+      "from": 0,
+      "to": 55,
+      "captions": [
+        {
+          "from": 0,
+          "to": 13,
+          "words": [
+            "Which",
+            "one",
+            "would"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 40,
+          "words": [
+            "you",
+            "stop",
+            "watching"
+          ]
+        },
+        {
+          "from": 40,
+          "to": 55,
+          "words": [
+            "first?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "preservePicture": true,
+      "title": "Hear the original A/B",
+      "note": "Both original clips retain their picture, native audio levels and source transition. No score or added effects under either.",
+      "checks": [
+        60,
+        165,
+        166,
+        174,
+        232
+      ],
+      "sourceFrame": 162,
+      "from": 55,
+      "to": 249,
+      "compare": 110,
+      "captions": [
+        {
+          "from": 1,
+          "to": 31,
+          "words": [
+            "This",
+            "is",
+            "a"
+          ]
+        },
+        {
+          "from": 31,
+          "to": 65,
+          "words": [
+            "clip",
+            "that",
+            "I"
+          ]
+        },
+        {
+          "from": 65,
+          "to": 116,
+          "words": [
+            "am",
+            "recording."
+          ]
+        },
+        {
+          "from": 116,
+          "to": 142,
+          "words": [
+            "This",
+            "is",
+            "a"
+          ]
+        },
+        {
+          "from": 142,
+          "to": 170,
+          "words": [
+            "clip",
+            "that",
+            "I'm"
+          ]
+        },
+        {
+          "from": 170,
+          "to": 194,
+          "words": [
+            "recording."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "aim": {
+        "x": 47,
+        "y": 50
+      },
+      "title": "Don’t make the viewer turn you up",
+      "note": "The real quiet-voice and loud-music example plays as recorded. The turn to “that’s your fault” stays on the face.",
+      "checks": [
+        329,
+        412,
+        468,
+        543,
+        702,
+        789
+      ],
+      "sourceFrame": 8611,
+      "from": 249,
+      "to": 811,
+      "edits": [
+        81,
+        163,
+        252,
+        342,
+        453
+      ],
+      "captions": [
+        {
+          "from": 0,
+          "to": 16,
+          "words": [
+            "Your",
+            "mic",
+            "is"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 36,
+          "words": [
+            "a",
+            "bit",
+            "low"
+          ]
+        },
+        {
+          "from": 36,
+          "to": 81,
+          "words": [
+            "so",
+            "the",
+            "viewer"
+          ]
+        },
+        {
+          "from": 81,
+          "to": 109,
+          "words": [
+            "turns",
+            "their",
+            "volume"
+          ]
+        },
+        {
+          "from": 109,
+          "to": 132,
+          "words": [
+            "up",
+            "to",
+            "hear"
+          ]
+        },
+        {
+          "from": 132,
+          "to": 147,
+          "words": [
+            "you",
+            "just",
+            "a"
+          ]
+        },
+        {
+          "from": 147,
+          "to": 163,
+          "words": [
+            "little",
+            "bit."
+          ]
+        },
+        {
+          "from": 163,
+          "to": 191,
+          "words": [
+            "Then",
+            "the",
+            "music"
+          ]
+        },
+        {
+          "from": 191,
+          "to": 252,
+          "words": [
+            "comes",
+            "in."
+          ]
+        },
+        {
+          "from": 252,
+          "to": 311,
+          "words": [
+            "See",
+            "distortion."
+          ]
+        },
+        {
+          "from": 311,
+          "to": 332,
+          "words": [
+            "Mix",
+            "far",
+            "louder"
+          ]
+        },
+        {
+          "from": 332,
+          "to": 353,
+          "words": [
+            "than",
+            "your",
+            "voice"
+          ]
+        },
+        {
+          "from": 353,
+          "to": 369,
+          "words": [
+            "and",
+            "it",
+            "just"
+          ]
+        },
+        {
+          "from": 369,
+          "to": 420,
+          "words": [
+            "basically",
+            "blows",
+            "up"
+          ]
+        },
+        {
+          "from": 420,
+          "to": 453,
+          "words": [
+            "their",
+            "brain."
+          ]
+        },
+        {
+          "from": 453,
+          "to": 479,
+          "words": [
+            "You",
+            "made",
+            "them"
+          ]
+        },
+        {
+          "from": 479,
+          "to": 500,
+          "words": [
+            "do",
+            "the",
+            "work"
+          ]
+        },
+        {
+          "from": 500,
+          "to": 521,
+          "words": [
+            "of",
+            "turning",
+            "you"
+          ]
+        },
+        {
+          "from": 521,
+          "to": 530,
+          "words": [
+            "up."
+          ]
+        },
+        {
+          "from": 530,
+          "to": 562,
+          "words": [
+            "That's",
+            "your",
+            "fault."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "aim": {
+        "x": 48,
+        "y": 50
+      },
+      "title": "No camera fixes that",
+      "note": "Stay on Vic for the sharpest line. No overlay and no score.",
+      "sourceFrame": 6923,
+      "from": 811,
+      "to": 980,
+      "edits": [
+        94
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 29,
+          "words": [
+            "Bad",
+            "audio",
+            "makes"
+          ]
+        },
+        {
+          "from": 29,
+          "to": 51,
+          "words": [
+            "you",
+            "sound",
+            "like"
+          ]
+        },
+        {
+          "from": 51,
+          "to": 71,
+          "words": [
+            "you",
+            "know",
+            "less"
+          ]
+        },
+        {
+          "from": 71,
+          "to": 94,
+          "words": [
+            "than",
+            "you",
+            "do,"
+          ]
+        },
+        {
+          "from": 94,
+          "to": 140,
+          "words": [
+            "and",
+            "no",
+            "camera"
+          ]
+        },
+        {
+          "from": 140,
+          "to": 169,
+          "words": [
+            "fixes",
+            "that."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "aim": {
+        "x": 44,
+        "y": 50
+      },
+      "title": "Put the camera upgrade on hold",
+      "note": "The baked-in title is shown wide so its words aren’t cut off. Then keep both qualifiers: a small channel and a small budget. The low bed drops before “on hold.”",
+      "checks": [
+        995,
+        1040,
+        1066,
+        1176,
+        1290
+      ],
+      "sourceFrame": 11228,
+      "from": 980,
+      "to": 1334,
+      "inset": [
+        15,
+        85
+      ],
+      "edits": [
+        198,
+        284
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 19,
+          "words": [
+            "My",
+            "verdict"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 45,
+          "words": [
+            "for",
+            "a",
+            "small"
+          ]
+        },
+        {
+          "from": 45,
+          "to": 73,
+          "words": [
+            "channel,"
+          ]
+        },
+        {
+          "from": 73,
+          "to": 90,
+          "words": [
+            "audio",
+            "matters"
+          ]
+        },
+        {
+          "from": 90,
+          "to": 126,
+          "words": [
+            "more",
+            "than",
+            "video"
+          ]
+        },
+        {
+          "from": 126,
+          "to": 173,
+          "words": [
+            "almost",
+            "every",
+            "single"
+          ]
+        },
+        {
+          "from": 173,
+          "to": 198,
+          "words": [
+            "time."
+          ]
+        },
+        {
+          "from": 198,
+          "to": 210,
+          "words": [
+            "If",
+            "you've",
+            "got"
+          ]
+        },
+        {
+          "from": 210,
+          "to": 233,
+          "words": [
+            "a",
+            "small",
+            "channel"
+          ]
+        },
+        {
+          "from": 233,
+          "to": 250,
+          "words": [
+            "and",
+            "a",
+            "small"
+          ]
+        },
+        {
+          "from": 250,
+          "to": 273,
+          "words": [
+            "budget",
+            "put",
+            "the"
+          ]
+        },
+        {
+          "from": 273,
+          "to": 300,
+          "words": [
+            "camera",
+            "upgrade",
+            "on"
+          ]
+        },
+        {
+          "from": 300,
+          "to": 326,
+          "words": [
+            "hold",
+            "and",
+            "fix"
+          ]
+        },
+        {
+          "from": 326,
+          "to": 354,
+          "words": [
+            "your",
+            "sound",
+            "first"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "aim": {
+        "x": 40,
+        "y": 50
+      },
+      "title": "Mic closer. Quiet room. Soften the echo.",
+      "note": "Let his actual mic-distance gesture carry the point. One stepped reframe into the quiet-room tip.",
+      "sourceFrame": 11907,
+      "from": 1334,
+      "to": 1547,
+      "edits": [
+        113
+      ],
+      "captions": [
+        {
+          "from": 1,
+          "to": 24,
+          "words": [
+            "get",
+            "the",
+            "mic"
+          ]
+        },
+        {
+          "from": 24,
+          "to": 38,
+          "words": [
+            "kind",
+            "of",
+            "close"
+          ]
+        },
+        {
+          "from": 38,
+          "to": 53,
+          "words": [
+            "to",
+            "your",
+            "mouth"
+          ]
+        },
+        {
+          "from": 53,
+          "to": 82,
+          "words": [
+            "your",
+            "voice",
+            "comes"
+          ]
+        },
+        {
+          "from": 82,
+          "to": 101,
+          "words": [
+            "from",
+            "here",
+            "not"
+          ]
+        },
+        {
+          "from": 101,
+          "to": 132,
+          "words": [
+            "here",
+            "pick",
+            "the"
+          ]
+        },
+        {
+          "from": 132,
+          "to": 148,
+          "words": [
+            "quietest",
+            "room",
+            "you've"
+          ]
+        },
+        {
+          "from": 148,
+          "to": 164,
+          "words": [
+            "got",
+            "put",
+            "something"
+          ]
+        },
+        {
+          "from": 164,
+          "to": 188,
+          "words": [
+            "soft",
+            "in",
+            "it"
+          ]
+        },
+        {
+          "from": 188,
+          "to": 213,
+          "words": [
+            "if",
+            "it",
+            "echoes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "aim": {
+        "x": 43,
+        "y": 50
+      },
+      "title": "Try the eyes-closed test",
+      "note": "Picture drops to deep pine on “closed”; the voice and captions stay. Face returns on “then” and holds through the final question.",
+      "checks": [
+        1600,
+        1610,
+        1628,
+        1755
+      ],
+      "sourceFrame": 13074,
+      "from": 1547,
+      "to": 1764,
+      "drops": [
+        52,
+        79
+      ],
+      "edits": [
+        147
+      ],
+      "captions": [
+        {
+          "from": 0,
+          "to": 22,
+          "words": [
+            "Play",
+            "your",
+            "last"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 39,
+          "words": [
+            "video",
+            "with",
+            "your"
+          ]
+        },
+        {
+          "from": 39,
+          "to": 52,
+          "words": [
+            "eyes"
+          ]
+        },
+        {
+          "from": 52,
+          "to": 79,
+          "words": [
+            "closed,"
+          ]
+        },
+        {
+          "from": 79,
+          "to": 104,
+          "words": [
+            "then",
+            "watch",
+            "it"
+          ]
+        },
+        {
+          "from": 104,
+          "to": 125,
+          "words": [
+            "with",
+            "the",
+            "sound"
+          ]
+        },
+        {
+          "from": 125,
+          "to": 147,
+          "words": [
+            "off."
+          ]
+        },
+        {
+          "from": 147,
+          "to": 177,
+          "words": [
+            "Notice",
+            "which",
+            "one"
+          ]
+        },
+        {
+          "from": 177,
+          "to": 217,
+          "words": [
+            "you",
+            "can't",
+            "stand?"
+          ]
+        }
+      ]
+    }
+  ]
+}

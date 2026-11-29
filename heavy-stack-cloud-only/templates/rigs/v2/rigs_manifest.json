@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "worker": {
+    "provider": "modal",
+    "blender": "4.5.3",
+    "engine": "Cycles",
+    "compute": "OptiX only",
+    "default_gpu_order": ["RTX-PRO-6000", "L40S"],
+    "hdri_root": "/weights/studio-hdri",
+    "scoped_output": "out/studio-rigs/<job>/<rig>/"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "view_transform": "AgX",
+    "look": "AgX - High Contrast",
+    "film_transparent": true,
+    "motion_blur_shutter_frames": 0.5,
+    "animation_frames": 90,
+    "animation_samples": 128,
+    "allowed_plate_containers": ["mov_prores_4444", "webm_vp9_rgba"],
+    "forbidden_plate_containers": ["mp4_h264_opaque"]
+  },
+  "qc_protocol": {
+    "samples": 64,
+    "hero_frame": 45,
+    "safe_band_y": [285, 1635],
+    "max_passes": 3
+  },
+  "lookdev": {
+    "camera": {"lens_mm": 95, "aperture_f_stop": 2.4, "tracking": "frame center", "dof_target": "hero lettering"},
+    "world": {"source": "Poly Haven CC0", "exr_pixels": [2048, 1024], "strength_range": [0.25, 0.4], "packed": true},
+    "lights": ["aimed warm AREA key", "aimed cool AREA rim"],
+    "geometry": {"applied_scale": true, "smooth_shading": true, "bevel_segments": 6, "mesh_text": true},
+    "glass": {"ior": 1.45, "roughness": 0.13}
+  },
+  "rigs": [
+    {
+      "id": "glass_stat_card",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/glass_stat_card.blend",
+      "hdri": "studio_small_09_2k.exr",
+      "world_strength": 0.32,
+      "materials": ["FrostedOpticalGlass", "BrushedDarkAnodizedMetal", "SoftEmissionParchment", "SoftEmissionBrassMark"],
+      "params": {
+        "metric": "94%",
+        "label": "CLEAN RETENTION"
+      }
+    },
+    {
+      "id": "editorial_3d_callout",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/editorial_3d_callout.blend",
+      "hdri": "studio_small_03_2k.exr",
+      "world_strength": 0.28,
+      "materials": ["FrostedOpticalGlass", "BrushedDarkAnodizedMetal", "SoftEmissionParchment", "SoftEmissionBrassMark"],
+      "params": {
+        "title": "THE REAL SHIFT",
+        "subtitle": "01 / STUDIO PROOF"
+      }
+    },
+    {
+      "id": "luxury_spatial_title",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/luxury_spatial_title.blend",
+      "hdri": "studio_small_08_2k.exr",
+      "world_strength": 0.36,
+      "materials": ["BrushedDarkAnodizedMetal", "SoftEmissionParchment", "SoftEmissionBrassMark"],
+      "params": {
+        "eyebrow": "REEL STUDIO",
+        "title": "BUILT IN SILENCE"
+      }
+    }
+  ]
+}

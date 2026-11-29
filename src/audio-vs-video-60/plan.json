@@ -1,0 +1,18 @@
+{
+  "title": "The Listening Seat",
+  "fps": 30,
+  "sourceFrames": 1463,
+  "totalFrames": 1800,
+  "demo": {"excerptFrom": 1192, "excerptTo": 1279, "framesPerPass": 117},
+  "insert": {"from": 876, "to": 950},
+  "depth": {"from": 1147, "to": 1268},
+  "beats": [
+    {"id":"01","from":0,"to":190,"title":"Hear it before you see it","said":"Your ears are quicker than your eyes.","visual":"Keep the baked-in diagram clear. One quiet promise, Same line. Two mixes., lives in the separate top band.","sound":"Natural narration; no volume trick.","tools":"Locked BrandCaption and BrandWatermark"},
+    {"id":"02","from":190,"to":457,"title":"The alarm you cannot switch off","said":"You can close your eyes, but you can’t close your ears.","visual":"A spare timing strip on the cut. Keep the expression clear and reserve the chair reveal.","sound":"Original delivery at 1×.","tools":"Brand-restyled RVE motion"},
+    {"id":"03","from":457,"to":734,"title":"Why a sudden sound makes us flinch","said":"A sudden loud noise is supposed to make you flinch.","visual":"The voice leads. One peripheral motion cue lands on flinch; no reenactment and no fabricated timing data.","sound":"No jump scare or simulated clipping.","tools":"HyperFrames RVE callout study; editable captions"},
+    {"id":"04","from":734,"to":1023,"title":"The seat recoils","said":"The viewer flinches and the easiest way to make it stop is just go… I’m scrolling away.","visual":"A small brass/velvet edge moves in real 3D behind the shoulder on f888. Face and foreground stay in front.","sound":"Dry narration. The movement, not a loud effect, carries the flinch.","tools":"SAM 2.1 or SAM 3 + BEN2 matte; Cycles OptiX RGBA; AgX"},
+    {"id":"05","from":1023,"to":1463,"title":"The room makes you work","said":"When the sound is muddy or echoey your brain has to work harder to pull the words out.","visual":"Real shot-local depth controls far-room defocus and a light shaft on muddy/echoey. Return to clean face before the last line.","sound":"Unchanged narration; the echo waits for the labelled test.","tools":"Video Depth Anything + foreground and mic protection"},
+    {"id":"06","from":1463,"to":1697,"title":"Same chair. Same line. Different room.","said":"Your brain has to work harder to pull the words out.","visual":"Reveal the 3D listening seat. Repeat the same picture and excerpt twice; only the A/B label and audio change.","sound":"Added echo → source. Loudness matched; no fake audience metrics.","tools":"Cycles reverse shot; measured A/B audio; Remotion"},
+    {"id":"07","from":1697,"to":1800,"title":"One fix worth keeping","said":"Words blur? Move the mic closer.","visual":"One pine/parchment RuleStencil takeaway, then out at 60.000s.","sound":"Dry end. No separate outro.","tools":"Locked v2 RuleStencil"}
+  ]
+}

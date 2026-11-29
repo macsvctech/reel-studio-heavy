@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "id": "sam2_ben2_cutout_fallback",
+    "requires_hf_token": false
+  },
+  "prompt": {
+    "1": {
+      "class_type": "VHS_LoadVideo",
+      "inputs": {
+        "video": "public/recordings/take.mp4",
+        "force_rate": 30,
+        "frame_load_cap": 0
+      }
+    },
+    "2": {
+      "class_type": "SAM2VideoSegmenter",
+      "inputs": {
+        "model": "facebook/sam2.1-hiera-large",
+        "prompt_text": "person foreground speaker",
+        "images": ["1", 0]
+      }
+    },
+    "3": {
+      "class_type": "BEN2HairRefine",
+      "inputs": {
+        "model": "PramaLLC/BEN2",
+        "images": ["1", 0],
+        "coarse_mask": ["2", 0]
+      }
+    },
+    "9": {
+      "class_type": "VHS_VideoCombine",
+      "inputs": {
+        "images": ["3", 0],
+        "frame_rate": 30,
+        "format": "video/webm",
+        "pix_fmt": "yuva420p",
+        "filename_prefix": "mattes/speaker_matte"
+      }
+    }
+  }
+}

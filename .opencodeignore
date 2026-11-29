@@ -1,0 +1,13 @@
+# OpenCode agent context ignore list
+node_modules/
+.venv/
+.git/
+out/
+.env
+heavy-stack-cloud-only/staging/
+*.blend1
+*.exr
+*.hdr
+*.safetensors
+*.ckpt
+*.pth

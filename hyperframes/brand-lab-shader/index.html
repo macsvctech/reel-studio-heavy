@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d1f17;
+        --ink: #f4f1e1;
+        --accent: #d3b277;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }
+      #shader-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="3"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas
+        id="shader-canvas"
+        class="clip"
+        width="1080"
+        height="1920"
+        data-start="0"
+        data-duration="3"
+        data-track-index="0"
+      ></canvas>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("shader-canvas");
+      const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+
+      const vsSource = `#version 300 es
+        in vec2 a_pos;
+        out vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `#version 300 es
+        precision highp float;
+        in vec2 v_uv;
+        out vec4 outColor;
+        uniform float u_time;
+        uniform float u_progress;
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 5; i++) {
+            v += a * noise(p);
+            p = rot * p * 2.04 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+          vec2 aspectUv = vec2(uv.x, (uv.y - 0.5) * (1920.0 / 1080.0) + 0.5);
+
+          // Domain-warped organic ink-and-gold field
+          vec2 q = vec2(
+            fbm(aspectUv * 2.6 + vec2(0.0, u_time * 0.22)),
+            fbm(aspectUv * 2.6 + vec2(5.2, 1.3 - u_time * 0.18))
+          );
+          float f = fbm(aspectUv * 3.1 + 2.4 * q + vec2(u_time * 0.12));
+
+          // Diagonal editorial sweep driven by u_progress (0 -> 1)
+          float sweep = (uv.y * 0.65 + uv.x * 0.35);
+          float threshold = mix(-0.35, 1.35, u_progress);
+          float field = sweep + (f - 0.5) * 0.52;
+
+          // Scene A: Deep Forest (#0d1f17) with subtle architectural sage lines
+          vec3 pineA = vec3(0.051, 0.122, 0.090); // #0d1f17
+          vec3 pineB = vec3(0.086, 0.227, 0.165); // #163a2a
+          float gridA = smoothstep(0.985, 1.0, max(sin(aspectUv.x * 38.0), sin(aspectUv.y * 38.0)));
+          vec3 sceneA = mix(pineA, pineB, f * 0.55) + vec3(0.05, 0.08, 0.06) * gridA;
+
+          // Scene B: Warm Parchment (#f4f1e1) with delicate forest ledger lines
+          vec3 paperA = vec3(0.957, 0.945, 0.882); // #f4f1e1
+          vec3 paperB = vec3(0.918, 0.894, 0.808); // #eae4ce
+          float gridB = smoothstep(0.99, 1.0, abs(sin(aspectUv.y * 55.0)));
+          vec3 sceneB = mix(paperA, paperB, f * 0.45) - vec3(0.06, 0.05, 0.04) * gridB;
+
+          // Transition mask + glowing antique brass rim (#d3b277 -> #e8a365)
+          float edgeDist = threshold - field;
+          float maskB = smoothstep(-0.025, 0.025, edgeDist);
+          float goldRim = exp(-abs(edgeDist) * 28.0) * smoothstep(0.02, 0.15, u_progress) * smoothstep(0.98, 0.82, u_progress);
+          float innerGlow = exp(-abs(edgeDist) * 9.0) * 0.35 * smoothstep(0.02, 0.18, u_progress) * smoothstep(0.98, 0.78, u_progress);
+
+          vec3 brass = vec3(0.827, 0.698, 0.467); // #d3b277
+          vec3 amber = vec3(0.910, 0.639, 0.396); // #e8a365
+
+          vec3 col = mix(sceneA, sceneB, maskB);
+          col = mix(col, mix(brass, amber, q.x), clamp(goldRim * 0.95 + innerGlow * 0.45, 0.0, 1.0));
+
+          // Subtle film grain
+          float grain = (hash(uv * 1080.0 + u_time * 17.0) - 0.5) * 0.028;
+          col += grain;
+
+          outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, "u_time");
+      const uProg = gl.getUniformLocation(prog, "u_progress");
+
+      const state = { t: 0, progress: 0 };
+      function draw() {
+        gl.viewport(0, 0, 1080, 1920);
+        gl.uniform1f(uTime, state.t);
+        gl.uniform1f(uProg, state.progress);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: draw });
+      tl.to(state, { t: 3.0, duration: 3.0, ease: "none" }, 0);
+      tl.to(state, { progress: 1.0, duration: 1.15, ease: "power3.inOut" }, 0.9);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "historyId": "0c4a8d9d-6cc4-400f-aa98-9fc3064c1641",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "7feecb8b64d8e1b03901d1c1057a48be0608be89f20c6e6ac1e497acd43f82dc",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\0c4a8d9d-6cc4-400f-aa98-9fc3064c1641\\blobs\\7f\\7feecb8b64d8e1b03901d1c1057a48be0608be89f20c6e6ac1e497acd43f82dc"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "9b11d66c-4245-4701-a9be-518988a68428",
+      "completedAt": 1795698821423,
+      "output": "C:\\Users\\Anshuman\\Desktop\\reel-studio-v2\\out\\studio\\clips\\hf-05.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

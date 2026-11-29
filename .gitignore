@@ -1,0 +1,55 @@
+# Dependencies and local runtimes
+node_modules
+dist
+build/
+build/**
+.venv/
+venv/
+
+# Secrets — never commit (examples are allowed)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Shared asset packs are junctions into reel-studio-v2; never duplicate them here.
+public/music pack/
+public/sound pack/
+
+# Raw inputs and rendered outputs stay local; source and templates are tracked.
+out
+out/**
+public/recordings/
+public/hyperframes/
+public/gen-clips/**
+!public/gen-clips/.gitkeep
+hyperframes/**/renders/
+staging/
+
+# Cloud Heavy-Stack Quarantine (large binaries, staging scratch, weights, HDRIs)
+heavy-stack-cloud-only/staging/
+*.blend1
+*.exr
+*.hdr
+*.safetensors
+*.ckpt
+*.pth
+
+# Reference intake media (large)
+reference-inbox/*.mp4
+reference-inbox/*.mov
+reference-inbox/*.mkv
+reference-inbox/*.webm
+reference-inbox/*.wav
+reference-inbox/*.mp3
+taste-vault/frames-temp/**
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,126 @@
+version: 1
+project: reel-studio-heavy
+active_provider: "modal"
+
+budget:
+  default_max_pod_minutes: 90
+  modal_timeout_sec: 5400
+  auto_delete_boot_disk: true
+  instance_termination_action: "DELETE"
+
+modal:
+  app_name: "reel-studio-heavy"
+  volume_name: "reel-studio-weights"
+  volume_mount: "/reel-studio-storage"
+  workspace_dir: "/workspace/reel-studio-heavy"
+  default_gpu: "auto" # RTX PRO 6000 first, with L40S as the fallback
+  labs_gpu: "L4"
+  timeout_sec: 5400
+  token_env_var: "CLOUD_STUDIO_TOKEN"
+  ports:
+    brand_lab: 4173
+    storyboard: 4174
+    color_lab: 4175
+    comfyui: 8188
+  gpu_tiers:
+    "RTX-PRO-6000":
+      gpu: "RTX-PRO-6000"
+      vram_gb: 96
+      notes: "Mandated heavy tier (AGENTS.md Heavy-Stack Mandate) for SAM3/BEN2 cutouts, Blender Cycles OPTIX, Video Depth Anything, SeedVR2 4K, and OCIO/ACES grading"
+    "L4":
+      gpu: "L4"
+      vram_gb: 24
+      est_free_hrs_per_month: 37.5
+      notes: "NVIDIA L4 (24 GB VRAM) for interactive labs"
+    "L40S":
+      gpu: "L40S"
+      vram_gb: 48
+      notes: "Heavy-job fallback GPU (48 GB VRAM)"
+
+# === ON HOLD: GCP Compute Engine (keep intact for future use) ===
+gcp:
+  default_gpu: "l4"
+  default_zone: "asia-south1-a"
+  fallback_zones:
+    - "us-central1-a"
+    - "asia-southeast1-a"
+  default_provisioning_model: "SPOT"
+  image_family: "pytorch-latest-gpu"
+  image_project: "deeplearning-platform-release"
+  boot_disk_size_gb: 100
+  boot_disk_type: "pd-ssd"
+  boot_disk_auto_delete: true
+  workspace_dir: "/workspace/reel-studio-heavy"
+  instance_prefix: "reel-studio-heavy"
+  ports:
+    brand_lab: 4173
+    storyboard: 4174
+    color_lab: 4175
+    comfyui: 8188
+  gpu_tiers:
+    "l4":
+      gpu_name: "NVIDIA L4"
+      machine_type: "g2-standard-8"
+      vcpus: 8
+      ram_gb: 32
+      vram_gb: 24
+      notes: "Default NVIDIA L4 (24 GB VRAM) on g2-standard-8; SPOT by default, --on-demand fallback"
+    "l4-highmem":
+      gpu_name: "NVIDIA L4"
+      machine_type: "g2-standard-16"
+      vcpus: 16
+      ram_gb: 64
+      vram_gb: 24
+      notes: "Extra CPU/RAM headroom for heavy multi-model & Remotion renders"
+
+sync:
+  exclude_up:
+    - "node_modules/"
+    - ".git/"
+    - ".venv/"
+    - "heavy-stack-cloud-only/staging/"
+    - "out/brand-lab/clips/"
+    - "*.blend1"
+  download_paths:
+    - "public/audio-clean/"
+    - "public/mattes/"
+    - "public/plates-3d/"
+    - "public/broll-ai/"
+    - "public/recordings/"
+    - "brand/"
+    - "scripts/"
+    - "out/"
+
+cloud_software:
+  node_major: 22
+  blender_version: "5.3.0"
+  blender_fallback_version: "5.2.3"
+  blender_mcp_package: "blender-mcp"
+  comfyui_repo: "https://github.com/comfyanonymous/ComfyUI.git"
+  comfy_agent_kit_repo: "https://github.com/SlavaSexton/ComfyUI-Agent-Kit.git"
+  comfy_workflow_templates_repo: "https://github.com/Comfy-Org/workflow_templates.git"
+  spectral_film_lut_repo: "https://github.com/JanLohse/spectral_film_lut.git"
+  polut_repo: "https://github.com/TomPoczos/PoLUT.git"
+  remotion_cloud_concurrency: 1
+
+models:
+  audio_cleanup: "DeepFilterNet3"
+  stem_separator: "htdemucs_ft"
+  whisperx_model: "large-v3"
+  segmentation_primary: "facebook/sam3"
+  segmentation_fallback: "facebook/sam2.1-hiera-large"
+  hair_matting: "PramaLLC/BEN2"
+  depth_primary: "Video-Depth-Anything-Large"
+  depth_secondary: "Depth-Anything-3"
+  upscaler: "SeedVR2"
+  color_space: "ACES 2.0 / AgX"
+
+render_defaults:
+  width: 1080
+  height: 1920
+  fps: 30
+  instagram_safe_y_min: 285
+  instagram_safe_y_max: 1635
+  blender_qc_samples: 64
+  blender_final_samples: 128
+  max_qc_passes: 3

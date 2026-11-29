@@ -1,0 +1,17 @@
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+**/*.words.json
+**/storyboard*.html
+out/**
+public/**
+staging/**
+node_modules/**
+.venv/**
+**/*.log
+repomix-output*
+build/**
+reference-inbox/*.mp4
+reference-inbox/*.mov
+taste-vault/frames-temp/**
+public/gen-clips/**

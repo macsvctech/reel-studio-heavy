@@ -1,0 +1,22 @@
+#!/bin/sh
+# Safety net for a public repo: refuse secrets and oversized binaries.
+
+if git diff --cached --name-only --diff-filter=ACM | grep -qx '\.env'; then
+  echo "pre-commit: refusing to commit .env (secrets must stay local)." >&2
+  exit 1
+fi
+
+big=$(git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
+  if [ -f "$f" ] && [ "$(wc -c < "$f" 2>/dev/null)" -gt 52428800 ]; then
+    echo "$f"
+  fi
+done)
+
+if [ -n "$big" ]; then
+  echo "pre-commit: refusing to commit files larger than 50 MB:" >&2
+  echo "$big" >&2
+  echo "Move them out of the repo or add them to .gitignore." >&2
+  exit 1
+fi
+
+exit 0

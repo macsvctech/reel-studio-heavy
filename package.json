@@ -1,0 +1,49 @@
+{
+  "name": "reel-studio-heavy",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/captions": "^4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "^4.0.547",
+    "@remotion/lottie": "^4.0.547",
+    "@remotion/media-utils": "^4.0.547",
+    "@remotion/transitions": "^4.0.547",
+    "hyperframes": "^0.9.96",
+    "lucide-react": "^1.80.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.547",
+    "@remotion/player": "4.0.547",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/web": "0.0.166",
+    "esbuild": "0.28.1",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "brand-lab": "node scripts/brand-lab-server.mjs",
+    "color-lab": "node scripts/color-lab-server.mjs",
+    "studio": "node scripts/studio-server.mjs",
+    "creator:storyboard": "node scripts/build-creator-storyboard.mjs",
+    "check-setup": "node scripts/check-setup.mjs",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

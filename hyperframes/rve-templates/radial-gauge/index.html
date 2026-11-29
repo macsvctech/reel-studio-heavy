@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:ital,wght@0,700;1,700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d1f17;
+        --bg-soft: #16241d;
+        --surface: #1a2a22;
+        --ink: #f4f1e1;
+        --sage: #7a9684;
+        --accent: #d3b277;
+        --amber: #e8a365;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 58%, #0b1912 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 90px;
+      }
+      .card {
+        width: 900px;
+        background: var(--surface);
+        border: 1px solid rgba(122, 150, 132, 0.22);
+        border-radius: 28px;
+        padding: 58px 50px;
+        box-shadow: 0 18px 46px rgba(10, 15, 12, 0.42);
+        text-align: center;
+      }
+      .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 14px;
+      }
+      .title {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 50px;
+        color: var(--ink);
+        margin-bottom: 42px;
+      }
+      .title em { color: var(--accent); font-style: italic; }
+      .gauge-wrap {
+        position: relative;
+        width: 480px;
+        height: 480px;
+        margin: 0 auto 30px;
+      }
+      .gauge-wrap svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+        overflow: visible;
+      }
+      .center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .num {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-weight: 700;
+        font-size: 108px;
+        color: var(--accent);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .unit {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-top: 14px;
+      }
+      .sub {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 32px;
+        color: rgba(244, 241, 225, 0.78);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <div class="card">
+        <div class="eyebrow">HYPERFRAMES HTML // RADIAL GAUGE</div>
+        <div class="title">Target Goal <em>Cleared</em></div>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9a773c" />
+                <stop offset="1" stop-color="#d3b277" />
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(122,150,132,0.16)" stroke-width="14" />
+            <circle id="prog" cx="110" cy="110" r="90" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="565.49" stroke-dashoffset="565.49" />
+            <circle id="tip" cx="200" cy="110" r="7" fill="#f4f1e1" />
+          </svg>
+          <div class="center">
+            <div class="num" id="num">0%</div>
+            <div class="unit">ON-TIME PUBLISH</div>
+          </div>
+        </div>
+        <div class="sub">Consistent weekly delivery without touching a timeline.</div>
+      </div>
+    </div>
+    <script>
+      const C = 2 * Math.PI * 90;
+      const TARGET = 86;
+      const prog = document.getElementById("prog");
+      const tip = document.getElementById("tip");
+      const num = document.getElementById("num");
+      const state = { p: 0 };
+
+      function sync() {
+        const frac = (state.p / 100);
+        prog.setAttribute("stroke-dashoffset", String(C * (1 - frac)));
+        const angle = frac * Math.PI * 2;
+        tip.setAttribute("cx", String(110 + 90 * Math.cos(angle)));
+        tip.setAttribute("cy", String(110 + 90 * Math.sin(angle)));
+        num.textContent = Math.round(state.p) + "%";
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: sync });
+      tl.to(state, { p: TARGET, duration: 1.85, ease: "power3.out" }, 0.12);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      sync();
+    </script>
+  </body>
+</html>

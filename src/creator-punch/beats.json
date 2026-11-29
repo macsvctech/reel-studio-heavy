@@ -1,0 +1,16 @@
+[
+  {"id":"qualified-yes","chapter":"HOOK","frames":60,"hit":12,"cue":{"file":"bass-tap.mp3","frame":12,"volume":0.56}},
+  {"id":"question-anchor","chapter":"HOOK","frames":75,"hit":8},
+  {"id":"tear-out","chapter":"EDIT","frames":75,"hit":14,"cue":{"file":"tape-pull.mp3","frame":11,"volume":0.4}},
+  {"id":"bait-cut","chapter":"HOOK","frames":75,"hit":18,"cue":{"file":"tick-soft.mp3","frame":18,"volume":0.78}},
+  {"id":"shadow-first","chapter":"SCRIPT","frames":75,"hit":15},
+  {"id":"claim-trim","chapter":"PROOF","frames":90,"hit":16,"cue":{"file":"tick-soft.mp3","frame":23,"volume":0.72}},
+  {"id":"carry-print","chapter":"REPURPOSE","frames":90,"hit":15},
+  {"id":"small-trigger","chapter":"CONTENT IDEAS","frames":75,"hit":13,"cue":{"file":"tick-soft.mp3","frame":31,"volume":0.75}},
+  {"id":"give-and-take","chapter":"CLIENT WORK","frames":75,"hit":14},
+  {"id":"footnote-lift","chapter":"OFFER","frames":75,"hit":15},
+  {"id":"friction-press","chapter":"CONVERSION","frames":90,"hit":14,"cue":{"file":"bass-tap.mp3","frame":14,"volume":0.45}},
+  {"id":"verb-collision","chapter":"CTA","frames":75,"hit":21,"cue":{"file":"bass-tap.mp3","frame":21,"volume":0.5}},
+  {"id":"motion-strip","chapter":"RETAINED / SHOW THE CHANGE","frames":90,"hit":20},
+  {"id":"rule-stencil","chapter":"RETAINED / TAKEAWAY","frames":120,"hit":0}
+]

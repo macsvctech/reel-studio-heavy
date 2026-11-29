@@ -1,0 +1,7312 @@
+[
+  {
+    "text": "You've",
+    "startMs": 0,
+    "endMs": 240
+  },
+  {
+    "text": "got",
+    "startMs": 240,
+    "endMs": 380
+  },
+  {
+    "text": "to",
+    "startMs": 380,
+    "endMs": 520
+  },
+  {
+    "text": "go",
+    "startMs": 520,
+    "endMs": 700
+  },
+  {
+    "text": "with",
+    "startMs": 700,
+    "endMs": 900
+  },
+  {
+    "text": "me",
+    "startMs": 900,
+    "endMs": 1000
+  },
+  {
+    "text": "on",
+    "startMs": 1000,
+    "endMs": 1120
+  },
+  {
+    "text": "this",
+    "startMs": 1120,
+    "endMs": 1300
+  },
+  {
+    "text": "one.",
+    "startMs": 1300,
+    "endMs": 1460
+  },
+  {
+    "text": "I'm",
+    "startMs": 1580,
+    "endMs": 1580
+  },
+  {
+    "text": "going",
+    "startMs": 1580,
+    "endMs": 1700
+  },
+  {
+    "text": "to",
+    "startMs": 1700,
+    "endMs": 1800
+  },
+  {
+    "text": "play",
+    "startMs": 1800,
+    "endMs": 1960
+  },
+  {
+    "text": "you",
+    "startMs": 1960,
+    "endMs": 2120
+  },
+  {
+    "text": "two",
+    "startMs": 2120,
+    "endMs": 2300
+  },
+  {
+    "text": "clips.",
+    "startMs": 2300,
+    "endMs": 2560
+  },
+  {
+    "text": "Do",
+    "startMs": 2820,
+    "endMs": 2860
+  },
+  {
+    "text": "not",
+    "startMs": 2860,
+    "endMs": 3060
+  },
+  {
+    "text": "leave",
+    "startMs": 3060,
+    "endMs": 3300
+  },
+  {
+    "text": "the",
+    "startMs": 3300,
+    "endMs": 3420
+  },
+  {
+    "text": "video.",
+    "startMs": 3420,
+    "endMs": 3660
+  },
+  {
+    "text": "It's",
+    "startMs": 4520,
+    "endMs": 4700
+  },
+  {
+    "text": "important.",
+    "startMs": 4700,
+    "endMs": 4800
+  },
+  {
+    "text": "This",
+    "startMs": 5300,
+    "endMs": 5440
+  },
+  {
+    "text": "is",
+    "startMs": 5440,
+    "endMs": 5880
+  },
+  {
+    "text": "a",
+    "startMs": 5880,
+    "endMs": 6320
+  },
+  {
+    "text": "clip",
+    "startMs": 6320,
+    "endMs": 6780
+  },
+  {
+    "text": "that",
+    "startMs": 6780,
+    "endMs": 7200
+  },
+  {
+    "text": "I",
+    "startMs": 7200,
+    "endMs": 7560
+  },
+  {
+    "text": "am",
+    "startMs": 7560,
+    "endMs": 7840
+  },
+  {
+    "text": "recording.",
+    "startMs": 7840,
+    "endMs": 8220
+  },
+  {
+    "text": "This",
+    "startMs": 9020,
+    "endMs": 9280
+  },
+  {
+    "text": "is",
+    "startMs": 9280,
+    "endMs": 9680
+  },
+  {
+    "text": "a",
+    "startMs": 9680,
+    "endMs": 10020
+  },
+  {
+    "text": "clip",
+    "startMs": 10020,
+    "endMs": 10400
+  },
+  {
+    "text": "that",
+    "startMs": 10400,
+    "endMs": 10740
+  },
+  {
+    "text": "I'm",
+    "startMs": 10740,
+    "endMs": 11040
+  },
+  {
+    "text": "recording.",
+    "startMs": 11040,
+    "endMs": 11360
+  },
+  {
+    "text": "Thanks",
+    "startMs": 12560,
+    "endMs": 12800
+  },
+  {
+    "text": "for",
+    "startMs": 12800,
+    "endMs": 13020
+  },
+  {
+    "text": "sticking",
+    "startMs": 13020,
+    "endMs": 13240
+  },
+  {
+    "text": "through",
+    "startMs": 13240,
+    "endMs": 13480
+  },
+  {
+    "text": "that.",
+    "startMs": 13480,
+    "endMs": 13700
+  },
+  {
+    "text": "As",
+    "startMs": 13940,
+    "endMs": 13980
+  },
+  {
+    "text": "you",
+    "startMs": 13980,
+    "endMs": 14160
+  },
+  {
+    "text": "can",
+    "startMs": 14160,
+    "endMs": 14280
+  },
+  {
+    "text": "see,",
+    "startMs": 14280,
+    "endMs": 14500
+  },
+  {
+    "text": "same",
+    "startMs": 14620,
+    "endMs": 14880
+  },
+  {
+    "text": "word,",
+    "startMs": 14880,
+    "endMs": 15120
+  },
+  {
+    "text": "same",
+    "startMs": 15260,
+    "endMs": 15400
+  },
+  {
+    "text": "take.",
+    "startMs": 15400,
+    "endMs": 15680
+  },
+  {
+    "text": "One",
+    "startMs": 16060,
+    "endMs": 16140
+  },
+  {
+    "text": "looks",
+    "startMs": 16140,
+    "endMs": 16300
+  },
+  {
+    "text": "sharp",
+    "startMs": 16300,
+    "endMs": 16640
+  },
+  {
+    "text": "and",
+    "startMs": 16640,
+    "endMs": 16980
+  },
+  {
+    "text": "sounds",
+    "startMs": 16980,
+    "endMs": 17560
+  },
+  {
+    "text": "rough",
+    "startMs": 17560,
+    "endMs": 18040
+  },
+  {
+    "text": "and",
+    "startMs": 18040,
+    "endMs": 18580
+  },
+  {
+    "text": "one",
+    "startMs": 18580,
+    "endMs": 19000
+  },
+  {
+    "text": "looks",
+    "startMs": 19000,
+    "endMs": 19320
+  },
+  {
+    "text": "not",
+    "startMs": 19320,
+    "endMs": 19700
+  },
+  {
+    "text": "so",
+    "startMs": 19700,
+    "endMs": 19860
+  },
+  {
+    "text": "great",
+    "startMs": 19860,
+    "endMs": 20060
+  },
+  {
+    "text": "and",
+    "startMs": 20060,
+    "endMs": 20400
+  },
+  {
+    "text": "sounds",
+    "startMs": 20400,
+    "endMs": 20800
+  },
+  {
+    "text": "clean.",
+    "startMs": 20800,
+    "endMs": 21120
+  },
+  {
+    "text": "Which",
+    "startMs": 21840,
+    "endMs": 21920
+  },
+  {
+    "text": "one",
+    "startMs": 21920,
+    "endMs": 22080
+  },
+  {
+    "text": "would",
+    "startMs": 22080,
+    "endMs": 22220
+  },
+  {
+    "text": "you",
+    "startMs": 22220,
+    "endMs": 22340
+  },
+  {
+    "text": "stop",
+    "startMs": 22340,
+    "endMs": 22640
+  },
+  {
+    "text": "watching",
+    "startMs": 22640,
+    "endMs": 23120
+  },
+  {
+    "text": "first?",
+    "startMs": 23120,
+    "endMs": 23440
+  },
+  {
+    "text": "20",
+    "startMs": 24100,
+    "endMs": 24300
+  },
+  {
+    "text": "years",
+    "startMs": 24300,
+    "endMs": 24500
+  },
+  {
+    "text": "of",
+    "startMs": 24500,
+    "endMs": 24600
+  },
+  {
+    "text": "making",
+    "startMs": 24600,
+    "endMs": 24720
+  },
+  {
+    "text": "videos",
+    "startMs": 24720,
+    "endMs": 25100
+  },
+  {
+    "text": "and",
+    "startMs": 25100,
+    "endMs": 25460
+  },
+  {
+    "text": "the",
+    "startMs": 25460,
+    "endMs": 25600
+  },
+  {
+    "text": "answer",
+    "startMs": 25600,
+    "endMs": 25820
+  },
+  {
+    "text": "isn't",
+    "startMs": 25820,
+    "endMs": 26140
+  },
+  {
+    "text": "where",
+    "startMs": 26140,
+    "endMs": 26300
+  },
+  {
+    "text": "most",
+    "startMs": 26300,
+    "endMs": 26620
+  },
+  {
+    "text": "gear",
+    "startMs": 26620,
+    "endMs": 26800
+  },
+  {
+    "text": "videos",
+    "startMs": 26800,
+    "endMs": 27160
+  },
+  {
+    "text": "put",
+    "startMs": 27160,
+    "endMs": 27420
+  },
+  {
+    "text": "your",
+    "startMs": 27420,
+    "endMs": 27600
+  },
+  {
+    "text": "money.",
+    "startMs": 27600,
+    "endMs": 27920
+  },
+  {
+    "text": "Start",
+    "startMs": 27920,
+    "endMs": 28700
+  },
+  {
+    "text": "with",
+    "startMs": 28700,
+    "endMs": 29300
+  },
+  {
+    "text": "the",
+    "startMs": 29300,
+    "endMs": 29440
+  },
+  {
+    "text": "soft",
+    "startMs": 29440,
+    "endMs": 29640
+  },
+  {
+    "text": "one.",
+    "startMs": 29640,
+    "endMs": 29900
+  },
+  {
+    "text": "Think",
+    "startMs": 32600,
+    "endMs": 33040
+  },
+  {
+    "text": "of",
+    "startMs": 33040,
+    "endMs": 33180
+  },
+  {
+    "text": "the",
+    "startMs": 33180,
+    "endMs": 33220
+  },
+  {
+    "text": "clips",
+    "startMs": 33220,
+    "endMs": 33400
+  },
+  {
+    "text": "that",
+    "startMs": 33400,
+    "endMs": 33620
+  },
+  {
+    "text": "went",
+    "startMs": 33620,
+    "endMs": 33760
+  },
+  {
+    "text": "around",
+    "startMs": 33760,
+    "endMs": 34100
+  },
+  {
+    "text": "your",
+    "startMs": 34100,
+    "endMs": 34260
+  },
+  {
+    "text": "group",
+    "startMs": 34260,
+    "endMs": 34840
+  },
+  {
+    "text": "chat",
+    "startMs": 34840,
+    "endMs": 35120
+  },
+  {
+    "text": "this",
+    "startMs": 35120,
+    "endMs": 35620
+  },
+  {
+    "text": "year.",
+    "startMs": 35620,
+    "endMs": 35940
+  },
+  {
+    "text": "A",
+    "startMs": 36520,
+    "endMs": 36520
+  },
+  {
+    "text": "lot",
+    "startMs": 36520,
+    "endMs": 38900
+  },
+  {
+    "text": "of",
+    "startMs": 38900,
+    "endMs": 39020
+  },
+  {
+    "text": "them",
+    "startMs": 39020,
+    "endMs": 39140
+  },
+  {
+    "text": "were",
+    "startMs": 39140,
+    "endMs": 39240
+  },
+  {
+    "text": "filmed",
+    "startMs": 39240,
+    "endMs": 39440
+  },
+  {
+    "text": "on",
+    "startMs": 39440,
+    "endMs": 39640
+  },
+  {
+    "text": "the",
+    "startMs": 39640,
+    "endMs": 39740
+  },
+  {
+    "text": "phone,",
+    "startMs": 39740,
+    "endMs": 40040
+  },
+  {
+    "text": "sideways,",
+    "startMs": 40300,
+    "endMs": 40460
+  },
+  {
+    "text": "bad",
+    "startMs": 41080,
+    "endMs": 41120
+  },
+  {
+    "text": "light.",
+    "startMs": 41120,
+    "endMs": 41400
+  },
+  {
+    "text": "Probably",
+    "startMs": 41820,
+    "endMs": 42060
+  },
+  {
+    "text": "it",
+    "startMs": 42060,
+    "endMs": 42320
+  },
+  {
+    "text": "wasn't",
+    "startMs": 42320,
+    "endMs": 42520
+  },
+  {
+    "text": "even",
+    "startMs": 42520,
+    "endMs": 42620
+  },
+  {
+    "text": "a",
+    "startMs": 42620,
+    "endMs": 42700
+  },
+  {
+    "text": "phone,",
+    "startMs": 42700,
+    "endMs": 42860
+  },
+  {
+    "text": "it",
+    "startMs": 42940,
+    "endMs": 42940
+  },
+  {
+    "text": "was",
+    "startMs": 42940,
+    "endMs": 43080
+  },
+  {
+    "text": "a",
+    "startMs": 43080,
+    "endMs": 43140
+  },
+  {
+    "text": "potato",
+    "startMs": 43140,
+    "endMs": 43360
+  },
+  {
+    "text": "and",
+    "startMs": 43360,
+    "endMs": 43780
+  },
+  {
+    "text": "someone",
+    "startMs": 43780,
+    "endMs": 44040
+  },
+  {
+    "text": "who",
+    "startMs": 44040,
+    "endMs": 44180
+  },
+  {
+    "text": "was",
+    "startMs": 44180,
+    "endMs": 44340
+  },
+  {
+    "text": "shooting",
+    "startMs": 44340,
+    "endMs": 44520
+  },
+  {
+    "text": "it",
+    "startMs": 44520,
+    "endMs": 44780
+  },
+  {
+    "text": "was",
+    "startMs": 44780,
+    "endMs": 45080
+  },
+  {
+    "text": "laughing",
+    "startMs": 45080,
+    "endMs": 45300
+  },
+  {
+    "text": "way",
+    "startMs": 45300,
+    "endMs": 45580
+  },
+  {
+    "text": "too",
+    "startMs": 45580,
+    "endMs": 45740
+  },
+  {
+    "text": "hard",
+    "startMs": 45740,
+    "endMs": 45900
+  },
+  {
+    "text": "to",
+    "startMs": 45900,
+    "endMs": 46040
+  },
+  {
+    "text": "hold",
+    "startMs": 46040,
+    "endMs": 46160
+  },
+  {
+    "text": "it",
+    "startMs": 46160,
+    "endMs": 46280
+  },
+  {
+    "text": "still.",
+    "startMs": 46280,
+    "endMs": 46520
+  },
+  {
+    "text": "And",
+    "startMs": 46920,
+    "endMs": 47000
+  },
+  {
+    "text": "you",
+    "startMs": 47000,
+    "endMs": 47180
+  },
+  {
+    "text": "watched",
+    "startMs": 47180,
+    "endMs": 47500
+  },
+  {
+    "text": "every",
+    "startMs": 47500,
+    "endMs": 48220
+  },
+  {
+    "text": "single",
+    "startMs": 48220,
+    "endMs": 49280
+  },
+  {
+    "text": "second.",
+    "startMs": 49280,
+    "endMs": 49900
+  },
+  {
+    "text": "We've",
+    "startMs": 50720,
+    "endMs": 50800
+  },
+  {
+    "text": "had",
+    "startMs": 50800,
+    "endMs": 50860
+  },
+  {
+    "text": "years",
+    "startMs": 50860,
+    "endMs": 51040
+  },
+  {
+    "text": "of",
+    "startMs": 51040,
+    "endMs": 51180
+  },
+  {
+    "text": "that.",
+    "startMs": 51180,
+    "endMs": 51320
+  },
+  {
+    "text": "Granny",
+    "startMs": 52060,
+    "endMs": 52240
+  },
+  {
+    "text": "footage",
+    "startMs": 52240,
+    "endMs": 52520
+  },
+  {
+    "text": "of",
+    "startMs": 52520,
+    "endMs": 53080
+  },
+  {
+    "text": "something",
+    "startMs": 53080,
+    "endMs": 53560
+  },
+  {
+    "text": "real",
+    "startMs": 53560,
+    "endMs": 53860
+  },
+  {
+    "text": "happening",
+    "startMs": 53860,
+    "endMs": 54440
+  },
+  {
+    "text": "and",
+    "startMs": 54440,
+    "endMs": 55080
+  },
+  {
+    "text": "boom.",
+    "startMs": 55080,
+    "endMs": 55460
+  },
+  {
+    "text": "Millions",
+    "startMs": 56400,
+    "endMs": 56820
+  },
+  {
+    "text": "of",
+    "startMs": 56820,
+    "endMs": 57040
+  },
+  {
+    "text": "views.",
+    "startMs": 57040,
+    "endMs": 57180
+  },
+  {
+    "text": "Your",
+    "startMs": 58060,
+    "endMs": 58200
+  },
+  {
+    "text": "brain",
+    "startMs": 58200,
+    "endMs": 58420
+  },
+  {
+    "text": "has",
+    "startMs": 58420,
+    "endMs": 58580
+  },
+  {
+    "text": "learned",
+    "startMs": 58580,
+    "endMs": 58780
+  },
+  {
+    "text": "that",
+    "startMs": 58780,
+    "endMs": 59060
+  },
+  {
+    "text": "if",
+    "startMs": 59060,
+    "endMs": 59300
+  },
+  {
+    "text": "the",
+    "startMs": 59300,
+    "endMs": 59460
+  },
+  {
+    "text": "moment",
+    "startMs": 59460,
+    "endMs": 59660
+  },
+  {
+    "text": "is",
+    "startMs": 59660,
+    "endMs": 59840
+  },
+  {
+    "text": "real,",
+    "startMs": 59840,
+    "endMs": 60040
+  },
+  {
+    "text": "the",
+    "startMs": 60420,
+    "endMs": 60440
+  },
+  {
+    "text": "picture",
+    "startMs": 60440,
+    "endMs": 60880
+  },
+  {
+    "text": "doesn't",
+    "startMs": 60880,
+    "endMs": 61500
+  },
+  {
+    "text": "matter",
+    "startMs": 61500,
+    "endMs": 61880
+  },
+  {
+    "text": "much.",
+    "startMs": 61880,
+    "endMs": 62260
+  },
+  {
+    "text": "And",
+    "startMs": 63220,
+    "endMs": 63340
+  },
+  {
+    "text": "the",
+    "startMs": 63340,
+    "endMs": 63680
+  },
+  {
+    "text": "other",
+    "startMs": 63680,
+    "endMs": 63800
+  },
+  {
+    "text": "thing",
+    "startMs": 63800,
+    "endMs": 63960
+  },
+  {
+    "text": "is",
+    "startMs": 63960,
+    "endMs": 64080
+  },
+  {
+    "text": "your",
+    "startMs": 64080,
+    "endMs": 64260
+  },
+  {
+    "text": "eyes",
+    "startMs": 64260,
+    "endMs": 64600
+  },
+  {
+    "text": "are",
+    "startMs": 64600,
+    "endMs": 64840
+  },
+  {
+    "text": "good",
+    "startMs": 64840,
+    "endMs": 65060
+  },
+  {
+    "text": "at",
+    "startMs": 65060,
+    "endMs": 65160
+  },
+  {
+    "text": "filling",
+    "startMs": 65160,
+    "endMs": 65400
+  },
+  {
+    "text": "gaps",
+    "startMs": 65400,
+    "endMs": 65740
+  },
+  {
+    "text": "anyway.",
+    "startMs": 65740,
+    "endMs": 66120
+  },
+  {
+    "text": "You've",
+    "startMs": 66660,
+    "endMs": 66740
+  },
+  {
+    "text": "got",
+    "startMs": 66740,
+    "endMs": 66860
+  },
+  {
+    "text": "a",
+    "startMs": 66860,
+    "endMs": 66980
+  },
+  {
+    "text": "blind",
+    "startMs": 66980,
+    "endMs": 67200
+  },
+  {
+    "text": "spot",
+    "startMs": 67200,
+    "endMs": 67520
+  },
+  {
+    "text": "in",
+    "startMs": 67520,
+    "endMs": 67760
+  },
+  {
+    "text": "each",
+    "startMs": 67760,
+    "endMs": 68020
+  },
+  {
+    "text": "eye",
+    "startMs": 68020,
+    "endMs": 68340
+  },
+  {
+    "text": "right",
+    "startMs": 68340,
+    "endMs": 68740
+  },
+  {
+    "text": "where",
+    "startMs": 68740,
+    "endMs": 69100
+  },
+  {
+    "text": "the",
+    "startMs": 69100,
+    "endMs": 69360
+  },
+  {
+    "text": "nerve",
+    "startMs": 69360,
+    "endMs": 69540
+  },
+  {
+    "text": "leaves",
+    "startMs": 69540,
+    "endMs": 69900
+  },
+  {
+    "text": "and",
+    "startMs": 69900,
+    "endMs": 70260
+  },
+  {
+    "text": "you",
+    "startMs": 70260,
+    "endMs": 70380
+  },
+  {
+    "text": "never",
+    "startMs": 70380,
+    "endMs": 70540
+  },
+  {
+    "text": "once",
+    "startMs": 70540,
+    "endMs": 70820
+  },
+  {
+    "text": "noticed",
+    "startMs": 70820,
+    "endMs": 71140
+  },
+  {
+    "text": "it",
+    "startMs": 71140,
+    "endMs": 71360
+  },
+  {
+    "text": "because",
+    "startMs": 71360,
+    "endMs": 71740
+  },
+  {
+    "text": "your",
+    "startMs": 71740,
+    "endMs": 72220
+  },
+  {
+    "text": "brain",
+    "startMs": 72220,
+    "endMs": 72500
+  },
+  {
+    "text": "paints",
+    "startMs": 72500,
+    "endMs": 73080
+  },
+  {
+    "text": "over",
+    "startMs": 73080,
+    "endMs": 73800
+  },
+  {
+    "text": "it.",
+    "startMs": 73800,
+    "endMs": 74000
+  },
+  {
+    "text": "Gross,",
+    "startMs": 74760,
+    "endMs": 75040
+  },
+  {
+    "text": "nerdy,",
+    "startMs": 75520,
+    "endMs": 75800
+  },
+  {
+    "text": "science,",
+    "startMs": 76240,
+    "endMs": 76300
+  },
+  {
+    "text": "but",
+    "startMs": 76620,
+    "endMs": 76640
+  },
+  {
+    "text": "true.",
+    "startMs": 76640,
+    "endMs": 76920
+  },
+  {
+    "text": "A",
+    "startMs": 78560,
+    "endMs": 78560
+  },
+  {
+    "text": "soft",
+    "startMs": 78560,
+    "endMs": 79480
+  },
+  {
+    "text": "picture",
+    "startMs": 79480,
+    "endMs": 79760
+  },
+  {
+    "text": "is",
+    "startMs": 79760,
+    "endMs": 80080
+  },
+  {
+    "text": "a",
+    "startMs": 80080,
+    "endMs": 80200
+  },
+  {
+    "text": "gap",
+    "startMs": 80200,
+    "endMs": 80380
+  },
+  {
+    "text": "your",
+    "startMs": 80380,
+    "endMs": 80620
+  },
+  {
+    "text": "brain",
+    "startMs": 80620,
+    "endMs": 80880
+  },
+  {
+    "text": "is",
+    "startMs": 80880,
+    "endMs": 81040
+  },
+  {
+    "text": "happy",
+    "startMs": 81040,
+    "endMs": 81200
+  },
+  {
+    "text": "to",
+    "startMs": 81200,
+    "endMs": 81360
+  },
+  {
+    "text": "fill.",
+    "startMs": 81360,
+    "endMs": 81520
+  },
+  {
+    "text": "Like",
+    "startMs": 81520,
+    "endMs": 81960
+  },
+  {
+    "text": "nobody",
+    "startMs": 81960,
+    "endMs": 82220
+  },
+  {
+    "text": "has",
+    "startMs": 82220,
+    "endMs": 82420
+  },
+  {
+    "text": "ever",
+    "startMs": 82420,
+    "endMs": 82580
+  },
+  {
+    "text": "stopped",
+    "startMs": 82580,
+    "endMs": 82820
+  },
+  {
+    "text": "watching",
+    "startMs": 82820,
+    "endMs": 83220
+  },
+  {
+    "text": "a",
+    "startMs": 83220,
+    "endMs": 83320
+  },
+  {
+    "text": "funny",
+    "startMs": 83320,
+    "endMs": 83480
+  },
+  {
+    "text": "clip",
+    "startMs": 83480,
+    "endMs": 83800
+  },
+  {
+    "text": "because",
+    "startMs": 83800,
+    "endMs": 84220
+  },
+  {
+    "text": "it",
+    "startMs": 84220,
+    "endMs": 84380
+  },
+  {
+    "text": "was",
+    "startMs": 84380,
+    "endMs": 84480
+  },
+  {
+    "text": "a",
+    "startMs": 84480,
+    "endMs": 84540
+  },
+  {
+    "text": "bit",
+    "startMs": 84540,
+    "endMs": 84680
+  },
+  {
+    "text": "noisy",
+    "startMs": 84680,
+    "endMs": 85100
+  },
+  {
+    "text": "in",
+    "startMs": 85100,
+    "endMs": 85380
+  },
+  {
+    "text": "the",
+    "startMs": 85380,
+    "endMs": 85480
+  },
+  {
+    "text": "shadows.",
+    "startMs": 85480,
+    "endMs": 85800
+  },
+  {
+    "text": "That's",
+    "startMs": 87280,
+    "endMs": 87800
+  },
+  {
+    "text": "why",
+    "startMs": 87800,
+    "endMs": 88320
+  },
+  {
+    "text": "a",
+    "startMs": 88320,
+    "endMs": 88460
+  },
+  {
+    "text": "new",
+    "startMs": 88460,
+    "endMs": 88560
+  },
+  {
+    "text": "camera",
+    "startMs": 88560,
+    "endMs": 88960
+  },
+  {
+    "text": "buys",
+    "startMs": 88960,
+    "endMs": 89320
+  },
+  {
+    "text": "you",
+    "startMs": 89320,
+    "endMs": 89500
+  },
+  {
+    "text": "a",
+    "startMs": 89500,
+    "endMs": 89660
+  },
+  {
+    "text": "lot",
+    "startMs": 89660,
+    "endMs": 89880
+  },
+  {
+    "text": "less",
+    "startMs": 89880,
+    "endMs": 90340
+  },
+  {
+    "text": "than",
+    "startMs": 90340,
+    "endMs": 90640
+  },
+  {
+    "text": "the",
+    "startMs": 90640,
+    "endMs": 90800
+  },
+  {
+    "text": "review",
+    "startMs": 90800,
+    "endMs": 90980
+  },
+  {
+    "text": "video",
+    "startMs": 90980,
+    "endMs": 91540
+  },
+  {
+    "text": "suggests.",
+    "startMs": 91540,
+    "endMs": 91860
+  },
+  {
+    "text": "Sound",
+    "startMs": 92620,
+    "endMs": 93060
+  },
+  {
+    "text": "though",
+    "startMs": 93060,
+    "endMs": 93280
+  },
+  {
+    "text": "doesn't",
+    "startMs": 93980,
+    "endMs": 94500
+  },
+  {
+    "text": "get",
+    "startMs": 94500,
+    "endMs": 94620
+  },
+  {
+    "text": "that",
+    "startMs": 94620,
+    "endMs": 94800
+  },
+  {
+    "text": "past",
+    "startMs": 94800,
+    "endMs": 95080
+  },
+  {
+    "text": "and",
+    "startMs": 95080,
+    "endMs": 95680
+  },
+  {
+    "text": "it",
+    "startMs": 95680,
+    "endMs": 95760
+  },
+  {
+    "text": "gets",
+    "startMs": 95760,
+    "endMs": 95840
+  },
+  {
+    "text": "worse",
+    "startMs": 95840,
+    "endMs": 96100
+  },
+  {
+    "text": "because",
+    "startMs": 96100,
+    "endMs": 96660
+  },
+  {
+    "text": "a",
+    "startMs": 96660,
+    "endMs": 96660
+  },
+  {
+    "text": "lot",
+    "startMs": 96660,
+    "endMs": 97220
+  },
+  {
+    "text": "of",
+    "startMs": 97220,
+    "endMs": 97320
+  },
+  {
+    "text": "people",
+    "startMs": 97320,
+    "endMs": 97600
+  },
+  {
+    "text": "aren't",
+    "startMs": 97600,
+    "endMs": 97840
+  },
+  {
+    "text": "listening",
+    "startMs": 97840,
+    "endMs": 98180
+  },
+  {
+    "text": "to",
+    "startMs": 98180,
+    "endMs": 98740
+  },
+  {
+    "text": "begin",
+    "startMs": 98740,
+    "endMs": 98980
+  },
+  {
+    "text": "with.",
+    "startMs": 98980,
+    "endMs": 99260
+  },
+  {
+    "text": "In",
+    "startMs": 100220,
+    "endMs": 100500
+  },
+  {
+    "text": "one",
+    "startMs": 100500,
+    "endMs": 100720
+  },
+  {
+    "text": "big",
+    "startMs": 100720,
+    "endMs": 100920
+  },
+  {
+    "text": "survey,",
+    "startMs": 100920,
+    "endMs": 101180
+  },
+  {
+    "text": "92",
+    "startMs": 101240,
+    "endMs": 101820
+  },
+  {
+    "text": "%",
+    "startMs": 101820,
+    "endMs": 102220
+  },
+  {
+    "text": "of",
+    "startMs": 102220,
+    "endMs": 102380
+  },
+  {
+    "text": "people",
+    "startMs": 102380,
+    "endMs": 102640
+  },
+  {
+    "text": "said",
+    "startMs": 102640,
+    "endMs": 102860
+  },
+  {
+    "text": "they",
+    "startMs": 102860,
+    "endMs": 103000
+  },
+  {
+    "text": "watched",
+    "startMs": 103000,
+    "endMs": 103260
+  },
+  {
+    "text": "video",
+    "startMs": 103260,
+    "endMs": 103560
+  },
+  {
+    "text": "on",
+    "startMs": 103560,
+    "endMs": 103860
+  },
+  {
+    "text": "their",
+    "startMs": 103860,
+    "endMs": 104000
+  },
+  {
+    "text": "phone",
+    "startMs": 104000,
+    "endMs": 104300
+  },
+  {
+    "text": "with",
+    "startMs": 104300,
+    "endMs": 104560
+  },
+  {
+    "text": "the",
+    "startMs": 104560,
+    "endMs": 104700
+  },
+  {
+    "text": "sound",
+    "startMs": 104700,
+    "endMs": 105040
+  },
+  {
+    "text": "off.",
+    "startMs": 105040,
+    "endMs": 105360
+  },
+  {
+    "text": "Do",
+    "startMs": 105720,
+    "endMs": 105720
+  },
+  {
+    "text": "you?",
+    "startMs": 105720,
+    "endMs": 105880
+  },
+  {
+    "text": "Let",
+    "startMs": 106200,
+    "endMs": 106220
+  },
+  {
+    "text": "me",
+    "startMs": 106220,
+    "endMs": 106300
+  },
+  {
+    "text": "know",
+    "startMs": 106300,
+    "endMs": 106420
+  },
+  {
+    "text": "in",
+    "startMs": 106420,
+    "endMs": 106420
+  },
+  {
+    "text": "the",
+    "startMs": 106420,
+    "endMs": 106560
+  },
+  {
+    "text": "comments.",
+    "startMs": 106560,
+    "endMs": 106760
+  },
+  {
+    "text": "Most",
+    "startMs": 107320,
+    "endMs": 107460
+  },
+  {
+    "text": "of",
+    "startMs": 107460,
+    "endMs": 107680
+  },
+  {
+    "text": "them",
+    "startMs": 107680,
+    "endMs": 107860
+  },
+  {
+    "text": "do",
+    "startMs": 107860,
+    "endMs": 108100
+  },
+  {
+    "text": "it",
+    "startMs": 108100,
+    "endMs": 108280
+  },
+  {
+    "text": "in",
+    "startMs": 108280,
+    "endMs": 108380
+  },
+  {
+    "text": "public.",
+    "startMs": 108380,
+    "endMs": 108880
+  },
+  {
+    "text": "Think",
+    "startMs": 109520,
+    "endMs": 109780
+  },
+  {
+    "text": "about",
+    "startMs": 109780,
+    "endMs": 109980
+  },
+  {
+    "text": "what",
+    "startMs": 109980,
+    "endMs": 110140
+  },
+  {
+    "text": "that",
+    "startMs": 110140,
+    "endMs": 110260
+  },
+  {
+    "text": "means",
+    "startMs": 110260,
+    "endMs": 110600
+  },
+  {
+    "text": "for",
+    "startMs": 110600,
+    "endMs": 110940
+  },
+  {
+    "text": "your",
+    "startMs": 110940,
+    "endMs": 111360
+  },
+  {
+    "text": "video.",
+    "startMs": 111360,
+    "endMs": 111760
+  },
+  {
+    "text": "Someone",
+    "startMs": 112040,
+    "endMs": 112300
+  },
+  {
+    "text": "scrolling",
+    "startMs": 112300,
+    "endMs": 112660
+  },
+  {
+    "text": "with",
+    "startMs": 112660,
+    "endMs": 112980
+  },
+  {
+    "text": "the",
+    "startMs": 112980,
+    "endMs": 113060
+  },
+  {
+    "text": "sound",
+    "startMs": 113060,
+    "endMs": 113260
+  },
+  {
+    "text": "off",
+    "startMs": 113260,
+    "endMs": 113520
+  },
+  {
+    "text": "and",
+    "startMs": 113520,
+    "endMs": 113760
+  },
+  {
+    "text": "your",
+    "startMs": 113760,
+    "endMs": 113860
+  },
+  {
+    "text": "video",
+    "startMs": 113860,
+    "endMs": 114120
+  },
+  {
+    "text": "is",
+    "startMs": 114120,
+    "endMs": 114260
+  },
+  {
+    "text": "the",
+    "startMs": 114260,
+    "endMs": 114340
+  },
+  {
+    "text": "one",
+    "startMs": 114340,
+    "endMs": 114540
+  },
+  {
+    "text": "they",
+    "startMs": 114540,
+    "endMs": 114760
+  },
+  {
+    "text": "decided",
+    "startMs": 114760,
+    "endMs": 115300
+  },
+  {
+    "text": "is",
+    "startMs": 115300,
+    "endMs": 115500
+  },
+  {
+    "text": "worth",
+    "startMs": 115500,
+    "endMs": 115660
+  },
+  {
+    "text": "hearing.",
+    "startMs": 115660,
+    "endMs": 115980
+  },
+  {
+    "text": "They",
+    "startMs": 116300,
+    "endMs": 116440
+  },
+  {
+    "text": "turn",
+    "startMs": 116440,
+    "endMs": 116740
+  },
+  {
+    "text": "it",
+    "startMs": 116740,
+    "endMs": 116940
+  },
+  {
+    "text": "up.",
+    "startMs": 116940,
+    "endMs": 117120
+  },
+  {
+    "text": "That's",
+    "startMs": 117400,
+    "endMs": 117600
+  },
+  {
+    "text": "a",
+    "startMs": 117600,
+    "endMs": 117640
+  },
+  {
+    "text": "choice.",
+    "startMs": 117640,
+    "endMs": 117820
+  },
+  {
+    "text": "A",
+    "startMs": 118220,
+    "endMs": 118240
+  },
+  {
+    "text": "small",
+    "startMs": 118240,
+    "endMs": 118600
+  },
+  {
+    "text": "bit",
+    "startMs": 118600,
+    "endMs": 118800
+  },
+  {
+    "text": "of",
+    "startMs": 118800,
+    "endMs": 118900
+  },
+  {
+    "text": "commitment.",
+    "startMs": 118900,
+    "endMs": 119140
+  },
+  {
+    "text": "And",
+    "startMs": 119780,
+    "endMs": 119960
+  },
+  {
+    "text": "if",
+    "startMs": 119960,
+    "endMs": 120080
+  },
+  {
+    "text": "your",
+    "startMs": 120080,
+    "endMs": 120180
+  },
+  {
+    "text": "audio",
+    "startMs": 120180,
+    "endMs": 120400
+  },
+  {
+    "text": "is",
+    "startMs": 120400,
+    "endMs": 120620
+  },
+  {
+    "text": "bad,",
+    "startMs": 120620,
+    "endMs": 120880
+  },
+  {
+    "text": "what's",
+    "startMs": 121220,
+    "endMs": 121560
+  },
+  {
+    "text": "hitched",
+    "startMs": 121560,
+    "endMs": 121780
+  },
+  {
+    "text": "them",
+    "startMs": 121780,
+    "endMs": 121920
+  },
+  {
+    "text": "is",
+    "startMs": 121920,
+    "endMs": 122020
+  },
+  {
+    "text": "the",
+    "startMs": 122020,
+    "endMs": 122160
+  },
+  {
+    "text": "hiss,",
+    "startMs": 122160,
+    "endMs": 122620
+  },
+  {
+    "text": "the",
+    "startMs": 122620,
+    "endMs": 122760
+  },
+  {
+    "text": "echo",
+    "startMs": 122760,
+    "endMs": 122980
+  },
+  {
+    "text": "or",
+    "startMs": 122980,
+    "endMs": 123380
+  },
+  {
+    "text": "a",
+    "startMs": 123380,
+    "endMs": 123500
+  },
+  {
+    "text": "spike",
+    "startMs": 123500,
+    "endMs": 123820
+  },
+  {
+    "text": "that",
+    "startMs": 123820,
+    "endMs": 124040
+  },
+  {
+    "text": "makes",
+    "startMs": 124040,
+    "endMs": 124220
+  },
+  {
+    "text": "them...",
+    "startMs": 124220,
+    "endMs": 124780
+  },
+  {
+    "text": "They",
+    "startMs": 124780,
+    "endMs": 125960
+  },
+  {
+    "text": "went",
+    "startMs": 125960,
+    "endMs": 126400
+  },
+  {
+    "text": "from",
+    "startMs": 126400,
+    "endMs": 126560
+  },
+  {
+    "text": "silence",
+    "startMs": 126560,
+    "endMs": 126820
+  },
+  {
+    "text": "straight",
+    "startMs": 126820,
+    "endMs": 127300
+  },
+  {
+    "text": "into",
+    "startMs": 127300,
+    "endMs": 127560
+  },
+  {
+    "text": "hell.",
+    "startMs": 127560,
+    "endMs": 127860
+  },
+  {
+    "text": "It's",
+    "startMs": 128180,
+    "endMs": 128380
+  },
+  {
+    "text": "twice",
+    "startMs": 128380,
+    "endMs": 128560
+  },
+  {
+    "text": "as",
+    "startMs": 128560,
+    "endMs": 128820
+  },
+  {
+    "text": "jarring",
+    "startMs": 128820,
+    "endMs": 129060
+  },
+  {
+    "text": "as",
+    "startMs": 129060,
+    "endMs": 129400
+  },
+  {
+    "text": "it",
+    "startMs": 129400,
+    "endMs": 129520
+  },
+  {
+    "text": "would",
+    "startMs": 129520,
+    "endMs": 129720
+  },
+  {
+    "text": "be",
+    "startMs": 129720,
+    "endMs": 129960
+  },
+  {
+    "text": "if",
+    "startMs": 129960,
+    "endMs": 130240
+  },
+  {
+    "text": "they'd",
+    "startMs": 130240,
+    "endMs": 130600
+  },
+  {
+    "text": "have",
+    "startMs": 130600,
+    "endMs": 130700
+  },
+  {
+    "text": "the",
+    "startMs": 130700,
+    "endMs": 130860
+  },
+  {
+    "text": "sound",
+    "startMs": 130860,
+    "endMs": 131100
+  },
+  {
+    "text": "on",
+    "startMs": 131100,
+    "endMs": 131300
+  },
+  {
+    "text": "the",
+    "startMs": 131300,
+    "endMs": 131540
+  },
+  {
+    "text": "whole",
+    "startMs": 131540,
+    "endMs": 131760
+  },
+  {
+    "text": "time.",
+    "startMs": 131760,
+    "endMs": 132160
+  },
+  {
+    "text": "They",
+    "startMs": 132660,
+    "endMs": 132800
+  },
+  {
+    "text": "gave",
+    "startMs": 132800,
+    "endMs": 132960
+  },
+  {
+    "text": "you",
+    "startMs": 132960,
+    "endMs": 133180
+  },
+  {
+    "text": "their",
+    "startMs": 133180,
+    "endMs": 133340
+  },
+  {
+    "text": "ears",
+    "startMs": 133340,
+    "endMs": 133660
+  },
+  {
+    "text": "and",
+    "startMs": 133660,
+    "endMs": 134200
+  },
+  {
+    "text": "you",
+    "startMs": 134200,
+    "endMs": 134360
+  },
+  {
+    "text": "shit",
+    "startMs": 134360,
+    "endMs": 134540
+  },
+  {
+    "text": "all",
+    "startMs": 134540,
+    "endMs": 134720
+  },
+  {
+    "text": "over",
+    "startMs": 134720,
+    "endMs": 134940
+  },
+  {
+    "text": "them.",
+    "startMs": 134940,
+    "endMs": 135100
+  },
+  {
+    "text": "In",
+    "startMs": 135740,
+    "endMs": 136060
+  },
+  {
+    "text": "a",
+    "startMs": 136060,
+    "endMs": 136140
+  },
+  {
+    "text": "minute,",
+    "startMs": 136140,
+    "endMs": 136400
+  },
+  {
+    "text": "I'll",
+    "startMs": 136660,
+    "endMs": 136940
+  },
+  {
+    "text": "get",
+    "startMs": 136940,
+    "endMs": 137040
+  },
+  {
+    "text": "to",
+    "startMs": 137040,
+    "endMs": 137160
+  },
+  {
+    "text": "the",
+    "startMs": 137160,
+    "endMs": 137260
+  },
+  {
+    "text": "kind",
+    "startMs": 137260,
+    "endMs": 137400
+  },
+  {
+    "text": "of",
+    "startMs": 137400,
+    "endMs": 137540
+  },
+  {
+    "text": "bad",
+    "startMs": 137540,
+    "endMs": 137800
+  },
+  {
+    "text": "audio",
+    "startMs": 137800,
+    "endMs": 138040
+  },
+  {
+    "text": "most",
+    "startMs": 138040,
+    "endMs": 138340
+  },
+  {
+    "text": "people",
+    "startMs": 138340,
+    "endMs": 138640
+  },
+  {
+    "text": "don't",
+    "startMs": 138640,
+    "endMs": 138820
+  },
+  {
+    "text": "even",
+    "startMs": 138820,
+    "endMs": 139000
+  },
+  {
+    "text": "think",
+    "startMs": 139000,
+    "endMs": 139380
+  },
+  {
+    "text": "of",
+    "startMs": 139380,
+    "endMs": 139640
+  },
+  {
+    "text": "as",
+    "startMs": 139640,
+    "endMs": 139920
+  },
+  {
+    "text": "bad.",
+    "startMs": 139920,
+    "endMs": 140280
+  },
+  {
+    "text": "But",
+    "startMs": 140600,
+    "endMs": 140600
+  },
+  {
+    "text": "first,",
+    "startMs": 140600,
+    "endMs": 140840
+  },
+  {
+    "text": "what's",
+    "startMs": 141200,
+    "endMs": 141460
+  },
+  {
+    "text": "going",
+    "startMs": 141460,
+    "endMs": 141560
+  },
+  {
+    "text": "on",
+    "startMs": 141560,
+    "endMs": 141780
+  },
+  {
+    "text": "in",
+    "startMs": 141780,
+    "endMs": 141880
+  },
+  {
+    "text": "your",
+    "startMs": 141880,
+    "endMs": 141980
+  },
+  {
+    "text": "head",
+    "startMs": 141980,
+    "endMs": 142420
+  },
+  {
+    "text": "when",
+    "startMs": 142420,
+    "endMs": 143180
+  },
+  {
+    "text": "you",
+    "startMs": 143180,
+    "endMs": 143340
+  },
+  {
+    "text": "hear",
+    "startMs": 143340,
+    "endMs": 143580
+  },
+  {
+    "text": "this",
+    "startMs": 143580,
+    "endMs": 143860
+  },
+  {
+    "text": "stuff?",
+    "startMs": 143860,
+    "endMs": 144160
+  },
+  {
+    "text": "Your",
+    "startMs": 144860,
+    "endMs": 144980
+  },
+  {
+    "text": "ears",
+    "startMs": 144980,
+    "endMs": 145200
+  },
+  {
+    "text": "are",
+    "startMs": 145200,
+    "endMs": 145460
+  },
+  {
+    "text": "quicker",
+    "startMs": 145460,
+    "endMs": 145700
+  },
+  {
+    "text": "than",
+    "startMs": 145700,
+    "endMs": 145980
+  },
+  {
+    "text": "your",
+    "startMs": 145980,
+    "endMs": 146080
+  },
+  {
+    "text": "eyes.",
+    "startMs": 146080,
+    "endMs": 146340
+  },
+  {
+    "text": "You",
+    "startMs": 146740,
+    "endMs": 146840
+  },
+  {
+    "text": "react",
+    "startMs": 146840,
+    "endMs": 147180
+  },
+  {
+    "text": "to",
+    "startMs": 147180,
+    "endMs": 147400
+  },
+  {
+    "text": "a",
+    "startMs": 147400,
+    "endMs": 147500
+  },
+  {
+    "text": "sound",
+    "startMs": 147500,
+    "endMs": 148040
+  },
+  {
+    "text": "faster",
+    "startMs": 148040,
+    "endMs": 148440
+  },
+  {
+    "text": "than",
+    "startMs": 148440,
+    "endMs": 148920
+  },
+  {
+    "text": "you",
+    "startMs": 148920,
+    "endMs": 149080
+  },
+  {
+    "text": "react",
+    "startMs": 149080,
+    "endMs": 149500
+  },
+  {
+    "text": "to",
+    "startMs": 149500,
+    "endMs": 149820
+  },
+  {
+    "text": "a",
+    "startMs": 149820,
+    "endMs": 150140
+  },
+  {
+    "text": "flash",
+    "startMs": 150140,
+    "endMs": 150620
+  },
+  {
+    "text": "of",
+    "startMs": 150620,
+    "endMs": 150880
+  },
+  {
+    "text": "light.",
+    "startMs": 150880,
+    "endMs": 151140
+  },
+  {
+    "text": "That",
+    "startMs": 151700,
+    "endMs": 151880
+  },
+  {
+    "text": "makes",
+    "startMs": 151880,
+    "endMs": 152020
+  },
+  {
+    "text": "sense",
+    "startMs": 152020,
+    "endMs": 152300
+  },
+  {
+    "text": "when",
+    "startMs": 152300,
+    "endMs": 152560
+  },
+  {
+    "text": "you",
+    "startMs": 152560,
+    "endMs": 152680
+  },
+  {
+    "text": "think",
+    "startMs": 152680,
+    "endMs": 152840
+  },
+  {
+    "text": "about",
+    "startMs": 152840,
+    "endMs": 153140
+  },
+  {
+    "text": "what",
+    "startMs": 153140,
+    "endMs": 153380
+  },
+  {
+    "text": "hearing",
+    "startMs": 153380,
+    "endMs": 153640
+  },
+  {
+    "text": "is",
+    "startMs": 153640,
+    "endMs": 153900
+  },
+  {
+    "text": "for.",
+    "startMs": 153900,
+    "endMs": 154100
+  },
+  {
+    "text": "It's",
+    "startMs": 154420,
+    "endMs": 154680
+  },
+  {
+    "text": "your",
+    "startMs": 154680,
+    "endMs": 154800
+  },
+  {
+    "text": "alarm",
+    "startMs": 154800,
+    "endMs": 155040
+  },
+  {
+    "text": "system.",
+    "startMs": 155040,
+    "endMs": 155400
+  },
+  {
+    "text": "You",
+    "startMs": 155840,
+    "endMs": 155880
+  },
+  {
+    "text": "can",
+    "startMs": 155880,
+    "endMs": 156000
+  },
+  {
+    "text": "close",
+    "startMs": 156000,
+    "endMs": 156160
+  },
+  {
+    "text": "your",
+    "startMs": 156160,
+    "endMs": 156320
+  },
+  {
+    "text": "eyes,",
+    "startMs": 156320,
+    "endMs": 156580
+  },
+  {
+    "text": "but",
+    "startMs": 156620,
+    "endMs": 157020
+  },
+  {
+    "text": "you",
+    "startMs": 157020,
+    "endMs": 157220
+  },
+  {
+    "text": "can",
+    "startMs": 157220,
+    "endMs": 157440
+  },
+  {
+    "text": "close",
+    "startMs": 157440,
+    "endMs": 157740
+  },
+  {
+    "text": "your",
+    "startMs": 157740,
+    "endMs": 158040
+  },
+  {
+    "text": "ears",
+    "startMs": 158040,
+    "endMs": 158360
+  },
+  {
+    "text": "and",
+    "startMs": 158360,
+    "endMs": 158820
+  },
+  {
+    "text": "they're",
+    "startMs": 158820,
+    "endMs": 159280
+  },
+  {
+    "text": "listening",
+    "startMs": 159280,
+    "endMs": 159580
+  },
+  {
+    "text": "while",
+    "startMs": 159580,
+    "endMs": 159840
+  },
+  {
+    "text": "you",
+    "startMs": 159840,
+    "endMs": 160040
+  },
+  {
+    "text": "sleep.",
+    "startMs": 160040,
+    "endMs": 160380
+  },
+  {
+    "text": "Tiger's",
+    "startMs": 160920,
+    "endMs": 161220
+  },
+  {
+    "text": "lying",
+    "startMs": 161220,
+    "endMs": 161360
+  },
+  {
+    "text": "in",
+    "startMs": 161360,
+    "endMs": 161560
+  },
+  {
+    "text": "the",
+    "startMs": 161560,
+    "endMs": 161600
+  },
+  {
+    "text": "bearers,",
+    "startMs": 161600,
+    "endMs": 161900
+  },
+  {
+    "text": "right?",
+    "startMs": 162060,
+    "endMs": 162120
+  },
+  {
+    "text": "A",
+    "startMs": 162720,
+    "endMs": 162800
+  },
+  {
+    "text": "sudden",
+    "startMs": 162800,
+    "endMs": 163060
+  },
+  {
+    "text": "loud",
+    "startMs": 163060,
+    "endMs": 163240
+  },
+  {
+    "text": "noise",
+    "startMs": 163240,
+    "endMs": 163700
+  },
+  {
+    "text": "is",
+    "startMs": 163700,
+    "endMs": 163820
+  },
+  {
+    "text": "supposed",
+    "startMs": 163820,
+    "endMs": 164080
+  },
+  {
+    "text": "to",
+    "startMs": 164080,
+    "endMs": 164320
+  },
+  {
+    "text": "make",
+    "startMs": 164320,
+    "endMs": 164440
+  },
+  {
+    "text": "you",
+    "startMs": 164440,
+    "endMs": 164620
+  },
+  {
+    "text": "flinch",
+    "startMs": 164620,
+    "endMs": 164960
+  },
+  {
+    "text": "because",
+    "startMs": 164960,
+    "endMs": 165500
+  },
+  {
+    "text": "for",
+    "startMs": 165500,
+    "endMs": 165820
+  },
+  {
+    "text": "most",
+    "startMs": 165820,
+    "endMs": 165980
+  },
+  {
+    "text": "of",
+    "startMs": 165980,
+    "endMs": 166080
+  },
+  {
+    "text": "history,",
+    "startMs": 166080,
+    "endMs": 166460
+  },
+  {
+    "text": "a",
+    "startMs": 166520,
+    "endMs": 166620
+  },
+  {
+    "text": "sudden",
+    "startMs": 166620,
+    "endMs": 166840
+  },
+  {
+    "text": "loud",
+    "startMs": 166840,
+    "endMs": 167040
+  },
+  {
+    "text": "noise",
+    "startMs": 167040,
+    "endMs": 167700
+  },
+  {
+    "text": "meant",
+    "startMs": 167700,
+    "endMs": 167860
+  },
+  {
+    "text": "something",
+    "startMs": 167860,
+    "endMs": 168260
+  },
+  {
+    "text": "was",
+    "startMs": 168260,
+    "endMs": 168480
+  },
+  {
+    "text": "about",
+    "startMs": 168480,
+    "endMs": 168780
+  },
+  {
+    "text": "to",
+    "startMs": 168780,
+    "endMs": 169080
+  },
+  {
+    "text": "eat",
+    "startMs": 169080,
+    "endMs": 169400
+  },
+  {
+    "text": "you,",
+    "startMs": 169400,
+    "endMs": 169880
+  },
+  {
+    "text": "right?",
+    "startMs": 170220,
+    "endMs": 170520
+  },
+  {
+    "text": "When",
+    "startMs": 171440,
+    "endMs": 171740
+  },
+  {
+    "text": "your",
+    "startMs": 171740,
+    "endMs": 171880
+  },
+  {
+    "text": "audio",
+    "startMs": 171880,
+    "endMs": 172180
+  },
+  {
+    "text": "clips",
+    "startMs": 172180,
+    "endMs": 172600
+  },
+  {
+    "text": "to",
+    "startMs": 172600,
+    "endMs": 173720
+  },
+  {
+    "text": "starts",
+    "startMs": 173720,
+    "endMs": 173980
+  },
+  {
+    "text": "or",
+    "startMs": 173980,
+    "endMs": 174220
+  },
+  {
+    "text": "jumps",
+    "startMs": 174220,
+    "endMs": 174520
+  },
+  {
+    "text": "in",
+    "startMs": 174520,
+    "endMs": 174780
+  },
+  {
+    "text": "volume,",
+    "startMs": 174780,
+    "endMs": 175080
+  },
+  {
+    "text": "you're",
+    "startMs": 175080,
+    "endMs": 175540
+  },
+  {
+    "text": "setting",
+    "startMs": 175540,
+    "endMs": 175740
+  },
+  {
+    "text": "off",
+    "startMs": 175740,
+    "endMs": 176080
+  },
+  {
+    "text": "that",
+    "startMs": 176080,
+    "endMs": 176360
+  },
+  {
+    "text": "alarm.",
+    "startMs": 176360,
+    "endMs": 176640
+  },
+  {
+    "text": "The",
+    "startMs": 177160,
+    "endMs": 177200
+  },
+  {
+    "text": "viewer",
+    "startMs": 177200,
+    "endMs": 177360
+  },
+  {
+    "text": "flinches",
+    "startMs": 177360,
+    "endMs": 177820
+  },
+  {
+    "text": "and",
+    "startMs": 177820,
+    "endMs": 178220
+  },
+  {
+    "text": "the",
+    "startMs": 178220,
+    "endMs": 178340
+  },
+  {
+    "text": "easiest",
+    "startMs": 178340,
+    "endMs": 178620
+  },
+  {
+    "text": "way",
+    "startMs": 178620,
+    "endMs": 178900
+  },
+  {
+    "text": "to",
+    "startMs": 178900,
+    "endMs": 179040
+  },
+  {
+    "text": "make",
+    "startMs": 179040,
+    "endMs": 179180
+  },
+  {
+    "text": "it",
+    "startMs": 179180,
+    "endMs": 179380
+  },
+  {
+    "text": "stop",
+    "startMs": 179380,
+    "endMs": 179780
+  },
+  {
+    "text": "is",
+    "startMs": 179780,
+    "endMs": 180040
+  },
+  {
+    "text": "just",
+    "startMs": 180040,
+    "endMs": 180260
+  },
+  {
+    "text": "go",
+    "startMs": 180260,
+    "endMs": 180400
+  },
+  {
+    "text": "fuck",
+    "startMs": 180400,
+    "endMs": 180700
+  },
+  {
+    "text": "this,",
+    "startMs": 180700,
+    "endMs": 180920
+  },
+  {
+    "text": "I'm",
+    "startMs": 181080,
+    "endMs": 181120
+  },
+  {
+    "text": "scrolling",
+    "startMs": 181120,
+    "endMs": 181320
+  },
+  {
+    "text": "away.",
+    "startMs": 181320,
+    "endMs": 181720
+  },
+  {
+    "text": "The",
+    "startMs": 182840,
+    "endMs": 182940
+  },
+  {
+    "text": "quieter",
+    "startMs": 182940,
+    "endMs": 183360
+  },
+  {
+    "text": "kind",
+    "startMs": 183360,
+    "endMs": 183660
+  },
+  {
+    "text": "of",
+    "startMs": 183660,
+    "endMs": 183820
+  },
+  {
+    "text": "bad",
+    "startMs": 183820,
+    "endMs": 184060
+  },
+  {
+    "text": "audio",
+    "startMs": 184060,
+    "endMs": 184480
+  },
+  {
+    "text": "does",
+    "startMs": 184480,
+    "endMs": 185200
+  },
+  {
+    "text": "damage",
+    "startMs": 185200,
+    "endMs": 185580
+  },
+  {
+    "text": "as",
+    "startMs": 185580,
+    "endMs": 185740
+  },
+  {
+    "text": "well",
+    "startMs": 185740,
+    "endMs": 185940
+  },
+  {
+    "text": "though.",
+    "startMs": 185940,
+    "endMs": 186220
+  },
+  {
+    "text": "When",
+    "startMs": 186560,
+    "endMs": 186780
+  },
+  {
+    "text": "the",
+    "startMs": 186780,
+    "endMs": 186920
+  },
+  {
+    "text": "sound",
+    "startMs": 186920,
+    "endMs": 187140
+  },
+  {
+    "text": "is",
+    "startMs": 187140,
+    "endMs": 187400
+  },
+  {
+    "text": "muddy",
+    "startMs": 187400,
+    "endMs": 187660
+  },
+  {
+    "text": "or",
+    "startMs": 187660,
+    "endMs": 188120
+  },
+  {
+    "text": "echo",
+    "startMs": 188120,
+    "endMs": 188560
+  },
+  {
+    "text": "-y,",
+    "startMs": 188560,
+    "endMs": 188800
+  },
+  {
+    "text": "your",
+    "startMs": 189020,
+    "endMs": 189180
+  },
+  {
+    "text": "brain",
+    "startMs": 189180,
+    "endMs": 189460
+  },
+  {
+    "text": "has",
+    "startMs": 189460,
+    "endMs": 189660
+  },
+  {
+    "text": "to",
+    "startMs": 189660,
+    "endMs": 189840
+  },
+  {
+    "text": "work",
+    "startMs": 189840,
+    "endMs": 190060
+  },
+  {
+    "text": "harder",
+    "startMs": 190060,
+    "endMs": 190380
+  },
+  {
+    "text": "to",
+    "startMs": 190380,
+    "endMs": 190620
+  },
+  {
+    "text": "pull",
+    "startMs": 190620,
+    "endMs": 190860
+  },
+  {
+    "text": "the",
+    "startMs": 190860,
+    "endMs": 191020
+  },
+  {
+    "text": "words",
+    "startMs": 191020,
+    "endMs": 191220
+  },
+  {
+    "text": "out.",
+    "startMs": 191220,
+    "endMs": 191540
+  },
+  {
+    "text": "You",
+    "startMs": 192260,
+    "endMs": 192320
+  },
+  {
+    "text": "can",
+    "startMs": 192320,
+    "endMs": 192440
+  },
+  {
+    "text": "follow",
+    "startMs": 192440,
+    "endMs": 192740
+  },
+  {
+    "text": "it,",
+    "startMs": 192740,
+    "endMs": 192920
+  },
+  {
+    "text": "but",
+    "startMs": 192980,
+    "endMs": 193040
+  },
+  {
+    "text": "it's",
+    "startMs": 193040,
+    "endMs": 193220
+  },
+  {
+    "text": "frustrating,",
+    "startMs": 193220,
+    "endMs": 193340
+  },
+  {
+    "text": "it's",
+    "startMs": 194120,
+    "endMs": 195020
+  },
+  {
+    "text": "tiring,",
+    "startMs": 195020,
+    "endMs": 195400
+  },
+  {
+    "text": "and",
+    "startMs": 195800,
+    "endMs": 196020
+  },
+  {
+    "text": "people",
+    "startMs": 196020,
+    "endMs": 196200
+  },
+  {
+    "text": "don't",
+    "startMs": 196200,
+    "endMs": 196520
+  },
+  {
+    "text": "stay",
+    "startMs": 196520,
+    "endMs": 196760
+  },
+  {
+    "text": "long",
+    "startMs": 196760,
+    "endMs": 197180
+  },
+  {
+    "text": "with",
+    "startMs": 197180,
+    "endMs": 197440
+  },
+  {
+    "text": "something",
+    "startMs": 197440,
+    "endMs": 197680
+  },
+  {
+    "text": "that",
+    "startMs": 197680,
+    "endMs": 197900
+  },
+  {
+    "text": "tires",
+    "startMs": 197900,
+    "endMs": 198180
+  },
+  {
+    "text": "them.",
+    "startMs": 198180,
+    "endMs": 198460
+  },
+  {
+    "text": "There's",
+    "startMs": 198740,
+    "endMs": 199100
+  },
+  {
+    "text": "research",
+    "startMs": 199100,
+    "endMs": 199440
+  },
+  {
+    "text": "on",
+    "startMs": 199440,
+    "endMs": 199720
+  },
+  {
+    "text": "this.",
+    "startMs": 199720,
+    "endMs": 199880
+  },
+  {
+    "text": "It's",
+    "startMs": 200000,
+    "endMs": 200000
+  },
+  {
+    "text": "not",
+    "startMs": 200000,
+    "endMs": 200180
+  },
+  {
+    "text": "just",
+    "startMs": 200180,
+    "endMs": 200400
+  },
+  {
+    "text": "Vic",
+    "startMs": 200400,
+    "endMs": 200660
+  },
+  {
+    "text": "making",
+    "startMs": 200660,
+    "endMs": 200980
+  },
+  {
+    "text": "this",
+    "startMs": 200980,
+    "endMs": 201220
+  },
+  {
+    "text": "stuff",
+    "startMs": 201220,
+    "endMs": 201480
+  },
+  {
+    "text": "up.",
+    "startMs": 201480,
+    "endMs": 201780
+  },
+  {
+    "text": "People",
+    "startMs": 202380,
+    "endMs": 202700
+  },
+  {
+    "text": "heard",
+    "startMs": 202700,
+    "endMs": 202860
+  },
+  {
+    "text": "the",
+    "startMs": 202860,
+    "endMs": 203000
+  },
+  {
+    "text": "same",
+    "startMs": 203000,
+    "endMs": 203260
+  },
+  {
+    "text": "talks",
+    "startMs": 203260,
+    "endMs": 203520
+  },
+  {
+    "text": "and",
+    "startMs": 203520,
+    "endMs": 203900
+  },
+  {
+    "text": "interviews",
+    "startMs": 203900,
+    "endMs": 204240
+  },
+  {
+    "text": "once",
+    "startMs": 204240,
+    "endMs": 204860
+  },
+  {
+    "text": "with",
+    "startMs": 204860,
+    "endMs": 205060
+  },
+  {
+    "text": "good",
+    "startMs": 205060,
+    "endMs": 205320
+  },
+  {
+    "text": "audio",
+    "startMs": 205320,
+    "endMs": 205660
+  },
+  {
+    "text": "and",
+    "startMs": 205660,
+    "endMs": 206040
+  },
+  {
+    "text": "once",
+    "startMs": 206040,
+    "endMs": 206200
+  },
+  {
+    "text": "with",
+    "startMs": 206200,
+    "endMs": 206420
+  },
+  {
+    "text": "poor",
+    "startMs": 206420,
+    "endMs": 207000
+  },
+  {
+    "text": "audio.",
+    "startMs": 207000,
+    "endMs": 207620
+  },
+  {
+    "text": "And",
+    "startMs": 209720,
+    "endMs": 210280
+  },
+  {
+    "text": "what",
+    "startMs": 210280,
+    "endMs": 210840
+  },
+  {
+    "text": "happens",
+    "startMs": 210840,
+    "endMs": 211360
+  },
+  {
+    "text": "is",
+    "startMs": 211360,
+    "endMs": 211780
+  },
+  {
+    "text": "the",
+    "startMs": 211780,
+    "endMs": 212140
+  },
+  {
+    "text": "same",
+    "startMs": 212140,
+    "endMs": 212400
+  },
+  {
+    "text": "words",
+    "startMs": 212400,
+    "endMs": 212620
+  },
+  {
+    "text": "with",
+    "startMs": 212620,
+    "endMs": 212960
+  },
+  {
+    "text": "the",
+    "startMs": 212960,
+    "endMs": 213120
+  },
+  {
+    "text": "same",
+    "startMs": 213120,
+    "endMs": 213300
+  },
+  {
+    "text": "people",
+    "startMs": 213300,
+    "endMs": 213580
+  },
+  {
+    "text": "talking.",
+    "startMs": 213580,
+    "endMs": 213900
+  },
+  {
+    "text": "With",
+    "startMs": 214280,
+    "endMs": 214680
+  },
+  {
+    "text": "the",
+    "startMs": 214680,
+    "endMs": 214920
+  },
+  {
+    "text": "poor",
+    "startMs": 214920,
+    "endMs": 215420
+  },
+  {
+    "text": "audio,",
+    "startMs": 215420,
+    "endMs": 215980
+  },
+  {
+    "text": "people",
+    "startMs": 216320,
+    "endMs": 220040
+  },
+  {
+    "text": "who",
+    "startMs": 220040,
+    "endMs": 220040
+  },
+  {
+    "text": "and",
+    "startMs": 220040,
+    "endMs": 220300
+  },
+  {
+    "text": "the",
+    "startMs": 220300,
+    "endMs": 220420
+  },
+  {
+    "text": "research",
+    "startMs": 220420,
+    "endMs": 220820
+  },
+  {
+    "text": "is",
+    "startMs": 220820,
+    "endMs": 221120
+  },
+  {
+    "text": "just",
+    "startMs": 221120,
+    "endMs": 221300
+  },
+  {
+    "text": "less",
+    "startMs": 221300,
+    "endMs": 221500
+  },
+  {
+    "text": "important.",
+    "startMs": 221500,
+    "endMs": 221760
+  },
+  {
+    "text": "When",
+    "startMs": 222780,
+    "endMs": 223020
+  },
+  {
+    "text": "something",
+    "startMs": 223020,
+    "endMs": 223240
+  },
+  {
+    "text": "is",
+    "startMs": 223240,
+    "endMs": 223400
+  },
+  {
+    "text": "hard",
+    "startMs": 223400,
+    "endMs": 223600
+  },
+  {
+    "text": "to",
+    "startMs": 223600,
+    "endMs": 223720
+  },
+  {
+    "text": "take",
+    "startMs": 223720,
+    "endMs": 224060
+  },
+  {
+    "text": "in,",
+    "startMs": 224060,
+    "endMs": 224220
+  },
+  {
+    "text": "it",
+    "startMs": 225940,
+    "endMs": 226440
+  },
+  {
+    "text": "feels",
+    "startMs": 226440,
+    "endMs": 226680
+  },
+  {
+    "text": "less",
+    "startMs": 226680,
+    "endMs": 228400
+  },
+  {
+    "text": "I'm",
+    "startMs": 228400,
+    "endMs": 228740
+  },
+  {
+    "text": "a",
+    "startMs": 228740,
+    "endMs": 228780
+  },
+  {
+    "text": "child.",
+    "startMs": 228780,
+    "endMs": 228960
+  },
+  {
+    "text": "It",
+    "startMs": 229380,
+    "endMs": 229400
+  },
+  {
+    "text": "feels",
+    "startMs": 229400,
+    "endMs": 229640
+  },
+  {
+    "text": "less",
+    "startMs": 229640,
+    "endMs": 229920
+  },
+  {
+    "text": "believable.",
+    "startMs": 229920,
+    "endMs": 230400
+  },
+  {
+    "text": "Bad",
+    "startMs": 230880,
+    "endMs": 230980
+  },
+  {
+    "text": "audio",
+    "startMs": 230980,
+    "endMs": 231220
+  },
+  {
+    "text": "makes",
+    "startMs": 231220,
+    "endMs": 231600
+  },
+  {
+    "text": "you",
+    "startMs": 231600,
+    "endMs": 231900
+  },
+  {
+    "text": "sound",
+    "startMs": 231900,
+    "endMs": 232200
+  },
+  {
+    "text": "like",
+    "startMs": 232200,
+    "endMs": 232420
+  },
+  {
+    "text": "you",
+    "startMs": 232420,
+    "endMs": 232560
+  },
+  {
+    "text": "know",
+    "startMs": 232560,
+    "endMs": 232740
+  },
+  {
+    "text": "less",
+    "startMs": 232740,
+    "endMs": 233060
+  },
+  {
+    "text": "than",
+    "startMs": 233060,
+    "endMs": 233300
+  },
+  {
+    "text": "you",
+    "startMs": 233300,
+    "endMs": 233480
+  },
+  {
+    "text": "do",
+    "startMs": 233480,
+    "endMs": 233780
+  },
+  {
+    "text": "and",
+    "startMs": 233780,
+    "endMs": 234480
+  },
+  {
+    "text": "no",
+    "startMs": 234480,
+    "endMs": 234780
+  },
+  {
+    "text": "camera",
+    "startMs": 234780,
+    "endMs": 235220
+  },
+  {
+    "text": "fixes",
+    "startMs": 235220,
+    "endMs": 235920
+  },
+  {
+    "text": "that.",
+    "startMs": 235920,
+    "endMs": 236340
+  },
+  {
+    "text": "FX5s,",
+    "startMs": 236980,
+    "endMs": 237480
+  },
+  {
+    "text": "3s,",
+    "startMs": 237540,
+    "endMs": 238060
+  },
+  {
+    "text": "6s,",
+    "startMs": 238120,
+    "endMs": 238500
+  },
+  {
+    "text": "whatever.",
+    "startMs": 238680,
+    "endMs": 238840
+  },
+  {
+    "text": "It's",
+    "startMs": 239800,
+    "endMs": 240300
+  },
+  {
+    "text": "just",
+    "startMs": 240300,
+    "endMs": 240580
+  },
+  {
+    "text": "not",
+    "startMs": 240580,
+    "endMs": 240860
+  },
+  {
+    "text": "going",
+    "startMs": 240860,
+    "endMs": 241100
+  },
+  {
+    "text": "to",
+    "startMs": 241100,
+    "endMs": 241260
+  },
+  {
+    "text": "fix",
+    "startMs": 241260,
+    "endMs": 241460
+  },
+  {
+    "text": "it.",
+    "startMs": 241460,
+    "endMs": 241660
+  },
+  {
+    "text": "This",
+    "startMs": 242260,
+    "endMs": 242480
+  },
+  {
+    "text": "is",
+    "startMs": 242480,
+    "endMs": 242640
+  },
+  {
+    "text": "the",
+    "startMs": 242640,
+    "endMs": 242740
+  },
+  {
+    "text": "part",
+    "startMs": 242740,
+    "endMs": 242940
+  },
+  {
+    "text": "I",
+    "startMs": 242940,
+    "endMs": 243220
+  },
+  {
+    "text": "really",
+    "startMs": 243220,
+    "endMs": 243420
+  },
+  {
+    "text": "would",
+    "startMs": 243420,
+    "endMs": 243660
+  },
+  {
+    "text": "like",
+    "startMs": 243660,
+    "endMs": 243820
+  },
+  {
+    "text": "for",
+    "startMs": 243820,
+    "endMs": 244000
+  },
+  {
+    "text": "you",
+    "startMs": 244000,
+    "endMs": 244260
+  },
+  {
+    "text": "to",
+    "startMs": 244260,
+    "endMs": 244720
+  },
+  {
+    "text": "take",
+    "startMs": 244720,
+    "endMs": 245000
+  },
+  {
+    "text": "away.",
+    "startMs": 245000,
+    "endMs": 245260
+  },
+  {
+    "text": "We",
+    "startMs": 245600,
+    "endMs": 245620
+  },
+  {
+    "text": "watch",
+    "startMs": 245620,
+    "endMs": 245800
+  },
+  {
+    "text": "videos",
+    "startMs": 245800,
+    "endMs": 246080
+  },
+  {
+    "text": "with",
+    "startMs": 246080,
+    "endMs": 246280
+  },
+  {
+    "text": "our",
+    "startMs": 246280,
+    "endMs": 246380
+  },
+  {
+    "text": "ears",
+    "startMs": 246380,
+    "endMs": 246560
+  },
+  {
+    "text": "too.",
+    "startMs": 246560,
+    "endMs": 246860
+  },
+  {
+    "text": "I've",
+    "startMs": 246860,
+    "endMs": 247120
+  },
+  {
+    "text": "said",
+    "startMs": 247120,
+    "endMs": 247240
+  },
+  {
+    "text": "this",
+    "startMs": 247240,
+    "endMs": 247420
+  },
+  {
+    "text": "for",
+    "startMs": 247420,
+    "endMs": 247580
+  },
+  {
+    "text": "years.",
+    "startMs": 247580,
+    "endMs": 247800
+  },
+  {
+    "text": "When",
+    "startMs": 248320,
+    "endMs": 248380
+  },
+  {
+    "text": "people",
+    "startMs": 248380,
+    "endMs": 248560
+  },
+  {
+    "text": "hear",
+    "startMs": 248560,
+    "endMs": 248940
+  },
+  {
+    "text": "of",
+    "startMs": 248940,
+    "endMs": 249140
+  },
+  {
+    "text": "bad",
+    "startMs": 249140,
+    "endMs": 249320
+  },
+  {
+    "text": "audio,",
+    "startMs": 249320,
+    "endMs": 249680
+  },
+  {
+    "text": "they",
+    "startMs": 250100,
+    "endMs": 250300
+  },
+  {
+    "text": "picture",
+    "startMs": 250300,
+    "endMs": 250600
+  },
+  {
+    "text": "the",
+    "startMs": 250600,
+    "endMs": 250800
+  },
+  {
+    "text": "started",
+    "startMs": 250800,
+    "endMs": 251120
+  },
+  {
+    "text": "garbage,",
+    "startMs": 251120,
+    "endMs": 251440
+  },
+  {
+    "text": "trash,",
+    "startMs": 251460,
+    "endMs": 252040
+  },
+  {
+    "text": "junk",
+    "startMs": 252640,
+    "endMs": 252640
+  },
+  {
+    "text": "rubbish,",
+    "startMs": 252640,
+    "endMs": 252960
+  },
+  {
+    "text": "a",
+    "startMs": 253380,
+    "endMs": 253440
+  },
+  {
+    "text": "windblasted",
+    "startMs": 253440,
+    "endMs": 254120
+  },
+  {
+    "text": "mic,",
+    "startMs": 254120,
+    "endMs": 254380
+  },
+  {
+    "text": "a",
+    "startMs": 254460,
+    "endMs": 254600
+  },
+  {
+    "text": "phone",
+    "startMs": 254600,
+    "endMs": 254960
+  },
+  {
+    "text": "in",
+    "startMs": 254960,
+    "endMs": 255260
+  },
+  {
+    "text": "a",
+    "startMs": 255260,
+    "endMs": 255340
+  },
+  {
+    "text": "pocket.",
+    "startMs": 255340,
+    "endMs": 255720
+  },
+  {
+    "text": "That's",
+    "startMs": 256240,
+    "endMs": 256640
+  },
+  {
+    "text": "the",
+    "startMs": 256640,
+    "endMs": 256760
+  },
+  {
+    "text": "obvious",
+    "startMs": 256760,
+    "endMs": 257120
+  },
+  {
+    "text": "stuff",
+    "startMs": 257120,
+    "endMs": 257500
+  },
+  {
+    "text": "and",
+    "startMs": 257500,
+    "endMs": 257860
+  },
+  {
+    "text": "most",
+    "startMs": 257860,
+    "endMs": 258200
+  },
+  {
+    "text": "of",
+    "startMs": 258200,
+    "endMs": 258400
+  },
+  {
+    "text": "you",
+    "startMs": 258400,
+    "endMs": 258520
+  },
+  {
+    "text": "have",
+    "startMs": 258520,
+    "endMs": 258660
+  },
+  {
+    "text": "already",
+    "startMs": 258660,
+    "endMs": 258940
+  },
+  {
+    "text": "fixed",
+    "startMs": 258940,
+    "endMs": 259360
+  },
+  {
+    "text": "that.",
+    "startMs": 259360,
+    "endMs": 259680
+  },
+  {
+    "text": "The",
+    "startMs": 260060,
+    "endMs": 260280
+  },
+  {
+    "text": "bad",
+    "startMs": 260280,
+    "endMs": 260540
+  },
+  {
+    "text": "audio",
+    "startMs": 260540,
+    "endMs": 260760
+  },
+  {
+    "text": "I",
+    "startMs": 260760,
+    "endMs": 261400
+  },
+  {
+    "text": "hear",
+    "startMs": 261400,
+    "endMs": 261600
+  },
+  {
+    "text": "all",
+    "startMs": 261600,
+    "endMs": 261740
+  },
+  {
+    "text": "the",
+    "startMs": 261740,
+    "endMs": 261840
+  },
+  {
+    "text": "time",
+    "startMs": 261840,
+    "endMs": 262040
+  },
+  {
+    "text": "is",
+    "startMs": 262040,
+    "endMs": 262220
+  },
+  {
+    "text": "suckler",
+    "startMs": 262220,
+    "endMs": 262680
+  },
+  {
+    "text": "and",
+    "startMs": 262680,
+    "endMs": 262880
+  },
+  {
+    "text": "it",
+    "startMs": 262880,
+    "endMs": 262980
+  },
+  {
+    "text": "comes",
+    "startMs": 262980,
+    "endMs": 263140
+  },
+  {
+    "text": "from",
+    "startMs": 263140,
+    "endMs": 263320
+  },
+  {
+    "text": "people",
+    "startMs": 263320,
+    "endMs": 263620
+  },
+  {
+    "text": "who",
+    "startMs": 263620,
+    "endMs": 263780
+  },
+  {
+    "text": "think",
+    "startMs": 263780,
+    "endMs": 263980
+  },
+  {
+    "text": "they're",
+    "startMs": 263980,
+    "endMs": 264400
+  },
+  {
+    "text": "sound",
+    "startMs": 264400,
+    "endMs": 264580
+  },
+  {
+    "text": "is",
+    "startMs": 264580,
+    "endMs": 264800
+  },
+  {
+    "text": "fine.",
+    "startMs": 264800,
+    "endMs": 265320
+  },
+  {
+    "text": "Oh",
+    "startMs": 265900,
+    "endMs": 265960
+  },
+  {
+    "text": "it's",
+    "startMs": 265960,
+    "endMs": 266200
+  },
+  {
+    "text": "perfect,",
+    "startMs": 266200,
+    "endMs": 266600
+  },
+  {
+    "text": "my",
+    "startMs": 266600,
+    "endMs": 266960
+  },
+  {
+    "text": "sound",
+    "startMs": 266960,
+    "endMs": 267280
+  },
+  {
+    "text": "is",
+    "startMs": 267280,
+    "endMs": 267460
+  },
+  {
+    "text": "perfect,",
+    "startMs": 267460,
+    "endMs": 267760
+  },
+  {
+    "text": "you",
+    "startMs": 267980,
+    "endMs": 268060
+  },
+  {
+    "text": "can't",
+    "startMs": 268060,
+    "endMs": 268340
+  },
+  {
+    "text": "hear",
+    "startMs": 268340,
+    "endMs": 268460
+  },
+  {
+    "text": "it,",
+    "startMs": 268460,
+    "endMs": 268560
+  },
+  {
+    "text": "I",
+    "startMs": 268580,
+    "endMs": 268580
+  },
+  {
+    "text": "can't",
+    "startMs": 268580,
+    "endMs": 268780
+  },
+  {
+    "text": "remember.",
+    "startMs": 268780,
+    "endMs": 268880
+  },
+  {
+    "text": "Clipping",
+    "startMs": 269380,
+    "endMs": 269820
+  },
+  {
+    "text": "is",
+    "startMs": 269820,
+    "endMs": 269980
+  },
+  {
+    "text": "one.",
+    "startMs": 269980,
+    "endMs": 270160
+  },
+  {
+    "text": "You're",
+    "startMs": 270660,
+    "endMs": 270700
+  },
+  {
+    "text": "talking",
+    "startMs": 270700,
+    "endMs": 270920
+  },
+  {
+    "text": "at",
+    "startMs": 270920,
+    "endMs": 271140
+  },
+  {
+    "text": "a",
+    "startMs": 271140,
+    "endMs": 271200
+  },
+  {
+    "text": "normal",
+    "startMs": 271200,
+    "endMs": 271400
+  },
+  {
+    "text": "level,",
+    "startMs": 271400,
+    "endMs": 271840
+  },
+  {
+    "text": "then",
+    "startMs": 272200,
+    "endMs": 272280
+  },
+  {
+    "text": "you",
+    "startMs": 272280,
+    "endMs": 272420
+  },
+  {
+    "text": "laugh",
+    "startMs": 272420,
+    "endMs": 272900
+  },
+  {
+    "text": "or",
+    "startMs": 272900,
+    "endMs": 273200
+  },
+  {
+    "text": "get",
+    "startMs": 273200,
+    "endMs": 273480
+  },
+  {
+    "text": "excited",
+    "startMs": 273480,
+    "endMs": 274000
+  },
+  {
+    "text": "and",
+    "startMs": 274000,
+    "endMs": 274320
+  },
+  {
+    "text": "the",
+    "startMs": 274320,
+    "endMs": 274420
+  },
+  {
+    "text": "top",
+    "startMs": 274420,
+    "endMs": 274620
+  },
+  {
+    "text": "of",
+    "startMs": 274620,
+    "endMs": 274820
+  },
+  {
+    "text": "this,",
+    "startMs": 274820,
+    "endMs": 275080
+  },
+  {
+    "text": "sorry,",
+    "startMs": 275280,
+    "endMs": 275560
+  },
+  {
+    "text": "pop",
+    "startMs": 275860,
+    "endMs": 276080
+  },
+  {
+    "text": "it",
+    "startMs": 276080,
+    "endMs": 276200
+  },
+  {
+    "text": "to",
+    "startMs": 276200,
+    "endMs": 276280
+  },
+  {
+    "text": "sound",
+    "startMs": 276280,
+    "endMs": 276460
+  },
+  {
+    "text": "gets",
+    "startMs": 276460,
+    "endMs": 276640
+  },
+  {
+    "text": "chopped",
+    "startMs": 276640,
+    "endMs": 276920
+  },
+  {
+    "text": "off.",
+    "startMs": 276920,
+    "endMs": 277200
+  },
+  {
+    "text": "It",
+    "startMs": 277640,
+    "endMs": 277720
+  },
+  {
+    "text": "crackles",
+    "startMs": 277720,
+    "endMs": 278280
+  },
+  {
+    "text": "for",
+    "startMs": 278280,
+    "endMs": 278560
+  },
+  {
+    "text": "half",
+    "startMs": 278560,
+    "endMs": 278740
+  },
+  {
+    "text": "a",
+    "startMs": 278740,
+    "endMs": 278900
+  },
+  {
+    "text": "second.",
+    "startMs": 278900,
+    "endMs": 279180
+  },
+  {
+    "text": "You",
+    "startMs": 279640,
+    "endMs": 279700
+  },
+  {
+    "text": "might",
+    "startMs": 279700,
+    "endMs": 279820
+  },
+  {
+    "text": "notice",
+    "startMs": 279820,
+    "endMs": 280160
+  },
+  {
+    "text": "it",
+    "startMs": 280160,
+    "endMs": 280340
+  },
+  {
+    "text": "while",
+    "startMs": 280340,
+    "endMs": 280480
+  },
+  {
+    "text": "you",
+    "startMs": 280480,
+    "endMs": 280620
+  },
+  {
+    "text": "edit",
+    "startMs": 280620,
+    "endMs": 280840
+  },
+  {
+    "text": "but",
+    "startMs": 280840,
+    "endMs": 281420
+  },
+  {
+    "text": "your",
+    "startMs": 281420,
+    "endMs": 281700
+  },
+  {
+    "text": "viewer",
+    "startMs": 281700,
+    "endMs": 281940
+  },
+  {
+    "text": "feels",
+    "startMs": 281940,
+    "endMs": 282400
+  },
+  {
+    "text": "it",
+    "startMs": 282400,
+    "endMs": 282580
+  },
+  {
+    "text": "especially",
+    "startMs": 282580,
+    "endMs": 282820
+  },
+  {
+    "text": "the",
+    "startMs": 282820,
+    "endMs": 283200
+  },
+  {
+    "text": "ones",
+    "startMs": 283200,
+    "endMs": 283320
+  },
+  {
+    "text": "we're",
+    "startMs": 283320,
+    "endMs": 283540
+  },
+  {
+    "text": "listening",
+    "startMs": 283540,
+    "endMs": 283680
+  },
+  {
+    "text": "on",
+    "startMs": 283680,
+    "endMs": 283900
+  },
+  {
+    "text": "in",
+    "startMs": 283900,
+    "endMs": 284000
+  },
+  {
+    "text": "headphones.",
+    "startMs": 284000,
+    "endMs": 284180
+  },
+  {
+    "text": "The",
+    "startMs": 285400,
+    "endMs": 285520
+  },
+  {
+    "text": "worst",
+    "startMs": 285520,
+    "endMs": 285640
+  },
+  {
+    "text": "one",
+    "startMs": 285640,
+    "endMs": 285820
+  },
+  {
+    "text": "is",
+    "startMs": 285820,
+    "endMs": 285960
+  },
+  {
+    "text": "this.",
+    "startMs": 285960,
+    "endMs": 286120
+  },
+  {
+    "text": "Your",
+    "startMs": 286900,
+    "endMs": 287120
+  },
+  {
+    "text": "mic",
+    "startMs": 287120,
+    "endMs": 287300
+  },
+  {
+    "text": "is",
+    "startMs": 287300,
+    "endMs": 287520
+  },
+  {
+    "text": "a",
+    "startMs": 287520,
+    "endMs": 287600
+  },
+  {
+    "text": "bit",
+    "startMs": 287600,
+    "endMs": 287720
+  },
+  {
+    "text": "low",
+    "startMs": 287720,
+    "endMs": 288000
+  },
+  {
+    "text": "so",
+    "startMs": 288000,
+    "endMs": 288960
+  },
+  {
+    "text": "the",
+    "startMs": 288960,
+    "endMs": 289420
+  },
+  {
+    "text": "viewer",
+    "startMs": 289420,
+    "endMs": 289680
+  },
+  {
+    "text": "turns",
+    "startMs": 289680,
+    "endMs": 290020
+  },
+  {
+    "text": "their",
+    "startMs": 290020,
+    "endMs": 290280
+  },
+  {
+    "text": "volume",
+    "startMs": 290280,
+    "endMs": 290620
+  },
+  {
+    "text": "up",
+    "startMs": 290620,
+    "endMs": 290820
+  },
+  {
+    "text": "to",
+    "startMs": 290820,
+    "endMs": 291060
+  },
+  {
+    "text": "hear",
+    "startMs": 291060,
+    "endMs": 291360
+  },
+  {
+    "text": "you",
+    "startMs": 291360,
+    "endMs": 291560
+  },
+  {
+    "text": "just",
+    "startMs": 291560,
+    "endMs": 291740
+  },
+  {
+    "text": "a",
+    "startMs": 291740,
+    "endMs": 291880
+  },
+  {
+    "text": "little",
+    "startMs": 291880,
+    "endMs": 292120
+  },
+  {
+    "text": "bit.",
+    "startMs": 292120,
+    "endMs": 292360
+  },
+  {
+    "text": "Then",
+    "startMs": 292800,
+    "endMs": 292980
+  },
+  {
+    "text": "the",
+    "startMs": 292980,
+    "endMs": 293120
+  },
+  {
+    "text": "music",
+    "startMs": 293120,
+    "endMs": 293320
+  },
+  {
+    "text": "comes",
+    "startMs": 293320,
+    "endMs": 293620
+  },
+  {
+    "text": "in.",
+    "startMs": 293620,
+    "endMs": 293820
+  },
+  {
+    "text": "It",
+    "startMs": 294100,
+    "endMs": 294540
+  },
+  {
+    "text": "makes",
+    "startMs": 294540,
+    "endMs": 295940
+  },
+  {
+    "text": "fire",
+    "startMs": 295940,
+    "endMs": 297720
+  },
+  {
+    "text": "louder",
+    "startMs": 297720,
+    "endMs": 297980
+  },
+  {
+    "text": "than",
+    "startMs": 297980,
+    "endMs": 302980
+  },
+  {
+    "text": "your",
+    "startMs": 302980,
+    "endMs": 303180
+  },
+  {
+    "text": "the",
+    "startMs": 303180,
+    "endMs": 303380
+  },
+  {
+    "text": "work",
+    "startMs": 303380,
+    "endMs": 303560
+  },
+  {
+    "text": "of",
+    "startMs": 303560,
+    "endMs": 303780
+  },
+  {
+    "text": "turning",
+    "startMs": 303780,
+    "endMs": 304100
+  },
+  {
+    "text": "you",
+    "startMs": 304100,
+    "endMs": 304300
+  },
+  {
+    "text": "up,",
+    "startMs": 304300,
+    "endMs": 304540
+  },
+  {
+    "text": "that's",
+    "startMs": 304760,
+    "endMs": 304940
+  },
+  {
+    "text": "your",
+    "startMs": 304940,
+    "endMs": 305020
+  },
+  {
+    "text": "fault.",
+    "startMs": 305020,
+    "endMs": 305320
+  },
+  {
+    "text": "Then",
+    "startMs": 305800,
+    "endMs": 305880
+  },
+  {
+    "text": "you",
+    "startMs": 305880,
+    "endMs": 306040
+  },
+  {
+    "text": "punish",
+    "startMs": 306040,
+    "endMs": 306340
+  },
+  {
+    "text": "them",
+    "startMs": 306340,
+    "endMs": 306720
+  },
+  {
+    "text": "for",
+    "startMs": 306720,
+    "endMs": 307000
+  },
+  {
+    "text": "it.",
+    "startMs": 307000,
+    "endMs": 307240
+  },
+  {
+    "text": "For",
+    "startMs": 308060,
+    "endMs": 308360
+  },
+  {
+    "text": "me",
+    "startMs": 308360,
+    "endMs": 308520
+  },
+  {
+    "text": "that's",
+    "startMs": 308520,
+    "endMs": 309080
+  },
+  {
+    "text": "the",
+    "startMs": 309080,
+    "endMs": 309200
+  },
+  {
+    "text": "worst",
+    "startMs": 309200,
+    "endMs": 309380
+  },
+  {
+    "text": "of",
+    "startMs": 309380,
+    "endMs": 309560
+  },
+  {
+    "text": "the",
+    "startMs": 309560,
+    "endMs": 309640
+  },
+  {
+    "text": "lot.",
+    "startMs": 309640,
+    "endMs": 309820
+  },
+  {
+    "text": "Anything",
+    "startMs": 310160,
+    "endMs": 310380
+  },
+  {
+    "text": "that's",
+    "startMs": 310380,
+    "endMs": 310780
+  },
+  {
+    "text": "in",
+    "startMs": 310780,
+    "endMs": 310840
+  },
+  {
+    "text": "the",
+    "startMs": 310840,
+    "endMs": 310920
+  },
+  {
+    "text": "salt",
+    "startMs": 310920,
+    "endMs": 311120
+  },
+  {
+    "text": "and",
+    "startMs": 311120,
+    "endMs": 311300
+  },
+  {
+    "text": "the",
+    "startMs": 311300,
+    "endMs": 311380
+  },
+  {
+    "text": "senses",
+    "startMs": 311380,
+    "endMs": 311620
+  },
+  {
+    "text": "counts,",
+    "startMs": 311620,
+    "endMs": 311960
+  },
+  {
+    "text": "a",
+    "startMs": 312540,
+    "endMs": 312560
+  },
+  {
+    "text": "level",
+    "startMs": 312560,
+    "endMs": 312860
+  },
+  {
+    "text": "that",
+    "startMs": 312860,
+    "endMs": 313040
+  },
+  {
+    "text": "jumps",
+    "startMs": 313040,
+    "endMs": 313220
+  },
+  {
+    "text": "between",
+    "startMs": 313220,
+    "endMs": 313520
+  },
+  {
+    "text": "two",
+    "startMs": 313520,
+    "endMs": 313760
+  },
+  {
+    "text": "clips,",
+    "startMs": 313760,
+    "endMs": 314020
+  },
+  {
+    "text": "a",
+    "startMs": 314400,
+    "endMs": 314420
+  },
+  {
+    "text": "room",
+    "startMs": 314420,
+    "endMs": 314560
+  },
+  {
+    "text": "so",
+    "startMs": 314560,
+    "endMs": 314780
+  },
+  {
+    "text": "echoey,",
+    "startMs": 314780,
+    "endMs": 315500
+  },
+  {
+    "text": "you",
+    "startMs": 315640,
+    "endMs": 315640
+  },
+  {
+    "text": "sound",
+    "startMs": 315640,
+    "endMs": 315840
+  },
+  {
+    "text": "like",
+    "startMs": 315840,
+    "endMs": 316060
+  },
+  {
+    "text": "you're",
+    "startMs": 316060,
+    "endMs": 316260
+  },
+  {
+    "text": "in",
+    "startMs": 316260,
+    "endMs": 316400
+  },
+  {
+    "text": "the",
+    "startMs": 316400,
+    "endMs": 316480
+  },
+  {
+    "text": "bathroom,",
+    "startMs": 316480,
+    "endMs": 316800
+  },
+  {
+    "text": "a",
+    "startMs": 317620,
+    "endMs": 317660
+  },
+  {
+    "text": "sound",
+    "startMs": 317660,
+    "endMs": 318040
+  },
+  {
+    "text": "effect",
+    "startMs": 318040,
+    "endMs": 318300
+  },
+  {
+    "text": "twice",
+    "startMs": 318300,
+    "endMs": 318600
+  },
+  {
+    "text": "as",
+    "startMs": 318600,
+    "endMs": 318840
+  },
+  {
+    "text": "loud",
+    "startMs": 318840,
+    "endMs": 318960
+  },
+  {
+    "text": "as",
+    "startMs": 318960,
+    "endMs": 319120
+  },
+  {
+    "text": "everything",
+    "startMs": 319120,
+    "endMs": 319360
+  },
+  {
+    "text": "around",
+    "startMs": 319360,
+    "endMs": 319720
+  },
+  {
+    "text": "it.",
+    "startMs": 319720,
+    "endMs": 319980
+  },
+  {
+    "text": "None",
+    "startMs": 320320,
+    "endMs": 320480
+  },
+  {
+    "text": "of",
+    "startMs": 320480,
+    "endMs": 320680
+  },
+  {
+    "text": "it",
+    "startMs": 320680,
+    "endMs": 320780
+  },
+  {
+    "text": "is",
+    "startMs": 320780,
+    "endMs": 321060
+  },
+  {
+    "text": "noise",
+    "startMs": 321060,
+    "endMs": 321380
+  },
+  {
+    "text": "exactly",
+    "startMs": 321380,
+    "endMs": 322080
+  },
+  {
+    "text": "but",
+    "startMs": 322080,
+    "endMs": 322540
+  },
+  {
+    "text": "uneven",
+    "startMs": 322540,
+    "endMs": 322800
+  },
+  {
+    "text": "is",
+    "startMs": 322800,
+    "endMs": 323360
+  },
+  {
+    "text": "enough",
+    "startMs": 323360,
+    "endMs": 323700
+  },
+  {
+    "text": "to",
+    "startMs": 323700,
+    "endMs": 324040
+  },
+  {
+    "text": "lose",
+    "startMs": 324040,
+    "endMs": 324360
+  },
+  {
+    "text": "someone",
+    "startMs": 324360,
+    "endMs": 324780
+  },
+  {
+    "text": "and",
+    "startMs": 324780,
+    "endMs": 325300
+  },
+  {
+    "text": "I",
+    "startMs": 325300,
+    "endMs": 325460
+  },
+  {
+    "text": "know",
+    "startMs": 325460,
+    "endMs": 325620
+  },
+  {
+    "text": "you're",
+    "startMs": 325620,
+    "endMs": 325780
+  },
+  {
+    "text": "still",
+    "startMs": 325780,
+    "endMs": 325940
+  },
+  {
+    "text": "here",
+    "startMs": 325940,
+    "endMs": 326180
+  },
+  {
+    "text": "because",
+    "startMs": 326180,
+    "endMs": 326420
+  },
+  {
+    "text": "you're",
+    "startMs": 326420,
+    "endMs": 326540
+  },
+  {
+    "text": "that",
+    "startMs": 326540,
+    "endMs": 326680
+  },
+  {
+    "text": "someone",
+    "startMs": 326680,
+    "endMs": 326920
+  },
+  {
+    "text": "who",
+    "startMs": 326920,
+    "endMs": 327120
+  },
+  {
+    "text": "didn't",
+    "startMs": 327120,
+    "endMs": 327300
+  },
+  {
+    "text": "leave.",
+    "startMs": 327300,
+    "endMs": 327520
+  },
+  {
+    "text": "Thanks.",
+    "startMs": 327920,
+    "endMs": 328060
+  },
+  {
+    "text": "The",
+    "startMs": 328420,
+    "endMs": 328560
+  },
+  {
+    "text": "thing",
+    "startMs": 328560,
+    "endMs": 328720
+  },
+  {
+    "text": "is",
+    "startMs": 328720,
+    "endMs": 328860
+  },
+  {
+    "text": "people",
+    "startMs": 328860,
+    "endMs": 329040
+  },
+  {
+    "text": "become",
+    "startMs": 329040,
+    "endMs": 329420
+  },
+  {
+    "text": "known",
+    "startMs": 329420,
+    "endMs": 329620
+  },
+  {
+    "text": "for",
+    "startMs": 329620,
+    "endMs": 329800
+  },
+  {
+    "text": "bad",
+    "startMs": 329800,
+    "endMs": 330000
+  },
+  {
+    "text": "audio",
+    "startMs": 330000,
+    "endMs": 330280
+  },
+  {
+    "text": "far",
+    "startMs": 330280,
+    "endMs": 330680
+  },
+  {
+    "text": "quicker",
+    "startMs": 330680,
+    "endMs": 330940
+  },
+  {
+    "text": "than",
+    "startMs": 330940,
+    "endMs": 331220
+  },
+  {
+    "text": "they",
+    "startMs": 331220,
+    "endMs": 331320
+  },
+  {
+    "text": "become",
+    "startMs": 331320,
+    "endMs": 331540
+  },
+  {
+    "text": "known",
+    "startMs": 331540,
+    "endMs": 331860
+  },
+  {
+    "text": "for",
+    "startMs": 331860,
+    "endMs": 332160
+  },
+  {
+    "text": "good",
+    "startMs": 332160,
+    "endMs": 332520
+  },
+  {
+    "text": "video.",
+    "startMs": 332520,
+    "endMs": 332900
+  },
+  {
+    "text": "Look",
+    "startMs": 333220,
+    "endMs": 333360
+  },
+  {
+    "text": "at",
+    "startMs": 333360,
+    "endMs": 333480
+  },
+  {
+    "text": "the",
+    "startMs": 333480,
+    "endMs": 333520
+  },
+  {
+    "text": "comments",
+    "startMs": 333520,
+    "endMs": 333860
+  },
+  {
+    "text": "under",
+    "startMs": 333860,
+    "endMs": 334060
+  },
+  {
+    "text": "videos.",
+    "startMs": 334060,
+    "endMs": 334400
+  },
+  {
+    "text": "Nobody",
+    "startMs": 334680,
+    "endMs": 334920
+  },
+  {
+    "text": "writes",
+    "startMs": 334920,
+    "endMs": 335180
+  },
+  {
+    "text": "lovely",
+    "startMs": 335180,
+    "endMs": 335580
+  },
+  {
+    "text": "white",
+    "startMs": 335580,
+    "endMs": 335900
+  },
+  {
+    "text": "balance.",
+    "startMs": 335900,
+    "endMs": 336240
+  },
+  {
+    "text": "Nobody",
+    "startMs": 336740,
+    "endMs": 337060
+  },
+  {
+    "text": "thanks",
+    "startMs": 337060,
+    "endMs": 337560
+  },
+  {
+    "text": "you",
+    "startMs": 337560,
+    "endMs": 337840
+  },
+  {
+    "text": "for",
+    "startMs": 337840,
+    "endMs": 338040
+  },
+  {
+    "text": "the",
+    "startMs": 338040,
+    "endMs": 338180
+  },
+  {
+    "text": "oh",
+    "startMs": 338180,
+    "endMs": 338520
+  },
+  {
+    "text": "my",
+    "startMs": 338520,
+    "endMs": 338680
+  },
+  {
+    "text": "god,",
+    "startMs": 338680,
+    "endMs": 338880
+  },
+  {
+    "text": "wonderful",
+    "startMs": 339200,
+    "endMs": 339420
+  },
+  {
+    "text": "sharpness",
+    "startMs": 339420,
+    "endMs": 340020
+  },
+  {
+    "text": "but",
+    "startMs": 340020,
+    "endMs": 340640
+  },
+  {
+    "text": "let",
+    "startMs": 340640,
+    "endMs": 340840
+  },
+  {
+    "text": "me",
+    "startMs": 340840,
+    "endMs": 340960
+  },
+  {
+    "text": "tell",
+    "startMs": 340960,
+    "endMs": 341120
+  },
+  {
+    "text": "you",
+    "startMs": 341120,
+    "endMs": 341300
+  },
+  {
+    "text": "the",
+    "startMs": 341300,
+    "endMs": 341720
+  },
+  {
+    "text": "audio",
+    "startMs": 341720,
+    "endMs": 341940
+  },
+  {
+    "text": "is",
+    "startMs": 341940,
+    "endMs": 342160
+  },
+  {
+    "text": "awful.",
+    "startMs": 342160,
+    "endMs": 342460
+  },
+  {
+    "text": "The",
+    "startMs": 342680,
+    "endMs": 342700
+  },
+  {
+    "text": "music's",
+    "startMs": 342700,
+    "endMs": 343080
+  },
+  {
+    "text": "too",
+    "startMs": 343080,
+    "endMs": 343200
+  },
+  {
+    "text": "loud.",
+    "startMs": 343200,
+    "endMs": 343440
+  },
+  {
+    "text": "Couldn't",
+    "startMs": 343700,
+    "endMs": 343940
+  },
+  {
+    "text": "hear",
+    "startMs": 343940,
+    "endMs": 344000
+  },
+  {
+    "text": "a",
+    "startMs": 344000,
+    "endMs": 344180
+  },
+  {
+    "text": "word.",
+    "startMs": 344180,
+    "endMs": 344460
+  },
+  {
+    "text": "They",
+    "startMs": 344840,
+    "endMs": 344960
+  },
+  {
+    "text": "turn",
+    "startMs": 344960,
+    "endMs": 345200
+  },
+  {
+    "text": "up",
+    "startMs": 345200,
+    "endMs": 345460
+  },
+  {
+    "text": "all",
+    "startMs": 345460,
+    "endMs": 346080
+  },
+  {
+    "text": "the",
+    "startMs": 346080,
+    "endMs": 346460
+  },
+  {
+    "text": "time.",
+    "startMs": 346460,
+    "endMs": 346820
+  },
+  {
+    "text": "Good",
+    "startMs": 347180,
+    "endMs": 347260
+  },
+  {
+    "text": "picture",
+    "startMs": 347260,
+    "endMs": 347500
+  },
+  {
+    "text": "is",
+    "startMs": 347500,
+    "endMs": 347760
+  },
+  {
+    "text": "invisible,",
+    "startMs": 347760,
+    "endMs": 347960
+  },
+  {
+    "text": "right?",
+    "startMs": 348480,
+    "endMs": 348600
+  },
+  {
+    "text": "Unfortunately",
+    "startMs": 349000,
+    "endMs": 349280
+  },
+  {
+    "text": "people",
+    "startMs": 349280,
+    "endMs": 349860
+  },
+  {
+    "text": "only",
+    "startMs": 349860,
+    "endMs": 350080
+  },
+  {
+    "text": "notice",
+    "startMs": 350080,
+    "endMs": 350440
+  },
+  {
+    "text": "it",
+    "startMs": 350440,
+    "endMs": 350640
+  },
+  {
+    "text": "when",
+    "startMs": 350640,
+    "endMs": 350840
+  },
+  {
+    "text": "it's",
+    "startMs": 350840,
+    "endMs": 351160
+  },
+  {
+    "text": "missing",
+    "startMs": 351160,
+    "endMs": 351420
+  },
+  {
+    "text": "and",
+    "startMs": 351420,
+    "endMs": 351780
+  },
+  {
+    "text": "even",
+    "startMs": 351780,
+    "endMs": 352160
+  },
+  {
+    "text": "then",
+    "startMs": 352160,
+    "endMs": 352460
+  },
+  {
+    "text": "they",
+    "startMs": 352460,
+    "endMs": 352800
+  },
+  {
+    "text": "forgive",
+    "startMs": 352800,
+    "endMs": 353080
+  },
+  {
+    "text": "it",
+    "startMs": 353080,
+    "endMs": 353360
+  },
+  {
+    "text": "because",
+    "startMs": 353360,
+    "endMs": 353800
+  },
+  {
+    "text": "of",
+    "startMs": 353800,
+    "endMs": 354100
+  },
+  {
+    "text": "all",
+    "startMs": 354100,
+    "endMs": 354240
+  },
+  {
+    "text": "that",
+    "startMs": 354240,
+    "endMs": 354440
+  },
+  {
+    "text": "training",
+    "startMs": 354440,
+    "endMs": 354720
+  },
+  {
+    "text": "from",
+    "startMs": 354720,
+    "endMs": 355000
+  },
+  {
+    "text": "viral",
+    "startMs": 355000,
+    "endMs": 355280
+  },
+  {
+    "text": "clips.",
+    "startMs": 355280,
+    "endMs": 355640
+  },
+  {
+    "text": "Yes",
+    "startMs": 356200,
+    "endMs": 356520
+  },
+  {
+    "text": "cinematographer",
+    "startMs": 356520,
+    "endMs": 357400
+  },
+  {
+    "text": "and",
+    "startMs": 357400,
+    "endMs": 357660
+  },
+  {
+    "text": "cinema",
+    "startMs": 357660,
+    "endMs": 357900
+  },
+  {
+    "text": "geeks",
+    "startMs": 357900,
+    "endMs": 358300
+  },
+  {
+    "text": "different",
+    "startMs": 358300,
+    "endMs": 358500
+  },
+  {
+    "text": "story",
+    "startMs": 358500,
+    "endMs": 358920
+  },
+  {
+    "text": "but",
+    "startMs": 358920,
+    "endMs": 359180
+  },
+  {
+    "text": "bad",
+    "startMs": 359180,
+    "endMs": 359740
+  },
+  {
+    "text": "audio",
+    "startMs": 359740,
+    "endMs": 359940
+  },
+  {
+    "text": "is",
+    "startMs": 359940,
+    "endMs": 360200
+  },
+  {
+    "text": "the",
+    "startMs": 360200,
+    "endMs": 360280
+  },
+  {
+    "text": "thing",
+    "startMs": 360280,
+    "endMs": 360440
+  },
+  {
+    "text": "people",
+    "startMs": 360440,
+    "endMs": 360580
+  },
+  {
+    "text": "notice",
+    "startMs": 360580,
+    "endMs": 360960
+  },
+  {
+    "text": "and",
+    "startMs": 360960,
+    "endMs": 361240
+  },
+  {
+    "text": "remember",
+    "startMs": 361240,
+    "endMs": 361560
+  },
+  {
+    "text": "and",
+    "startMs": 361560,
+    "endMs": 361980
+  },
+  {
+    "text": "mention",
+    "startMs": 361980,
+    "endMs": 362360
+  },
+  {
+    "text": "under",
+    "startMs": 362360,
+    "endMs": 362820
+  },
+  {
+    "text": "your",
+    "startMs": 362820,
+    "endMs": 363200
+  },
+  {
+    "text": "video.",
+    "startMs": 363200,
+    "endMs": 363500
+  },
+  {
+    "text": "Back",
+    "startMs": 364300,
+    "endMs": 364680
+  },
+  {
+    "text": "to",
+    "startMs": 364680,
+    "endMs": 364880
+  },
+  {
+    "text": "those",
+    "startMs": 364880,
+    "endMs": 365100
+  },
+  {
+    "text": "two",
+    "startMs": 365100,
+    "endMs": 365400
+  },
+  {
+    "text": "clips,",
+    "startMs": 365400,
+    "endMs": 365700
+  },
+  {
+    "text": "soft",
+    "startMs": 366320,
+    "endMs": 366580
+  },
+  {
+    "text": "picture",
+    "startMs": 366580,
+    "endMs": 366880
+  },
+  {
+    "text": "almost",
+    "startMs": 366880,
+    "endMs": 367520
+  },
+  {
+    "text": "never",
+    "startMs": 367520,
+    "endMs": 367880
+  },
+  {
+    "text": "makes",
+    "startMs": 367880,
+    "endMs": 368180
+  },
+  {
+    "text": "people",
+    "startMs": 368180,
+    "endMs": 368340
+  },
+  {
+    "text": "leave",
+    "startMs": 368340,
+    "endMs": 368700
+  },
+  {
+    "text": "on",
+    "startMs": 368700,
+    "endMs": 369180
+  },
+  {
+    "text": "its",
+    "startMs": 369180,
+    "endMs": 369320
+  },
+  {
+    "text": "own.",
+    "startMs": 369320,
+    "endMs": 369520
+  },
+  {
+    "text": "Sound",
+    "startMs": 369840,
+    "endMs": 370180
+  },
+  {
+    "text": "that",
+    "startMs": 370180,
+    "endMs": 370460
+  },
+  {
+    "text": "hurts",
+    "startMs": 370460,
+    "endMs": 370680
+  },
+  {
+    "text": "them,",
+    "startMs": 370680,
+    "endMs": 371000
+  },
+  {
+    "text": "startles",
+    "startMs": 371420,
+    "endMs": 371840
+  },
+  {
+    "text": "them",
+    "startMs": 371840,
+    "endMs": 372040
+  },
+  {
+    "text": "the",
+    "startMs": 372040,
+    "endMs": 372160
+  },
+  {
+    "text": "little",
+    "startMs": 372160,
+    "endMs": 372380
+  },
+  {
+    "text": "darlings,",
+    "startMs": 372380,
+    "endMs": 372800
+  },
+  {
+    "text": "artires",
+    "startMs": 372900,
+    "endMs": 373160
+  },
+  {
+    "text": "them",
+    "startMs": 373160,
+    "endMs": 373420
+  },
+  {
+    "text": "does.",
+    "startMs": 373420,
+    "endMs": 373660
+  },
+  {
+    "text": "My",
+    "startMs": 374460,
+    "endMs": 374500
+  },
+  {
+    "text": "verdict",
+    "startMs": 374500,
+    "endMs": 374760
+  },
+  {
+    "text": "for",
+    "startMs": 374760,
+    "endMs": 375080
+  },
+  {
+    "text": "a",
+    "startMs": 375080,
+    "endMs": 375320
+  },
+  {
+    "text": "small",
+    "startMs": 375320,
+    "endMs": 375620
+  },
+  {
+    "text": "channel",
+    "startMs": 375620,
+    "endMs": 376240
+  },
+  {
+    "text": "audio",
+    "startMs": 376240,
+    "endMs": 376820
+  },
+  {
+    "text": "matters",
+    "startMs": 376820,
+    "endMs": 377240
+  },
+  {
+    "text": "more",
+    "startMs": 377240,
+    "endMs": 377560
+  },
+  {
+    "text": "than",
+    "startMs": 377560,
+    "endMs": 377940
+  },
+  {
+    "text": "video",
+    "startMs": 377940,
+    "endMs": 378280
+  },
+  {
+    "text": "almost",
+    "startMs": 378280,
+    "endMs": 378860
+  },
+  {
+    "text": "every",
+    "startMs": 378860,
+    "endMs": 379180
+  },
+  {
+    "text": "single",
+    "startMs": 379180,
+    "endMs": 379920
+  },
+  {
+    "text": "time.",
+    "startMs": 379920,
+    "endMs": 380460
+  },
+  {
+    "text": "If",
+    "startMs": 380860,
+    "endMs": 380960
+  },
+  {
+    "text": "you've",
+    "startMs": 380960,
+    "endMs": 381060
+  },
+  {
+    "text": "got",
+    "startMs": 381060,
+    "endMs": 381220
+  },
+  {
+    "text": "a",
+    "startMs": 381220,
+    "endMs": 381340
+  },
+  {
+    "text": "small",
+    "startMs": 381340,
+    "endMs": 381540
+  },
+  {
+    "text": "channel",
+    "startMs": 381540,
+    "endMs": 381940
+  },
+  {
+    "text": "and",
+    "startMs": 381940,
+    "endMs": 382140
+  },
+  {
+    "text": "a",
+    "startMs": 382140,
+    "endMs": 382280
+  },
+  {
+    "text": "small",
+    "startMs": 382280,
+    "endMs": 382520
+  },
+  {
+    "text": "budget",
+    "startMs": 382520,
+    "endMs": 382920
+  },
+  {
+    "text": "put",
+    "startMs": 382920,
+    "endMs": 383200
+  },
+  {
+    "text": "the",
+    "startMs": 383200,
+    "endMs": 383340
+  },
+  {
+    "text": "camera",
+    "startMs": 383340,
+    "endMs": 383620
+  },
+  {
+    "text": "upgrade",
+    "startMs": 383620,
+    "endMs": 383960
+  },
+  {
+    "text": "and",
+    "startMs": 383960,
+    "endMs": 384140
+  },
+  {
+    "text": "hold",
+    "startMs": 384140,
+    "endMs": 384400
+  },
+  {
+    "text": "and",
+    "startMs": 384400,
+    "endMs": 384780
+  },
+  {
+    "text": "fix",
+    "startMs": 384780,
+    "endMs": 385020
+  },
+  {
+    "text": "your",
+    "startMs": 385020,
+    "endMs": 385220
+  },
+  {
+    "text": "sound",
+    "startMs": 385220,
+    "endMs": 385480
+  },
+  {
+    "text": "first.",
+    "startMs": 385480,
+    "endMs": 385900
+  },
+  {
+    "text": "Most",
+    "startMs": 386240,
+    "endMs": 386400
+  },
+  {
+    "text": "of",
+    "startMs": 386400,
+    "endMs": 386540
+  },
+  {
+    "text": "it",
+    "startMs": 386540,
+    "endMs": 386600
+  },
+  {
+    "text": "costs",
+    "startMs": 386600,
+    "endMs": 386760
+  },
+  {
+    "text": "very",
+    "startMs": 386760,
+    "endMs": 387120
+  },
+  {
+    "text": "little",
+    "startMs": 387120,
+    "endMs": 387440
+  },
+  {
+    "text": "and",
+    "startMs": 387440,
+    "endMs": 387680
+  },
+  {
+    "text": "some",
+    "startMs": 387680,
+    "endMs": 387900
+  },
+  {
+    "text": "of",
+    "startMs": 387900,
+    "endMs": 388040
+  },
+  {
+    "text": "it",
+    "startMs": 388040,
+    "endMs": 388200
+  },
+  {
+    "text": "is",
+    "startMs": 388200,
+    "endMs": 388320
+  },
+  {
+    "text": "free",
+    "startMs": 388320,
+    "endMs": 388620
+  },
+  {
+    "text": "even.",
+    "startMs": 388620,
+    "endMs": 389040
+  },
+  {
+    "text": "Like",
+    "startMs": 389320,
+    "endMs": 389500
+  },
+  {
+    "text": "I",
+    "startMs": 389500,
+    "endMs": 389600
+  },
+  {
+    "text": "use",
+    "startMs": 389600,
+    "endMs": 389760
+  },
+  {
+    "text": "these",
+    "startMs": 389760,
+    "endMs": 389920
+  },
+  {
+    "text": "cheap",
+    "startMs": 389920,
+    "endMs": 390180
+  },
+  {
+    "text": "DJI",
+    "startMs": 390180,
+    "endMs": 390760
+  },
+  {
+    "text": "wireless",
+    "startMs": 390760,
+    "endMs": 391020
+  },
+  {
+    "text": "mics.",
+    "startMs": 391020,
+    "endMs": 391400
+  },
+  {
+    "text": "They're",
+    "startMs": 391720,
+    "endMs": 391800
+  },
+  {
+    "text": "super",
+    "startMs": 391800,
+    "endMs": 392500
+  },
+  {
+    "text": "good,",
+    "startMs": 392500,
+    "endMs": 392900
+  },
+  {
+    "text": "super",
+    "startMs": 393040,
+    "endMs": 393460
+  },
+  {
+    "text": "quality,",
+    "startMs": 393460,
+    "endMs": 393920
+  },
+  {
+    "text": "really",
+    "startMs": 394220,
+    "endMs": 394580
+  },
+  {
+    "text": "good",
+    "startMs": 394580,
+    "endMs": 394780
+  },
+  {
+    "text": "price.",
+    "startMs": 394780,
+    "endMs": 395000
+  },
+  {
+    "text": "I've",
+    "startMs": 395520,
+    "endMs": 395700
+  },
+  {
+    "text": "left",
+    "startMs": 395700,
+    "endMs": 395780
+  },
+  {
+    "text": "a",
+    "startMs": 395780,
+    "endMs": 395940
+  },
+  {
+    "text": "link",
+    "startMs": 395940,
+    "endMs": 396080
+  },
+  {
+    "text": "in",
+    "startMs": 396080,
+    "endMs": 396200
+  },
+  {
+    "text": "the",
+    "startMs": 396200,
+    "endMs": 396280
+  },
+  {
+    "text": "description",
+    "startMs": 396280,
+    "endMs": 396520
+  },
+  {
+    "text": "but",
+    "startMs": 396520,
+    "endMs": 396900
+  },
+  {
+    "text": "get",
+    "startMs": 396900,
+    "endMs": 397280
+  },
+  {
+    "text": "the",
+    "startMs": 397280,
+    "endMs": 397420
+  },
+  {
+    "text": "mic",
+    "startMs": 397420,
+    "endMs": 397540
+  },
+  {
+    "text": "kind",
+    "startMs": 397540,
+    "endMs": 397860
+  },
+  {
+    "text": "of",
+    "startMs": 397860,
+    "endMs": 397940
+  },
+  {
+    "text": "close",
+    "startMs": 397940,
+    "endMs": 398120
+  },
+  {
+    "text": "to",
+    "startMs": 398120,
+    "endMs": 398260
+  },
+  {
+    "text": "your",
+    "startMs": 398260,
+    "endMs": 398360
+  },
+  {
+    "text": "mouth.",
+    "startMs": 398360,
+    "endMs": 398500
+  },
+  {
+    "text": "Your",
+    "startMs": 398800,
+    "endMs": 398860
+  },
+  {
+    "text": "voice",
+    "startMs": 398860,
+    "endMs": 399340
+  },
+  {
+    "text": "comes",
+    "startMs": 399340,
+    "endMs": 399520
+  },
+  {
+    "text": "from",
+    "startMs": 399520,
+    "endMs": 399720
+  },
+  {
+    "text": "here",
+    "startMs": 399720,
+    "endMs": 399900
+  },
+  {
+    "text": "not",
+    "startMs": 399900,
+    "endMs": 400120
+  },
+  {
+    "text": "here.",
+    "startMs": 400120,
+    "endMs": 400440
+  },
+  {
+    "text": "Pick",
+    "startMs": 400940,
+    "endMs": 401080
+  },
+  {
+    "text": "the",
+    "startMs": 401080,
+    "endMs": 401180
+  },
+  {
+    "text": "quietest",
+    "startMs": 401180,
+    "endMs": 401500
+  },
+  {
+    "text": "room",
+    "startMs": 401500,
+    "endMs": 401620
+  },
+  {
+    "text": "you've",
+    "startMs": 401620,
+    "endMs": 401800
+  },
+  {
+    "text": "got.",
+    "startMs": 401800,
+    "endMs": 401940
+  },
+  {
+    "text": "Put",
+    "startMs": 402180,
+    "endMs": 402200
+  },
+  {
+    "text": "something",
+    "startMs": 402200,
+    "endMs": 402460
+  },
+  {
+    "text": "soft",
+    "startMs": 402460,
+    "endMs": 402780
+  },
+  {
+    "text": "in",
+    "startMs": 402780,
+    "endMs": 403020
+  },
+  {
+    "text": "it",
+    "startMs": 403020,
+    "endMs": 403100
+  },
+  {
+    "text": "if",
+    "startMs": 403100,
+    "endMs": 403360
+  },
+  {
+    "text": "it",
+    "startMs": 403360,
+    "endMs": 403460
+  },
+  {
+    "text": "echoes",
+    "startMs": 403460,
+    "endMs": 403900
+  },
+  {
+    "text": "and",
+    "startMs": 403900,
+    "endMs": 404640
+  },
+  {
+    "text": "when",
+    "startMs": 404640,
+    "endMs": 404740
+  },
+  {
+    "text": "you",
+    "startMs": 404740,
+    "endMs": 404840
+  },
+  {
+    "text": "edit",
+    "startMs": 404840,
+    "endMs": 405040
+  },
+  {
+    "text": "check",
+    "startMs": 405040,
+    "endMs": 405380
+  },
+  {
+    "text": "where",
+    "startMs": 405380,
+    "endMs": 405620
+  },
+  {
+    "text": "your",
+    "startMs": 405620,
+    "endMs": 405740
+  },
+  {
+    "text": "voice",
+    "startMs": 405740,
+    "endMs": 406000
+  },
+  {
+    "text": "peaks",
+    "startMs": 406000,
+    "endMs": 406280
+  },
+  {
+    "text": "so",
+    "startMs": 406280,
+    "endMs": 406760
+  },
+  {
+    "text": "a",
+    "startMs": 406760,
+    "endMs": 406880
+  },
+  {
+    "text": "laugh",
+    "startMs": 406880,
+    "endMs": 407100
+  },
+  {
+    "text": "doesn't",
+    "startMs": 407100,
+    "endMs": 407680
+  },
+  {
+    "text": "clip.",
+    "startMs": 407680,
+    "endMs": 408000
+  },
+  {
+    "text": "Keep",
+    "startMs": 408520,
+    "endMs": 408680
+  },
+  {
+    "text": "your",
+    "startMs": 408680,
+    "endMs": 408840
+  },
+  {
+    "text": "music",
+    "startMs": 408840,
+    "endMs": 409140
+  },
+  {
+    "text": "well",
+    "startMs": 409140,
+    "endMs": 409560
+  },
+  {
+    "text": "under",
+    "startMs": 409560,
+    "endMs": 410020
+  },
+  {
+    "text": "your",
+    "startMs": 410020,
+    "endMs": 410460
+  },
+  {
+    "text": "voice",
+    "startMs": 410460,
+    "endMs": 410740
+  },
+  {
+    "text": "and",
+    "startMs": 410740,
+    "endMs": 411440
+  },
+  {
+    "text": "check",
+    "startMs": 411440,
+    "endMs": 411760
+  },
+  {
+    "text": "it",
+    "startMs": 411760,
+    "endMs": 411940
+  },
+  {
+    "text": "on",
+    "startMs": 411940,
+    "endMs": 412040
+  },
+  {
+    "text": "your",
+    "startMs": 412040,
+    "endMs": 412180
+  },
+  {
+    "text": "phone",
+    "startMs": 412180,
+    "endMs": 412460
+  },
+  {
+    "text": "speaker",
+    "startMs": 412460,
+    "endMs": 412920
+  },
+  {
+    "text": "because",
+    "startMs": 412920,
+    "endMs": 413220
+  },
+  {
+    "text": "that's",
+    "startMs": 413220,
+    "endMs": 413480
+  },
+  {
+    "text": "where",
+    "startMs": 413480,
+    "endMs": 413580
+  },
+  {
+    "text": "most",
+    "startMs": 413580,
+    "endMs": 413760
+  },
+  {
+    "text": "people",
+    "startMs": 413760,
+    "endMs": 414080
+  },
+  {
+    "text": "will",
+    "startMs": 414080,
+    "endMs": 414240
+  },
+  {
+    "text": "hear",
+    "startMs": 414240,
+    "endMs": 414380
+  },
+  {
+    "text": "it",
+    "startMs": 414380,
+    "endMs": 414560
+  },
+  {
+    "text": "importantly",
+    "startMs": 414560,
+    "endMs": 415020
+  },
+  {
+    "text": "edit",
+    "startMs": 415020,
+    "endMs": 415980
+  },
+  {
+    "text": "with",
+    "startMs": 415980,
+    "endMs": 416180
+  },
+  {
+    "text": "headphones.",
+    "startMs": 416180,
+    "endMs": 416360
+  },
+  {
+    "text": "If",
+    "startMs": 417080,
+    "endMs": 417200
+  },
+  {
+    "text": "you've",
+    "startMs": 417200,
+    "endMs": 417320
+  },
+  {
+    "text": "got",
+    "startMs": 417320,
+    "endMs": 417420
+  },
+  {
+    "text": "money",
+    "startMs": 417420,
+    "endMs": 417620
+  },
+  {
+    "text": "left",
+    "startMs": 417620,
+    "endMs": 417800
+  },
+  {
+    "text": "after",
+    "startMs": 417800,
+    "endMs": 418060
+  },
+  {
+    "text": "that",
+    "startMs": 418060,
+    "endMs": 418400
+  },
+  {
+    "text": "spend",
+    "startMs": 418400,
+    "endMs": 418740
+  },
+  {
+    "text": "it",
+    "startMs": 418740,
+    "endMs": 418940
+  },
+  {
+    "text": "on",
+    "startMs": 418940,
+    "endMs": 419020
+  },
+  {
+    "text": "the",
+    "startMs": 419020,
+    "endMs": 419120
+  },
+  {
+    "text": "light",
+    "startMs": 419120,
+    "endMs": 419300
+  },
+  {
+    "text": "before",
+    "startMs": 419300,
+    "endMs": 419640
+  },
+  {
+    "text": "you",
+    "startMs": 419640,
+    "endMs": 419800
+  },
+  {
+    "text": "spend",
+    "startMs": 419800,
+    "endMs": 419980
+  },
+  {
+    "text": "it",
+    "startMs": 419980,
+    "endMs": 420120
+  },
+  {
+    "text": "on",
+    "startMs": 420120,
+    "endMs": 420220
+  },
+  {
+    "text": "a",
+    "startMs": 420220,
+    "endMs": 420280
+  },
+  {
+    "text": "camera",
+    "startMs": 420280,
+    "endMs": 420440
+  },
+  {
+    "text": "body",
+    "startMs": 420440,
+    "endMs": 420800
+  },
+  {
+    "text": "a",
+    "startMs": 420800,
+    "endMs": 421280
+  },
+  {
+    "text": "lamp",
+    "startMs": 421280,
+    "endMs": 421460
+  },
+  {
+    "text": "does",
+    "startMs": 421460,
+    "endMs": 421660
+  },
+  {
+    "text": "more",
+    "startMs": 421660,
+    "endMs": 421840
+  },
+  {
+    "text": "for",
+    "startMs": 421840,
+    "endMs": 422020
+  },
+  {
+    "text": "a",
+    "startMs": 422020,
+    "endMs": 422100
+  },
+  {
+    "text": "soft",
+    "startMs": 422100,
+    "endMs": 422400
+  },
+  {
+    "text": "picture",
+    "startMs": 422400,
+    "endMs": 422820
+  },
+  {
+    "text": "than",
+    "startMs": 422820,
+    "endMs": 423720
+  },
+  {
+    "text": "a",
+    "startMs": 423720,
+    "endMs": 423880
+  },
+  {
+    "text": "new",
+    "startMs": 423880,
+    "endMs": 424080
+  },
+  {
+    "text": "sinsaw.",
+    "startMs": 424080,
+    "endMs": 424640
+  },
+  {
+    "text": "The",
+    "startMs": 425140,
+    "endMs": 425400
+  },
+  {
+    "text": "sensor",
+    "startMs": 425400,
+    "endMs": 425620
+  },
+  {
+    "text": "is",
+    "startMs": 425620,
+    "endMs": 425800
+  },
+  {
+    "text": "only",
+    "startMs": 425800,
+    "endMs": 425920
+  },
+  {
+    "text": "as",
+    "startMs": 425920,
+    "endMs": 426020
+  },
+  {
+    "text": "good",
+    "startMs": 426020,
+    "endMs": 426160
+  },
+  {
+    "text": "as",
+    "startMs": 426160,
+    "endMs": 426280
+  },
+  {
+    "text": "your",
+    "startMs": 426280,
+    "endMs": 426340
+  },
+  {
+    "text": "light.",
+    "startMs": 426340,
+    "endMs": 426520
+  },
+  {
+    "text": "If",
+    "startMs": 426860,
+    "endMs": 426960
+  },
+  {
+    "text": "your",
+    "startMs": 426960,
+    "endMs": 427040
+  },
+  {
+    "text": "camera",
+    "startMs": 427040,
+    "endMs": 427280
+  },
+  {
+    "text": "is",
+    "startMs": 427280,
+    "endMs": 427400
+  },
+  {
+    "text": "actually",
+    "startMs": 427400,
+    "endMs": 427520
+  },
+  {
+    "text": "broken",
+    "startMs": 427520,
+    "endMs": 428000
+  },
+  {
+    "text": "or",
+    "startMs": 428000,
+    "endMs": 428200
+  },
+  {
+    "text": "just",
+    "startMs": 428200,
+    "endMs": 428480
+  },
+  {
+    "text": "can't",
+    "startMs": 428480,
+    "endMs": 428780
+  },
+  {
+    "text": "hold",
+    "startMs": 428780,
+    "endMs": 428880
+  },
+  {
+    "text": "focus",
+    "startMs": 428880,
+    "endMs": 429240
+  },
+  {
+    "text": "fine",
+    "startMs": 429240,
+    "endMs": 429520
+  },
+  {
+    "text": "yeah",
+    "startMs": 429520,
+    "endMs": 429960
+  },
+  {
+    "text": "maybe",
+    "startMs": 429960,
+    "endMs": 430500
+  },
+  {
+    "text": "replace",
+    "startMs": 430500,
+    "endMs": 430960
+  },
+  {
+    "text": "it",
+    "startMs": 430960,
+    "endMs": 431280
+  },
+  {
+    "text": "but",
+    "startMs": 431280,
+    "endMs": 431720
+  },
+  {
+    "text": "otherwise",
+    "startMs": 431720,
+    "endMs": 432020
+  },
+  {
+    "text": "it",
+    "startMs": 432020,
+    "endMs": 432320
+  },
+  {
+    "text": "comes",
+    "startMs": 432320,
+    "endMs": 432500
+  },
+  {
+    "text": "last.",
+    "startMs": 432500,
+    "endMs": 432760
+  },
+  {
+    "text": "And",
+    "startMs": 433260,
+    "endMs": 433320
+  },
+  {
+    "text": "here's",
+    "startMs": 433320,
+    "endMs": 433560
+  },
+  {
+    "text": "a",
+    "startMs": 433560,
+    "endMs": 433640
+  },
+  {
+    "text": "test",
+    "startMs": 433640,
+    "endMs": 433860
+  },
+  {
+    "text": "you",
+    "startMs": 433860,
+    "endMs": 434100
+  },
+  {
+    "text": "can",
+    "startMs": 434100,
+    "endMs": 434280
+  },
+  {
+    "text": "do",
+    "startMs": 434280,
+    "endMs": 434460
+  },
+  {
+    "text": "right",
+    "startMs": 434460,
+    "endMs": 434920
+  },
+  {
+    "text": "now.",
+    "startMs": 434920,
+    "endMs": 435240
+  },
+  {
+    "text": "Play",
+    "startMs": 435700,
+    "endMs": 435900
+  },
+  {
+    "text": "your",
+    "startMs": 435900,
+    "endMs": 436140
+  },
+  {
+    "text": "last",
+    "startMs": 436140,
+    "endMs": 436320
+  },
+  {
+    "text": "video",
+    "startMs": 436320,
+    "endMs": 436720
+  },
+  {
+    "text": "with",
+    "startMs": 436720,
+    "endMs": 436920
+  },
+  {
+    "text": "your",
+    "startMs": 436920,
+    "endMs": 437040
+  },
+  {
+    "text": "eyes",
+    "startMs": 437040,
+    "endMs": 437360
+  },
+  {
+    "text": "closed",
+    "startMs": 437360,
+    "endMs": 438000
+  },
+  {
+    "text": "then",
+    "startMs": 438000,
+    "endMs": 438760
+  },
+  {
+    "text": "watch",
+    "startMs": 438760,
+    "endMs": 439020
+  },
+  {
+    "text": "it",
+    "startMs": 439020,
+    "endMs": 439220
+  },
+  {
+    "text": "with",
+    "startMs": 439220,
+    "endMs": 439360
+  },
+  {
+    "text": "the",
+    "startMs": 439360,
+    "endMs": 439520
+  },
+  {
+    "text": "sound",
+    "startMs": 439520,
+    "endMs": 439860
+  },
+  {
+    "text": "off.",
+    "startMs": 439860,
+    "endMs": 440320
+  },
+  {
+    "text": "Notice",
+    "startMs": 440820,
+    "endMs": 441120
+  },
+  {
+    "text": "which",
+    "startMs": 441120,
+    "endMs": 441360
+  },
+  {
+    "text": "one",
+    "startMs": 441360,
+    "endMs": 441600
+  },
+  {
+    "text": "you",
+    "startMs": 441600,
+    "endMs": 441900
+  },
+  {
+    "text": "can't",
+    "startMs": 441900,
+    "endMs": 442300
+  },
+  {
+    "text": "stand.",
+    "startMs": 442300,
+    "endMs": 442580
+  },
+  {
+    "text": "Good",
+    "startMs": 443200,
+    "endMs": 443480
+  },
+  {
+    "text": "sound",
+    "startMs": 443480,
+    "endMs": 443800
+  },
+  {
+    "text": "one",
+    "startMs": 443800,
+    "endMs": 444180
+  },
+  {
+    "text": "rescue",
+    "startMs": 444180,
+    "endMs": 444520
+  },
+  {
+    "text": "a",
+    "startMs": 444520,
+    "endMs": 444740
+  },
+  {
+    "text": "boring",
+    "startMs": 444740,
+    "endMs": 445060
+  },
+  {
+    "text": "piece",
+    "startMs": 445060,
+    "endMs": 445300
+  },
+  {
+    "text": "of",
+    "startMs": 445300,
+    "endMs": 445480
+  },
+  {
+    "text": "shit",
+    "startMs": 445480,
+    "endMs": 445660
+  },
+  {
+    "text": "video",
+    "startMs": 445660,
+    "endMs": 445940
+  },
+  {
+    "text": "by",
+    "startMs": 445940,
+    "endMs": 446180
+  },
+  {
+    "text": "the",
+    "startMs": 446180,
+    "endMs": 446320
+  },
+  {
+    "text": "way.",
+    "startMs": 446320,
+    "endMs": 446460
+  },
+  {
+    "text": "If",
+    "startMs": 446640,
+    "endMs": 446800
+  },
+  {
+    "text": "not",
+    "startMs": 446800,
+    "endMs": 446920
+  },
+  {
+    "text": "it's",
+    "startMs": 446920,
+    "endMs": 447100
+  },
+  {
+    "text": "worth",
+    "startMs": 447100,
+    "endMs": 447180
+  },
+  {
+    "text": "hearing",
+    "startMs": 447180,
+    "endMs": 447420
+  },
+  {
+    "text": "people",
+    "startMs": 447420,
+    "endMs": 447740
+  },
+  {
+    "text": "leave",
+    "startMs": 447740,
+    "endMs": 447960
+  },
+  {
+    "text": "anyway.",
+    "startMs": 447960,
+    "endMs": 448220
+  },
+  {
+    "text": "What",
+    "startMs": 448700,
+    "endMs": 448980
+  },
+  {
+    "text": "it",
+    "startMs": 448980,
+    "endMs": 449140
+  },
+  {
+    "text": "does",
+    "startMs": 449140,
+    "endMs": 449480
+  },
+  {
+    "text": "is",
+    "startMs": 449480,
+    "endMs": 449800
+  },
+  {
+    "text": "make",
+    "startMs": 449800,
+    "endMs": 450000
+  },
+  {
+    "text": "sure",
+    "startMs": 450000,
+    "endMs": 450300
+  },
+  {
+    "text": "that",
+    "startMs": 450300,
+    "endMs": 450520
+  },
+  {
+    "text": "when",
+    "startMs": 450520,
+    "endMs": 450660
+  },
+  {
+    "text": "you've",
+    "startMs": 450660,
+    "endMs": 450860
+  },
+  {
+    "text": "got",
+    "startMs": 450860,
+    "endMs": 451060
+  },
+  {
+    "text": "something",
+    "startMs": 451060,
+    "endMs": 451320
+  },
+  {
+    "text": "to",
+    "startMs": 451320,
+    "endMs": 451620
+  },
+  {
+    "text": "say",
+    "startMs": 451620,
+    "endMs": 451900
+  },
+  {
+    "text": "nobody",
+    "startMs": 451900,
+    "endMs": 452460
+  },
+  {
+    "text": "leaves",
+    "startMs": 452460,
+    "endMs": 452900
+  },
+  {
+    "text": "because",
+    "startMs": 452900,
+    "endMs": 453360
+  },
+  {
+    "text": "of",
+    "startMs": 453360,
+    "endMs": 453560
+  },
+  {
+    "text": "how",
+    "startMs": 453560,
+    "endMs": 453720
+  },
+  {
+    "text": "it",
+    "startMs": 453720,
+    "endMs": 453860
+  },
+  {
+    "text": "sounds.",
+    "startMs": 453860,
+    "endMs": 454200
+  },
+  {
+    "text": "Once",
+    "startMs": 455840,
+    "endMs": 456340
+  },
+  {
+    "text": "your",
+    "startMs": 456340,
+    "endMs": 456480
+  },
+  {
+    "text": "sound",
+    "startMs": 456480,
+    "endMs": 456700
+  },
+  {
+    "text": "is",
+    "startMs": 456700,
+    "endMs": 456840
+  },
+  {
+    "text": "sorted",
+    "startMs": 456840,
+    "endMs": 457040
+  },
+  {
+    "text": "the",
+    "startMs": 457040,
+    "endMs": 457460
+  },
+  {
+    "text": "next",
+    "startMs": 457460,
+    "endMs": 457680
+  },
+  {
+    "text": "thing",
+    "startMs": 457680,
+    "endMs": 457940
+  },
+  {
+    "text": "people",
+    "startMs": 457940,
+    "endMs": 458180
+  },
+  {
+    "text": "judge",
+    "startMs": 458180,
+    "endMs": 458520
+  },
+  {
+    "text": "is",
+    "startMs": 458520,
+    "endMs": 458820
+  },
+  {
+    "text": "how",
+    "startMs": 458820,
+    "endMs": 458980
+  },
+  {
+    "text": "you",
+    "startMs": 458980,
+    "endMs": 459200
+  },
+  {
+    "text": "come",
+    "startMs": 459200,
+    "endMs": 459380
+  },
+  {
+    "text": "across",
+    "startMs": 459380,
+    "endMs": 459760
+  },
+  {
+    "text": "when",
+    "startMs": 459760,
+    "endMs": 460300
+  },
+  {
+    "text": "you",
+    "startMs": 460300,
+    "endMs": 460580
+  },
+  {
+    "text": "talk.",
+    "startMs": 460580,
+    "endMs": 461120
+  },
+  {
+    "text": "Over",
+    "startMs": 461780,
+    "endMs": 461960
+  },
+  {
+    "text": "half",
+    "startMs": 461960,
+    "endMs": 462300
+  },
+  {
+    "text": "a",
+    "startMs": 462300,
+    "endMs": 462460
+  },
+  {
+    "text": "million",
+    "startMs": 462460,
+    "endMs": 462700
+  },
+  {
+    "text": "people",
+    "startMs": 462700,
+    "endMs": 463120
+  },
+  {
+    "text": "have",
+    "startMs": 463120,
+    "endMs": 463300
+  },
+  {
+    "text": "watched",
+    "startMs": 463300,
+    "endMs": 463520
+  },
+  {
+    "text": "my",
+    "startMs": 463520,
+    "endMs": 463720
+  },
+  {
+    "text": "talk",
+    "startMs": 463720,
+    "endMs": 463940
+  },
+  {
+    "text": "in",
+    "startMs": 463940,
+    "endMs": 464120
+  },
+  {
+    "text": "the",
+    "startMs": 464120,
+    "endMs": 464180
+  },
+  {
+    "text": "camera",
+    "startMs": 464180,
+    "endMs": 464420
+  },
+  {
+    "text": "videos",
+    "startMs": 464420,
+    "endMs": 464760
+  },
+  {
+    "text": "and",
+    "startMs": 464760,
+    "endMs": 465080
+  },
+  {
+    "text": "that's",
+    "startMs": 465080,
+    "endMs": 465400
+  },
+  {
+    "text": "the",
+    "startMs": 465400,
+    "endMs": 465560
+  },
+  {
+    "text": "one",
+    "startMs": 465560,
+    "endMs": 465920
+  },
+  {
+    "text": "video",
+    "startMs": 465920,
+    "endMs": 466540
+  },
+  {
+    "text": "I",
+    "startMs": 466540,
+    "endMs": 466780
+  },
+  {
+    "text": "look",
+    "startMs": 466780,
+    "endMs": 466900
+  },
+  {
+    "text": "for",
+    "startMs": 466900,
+    "endMs": 467120
+  },
+  {
+    "text": "you",
+    "startMs": 467120,
+    "endMs": 467300
+  },
+  {
+    "text": "to",
+    "startMs": 467300,
+    "endMs": 467600
+  },
+  {
+    "text": "watch",
+    "startMs": 467600,
+    "endMs": 467920
+  },
+  {
+    "text": "next.",
+    "startMs": 467920,
+    "endMs": 468520
+  },
+  {
+    "text": "And",
+    "startMs": 469100,
+    "endMs": 469180
+  },
+  {
+    "text": "tell",
+    "startMs": 469180,
+    "endMs": 469300
+  },
+  {
+    "text": "me",
+    "startMs": 469300,
+    "endMs": 469420
+  },
+  {
+    "text": "in",
+    "startMs": 469420,
+    "endMs": 469460
+  },
+  {
+    "text": "the",
+    "startMs": 469460,
+    "endMs": 469560
+  },
+  {
+    "text": "comments",
+    "startMs": 469560,
+    "endMs": 469780
+  },
+  {
+    "text": "what",
+    "startMs": 469780,
+    "endMs": 470580
+  },
+  {
+    "text": "was",
+    "startMs": 470580,
+    "endMs": 470680
+  },
+  {
+    "text": "the",
+    "startMs": 470680,
+    "endMs": 470780
+  },
+  {
+    "text": "last",
+    "startMs": 470780,
+    "endMs": 471060
+  },
+  {
+    "text": "upgrade",
+    "startMs": 471060,
+    "endMs": 471640
+  },
+  {
+    "text": "you",
+    "startMs": 471640,
+    "endMs": 471860
+  },
+  {
+    "text": "bought",
+    "startMs": 471860,
+    "endMs": 472120
+  },
+  {
+    "text": "camera",
+    "startMs": 472120,
+    "endMs": 472620
+  },
+  {
+    "text": "or",
+    "startMs": 472620,
+    "endMs": 472880
+  },
+  {
+    "text": "sound",
+    "startMs": 472880,
+    "endMs": 473240
+  },
+  {
+    "text": "and",
+    "startMs": 473240,
+    "endMs": 474060
+  },
+  {
+    "text": "did",
+    "startMs": 474060,
+    "endMs": 474180
+  },
+  {
+    "text": "anyone",
+    "startMs": 474180,
+    "endMs": 474340
+  },
+  {
+    "text": "even",
+    "startMs": 474340,
+    "endMs": 474660
+  },
+  {
+    "text": "notice?",
+    "startMs": 474660,
+    "endMs": 475000
+  }
+]

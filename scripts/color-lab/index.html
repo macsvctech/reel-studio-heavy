@@ -1,0 +1,2789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Lab · Easy &amp; Pro FFmpeg Grader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surround: #141517;
+      --bg: #0f1211;
+      --panel: #171a1c;
+      --panel-el: #1e2326;
+      --fg: #f4f1e1;
+      --muted: rgba(244, 241, 225, 0.68);
+      --sage: #7a9684;
+      --accent: #d3b277;
+      --accent-2: #e8a365;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-brass: rgba(211, 178, 119, 0.34);
+      --danger: #e06c75;
+      --ok: #7bc48a;
+    }
+    body[data-surround="forest"] { --surround: #0d1f17; }
+    body[data-surround="charcoal"] { --surround: #0a0a0c; }
+    body[data-surround="ig"] { --surround: #f2f2f2; }
+    body[data-surround="ig"] .frame-card { border-color: rgba(0,0,0,0.12); background: #ffffff; color: #1a1a1a; }
+    body[data-surround="ig"] .frame-meta { color: #333; background: #f7f7f7; border-top-color: rgba(0,0,0,0.08); }
+    body[data-surround="ig"] .nudge-btn { background: #efefef; color: #222; border-color: rgba(0,0,0,0.14); }
+    body[data-surround="ig"] .health-strip { background: rgba(255,255,255,0.92); color: #222; border-bottom-color: rgba(0,0,0,0.1); }
+
+    body[data-mode="easy"] .pro-only { display: none !important; }
+    body[data-mode="pro"] .easy-only { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--surround);
+      color: var(--fg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Top Studio Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #101314;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f4d89b, #b08843);
+      box-shadow: 0 0 10px rgba(211, 178, 119, 0.55);
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .brand-title span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--accent);
+      background: rgba(211, 178, 119, 0.12);
+      border: 1px solid var(--line-brass);
+      padding: 2px 7px;
+      border-radius: 999px;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .source-bar, .view-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      background: #0b0d0e;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--panel-el);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .btn:hover { background: #262c30; border-color: rgba(255,255,255,0.2); }
+    .btn:active { transform: translateY(1px); }
+    .btn[aria-pressed="true"], .btn.active {
+      background: var(--accent);
+      color: #101412;
+      border-color: var(--accent);
+    }
+    .btn-brass {
+      background: linear-gradient(135deg, #d9bc82, #b8914f);
+      color: #0e1410;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-brass:hover { filter: brightness(1.07); background: linear-gradient(135deg, #e4ca94, #c59d59); }
+    .btn-ok {
+      background: rgba(123, 196, 138, 0.16);
+      color: var(--ok);
+      border-color: rgba(123, 196, 138, 0.4);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-group {
+      display: inline-flex;
+      background: #0b0d0e;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .pill-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #101412;
+    }
+    .pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Main Workspace Split */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 425px;
+      overflow: hidden;
+    }
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr 370px; }
+    }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+    }
+
+    /* Left Viewer + Health/Scopes Column */
+    .viewer-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--surround);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(16, 19, 20, 0.9);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    /* Plain-English Health Check Bar */
+    .health-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      background: rgba(16, 19, 20, 0.72);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .health-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .h-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #0d1011;
+      border: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .h-pill b { color: var(--fg); }
+    .h-pill.good { border-color: rgba(123, 196, 138, 0.45); color: var(--ok); }
+    .h-pill.warn { border-color: rgba(232, 163, 101, 0.55); color: var(--accent-2); }
+
+    /* Frame Grid */
+    .frames-stage {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(175px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    .frames-stage[data-layout="2up"] { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+    .frames-stage[data-layout="1up"] { grid-template-columns: minmax(280px, 500px); justify-content: center; }
+    .frames-stage[data-count="2"] { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+    .frames-stage[data-count="3"] { grid-template-columns: repeat(3, minmax(200px, 1fr)); }
+    .frames-stage[data-count="6"] { grid-template-columns: repeat(3, minmax(180px, 1fr)); }
+
+    .frame-card {
+      background: #101214;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .frame-card.is-focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(211, 178, 119, 0.35);
+    }
+    .frame-card.is-hidden { display: none; }
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      background: #08090a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+    .canvas-box.eyedropper { cursor: copy; }
+    .canvas-box canvas { width: 100%; height: auto; display: block; }
+    .wipe-handle {
+      position: absolute;
+      top: 0; bottom: 0; width: 2px;
+      background: var(--accent);
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(0,0,0,0.7);
+      display: none;
+    }
+    .wipe-handle::after {
+      content: "⇆";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #101412;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .frame-badges {
+      position: absolute;
+      top: 7px; left: 7px; right: 7px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+    }
+    .f-badge {
+      background: rgba(10, 12, 13, 0.78);
+      color: var(--fg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .f-badge.accent { color: var(--accent); border-color: rgba(211, 178, 119, 0.4); }
+    .frame-meta {
+      padding: 6px 8px;
+      background: #131618;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .frame-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .frame-scrub {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 3px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .nudge-row { display: flex; gap: 3px; align-items: center; }
+    .nudge-btn {
+      background: #1c2023;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .nudge-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Scopes Dock (Pro Mode) */
+    .scopes-dock {
+      height: 152px;
+      background: #0d0f10;
+      border-top: 1px solid var(--line);
+      padding: 8px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 154px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .scopes-dock.collapsed { display: none; }
+    .scope-panel {
+      background: #08090a;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .scope-head {
+      position: absolute;
+      top: 4px; left: 7px; right: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      color: rgba(244,241,225,0.55);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .scope-panel canvas { width: 100%; height: 100%; display: block; }
+
+    /* Right Controls Inspector */
+    .inspector {
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .snapshot-bar {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #121517;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .snap-group { display: flex; gap: 4px; align-items: center; }
+    .snap-btn {
+      background: #0c0e10;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .snap-btn.has-data { color: var(--fg); border-color: var(--line-brass); }
+    .snap-btn.active { background: var(--accent); color: #101412; border-color: var(--accent); }
+
+    /* Easy Mode Inspector */
+    .easy-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .easy-hero-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mood-card {
+      text-align: left;
+      background: #111416;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--fg);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mood-card:hover { border-color: rgba(211, 178, 119, 0.5); background: #181c1e; }
+    .mood-card.active {
+      border-color: var(--accent);
+      background: rgba(211, 178, 119, 0.12);
+    }
+    .mood-card strong { font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .mood-card b { font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--accent); }
+    .mood-card span { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+
+    .easy-slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .easy-slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+    }
+    .easy-slider-top label { font-weight: 600; color: var(--fg); cursor: pointer; }
+    .easy-slider-top small { color: var(--muted); font-size: 10px; }
+    .easy-slider-ctrl {
+      display: grid;
+      grid-template-columns: 1fr 50px;
+      gap: 8px;
+      align-items: center;
+    }
+    .easy-slider-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; height: 4px; cursor: pointer; }
+
+    /* Pro Mode Tabs */
+    .preset-strip {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #141719;
+    }
+    .preset-chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+    .preset-chip {
+      flex-shrink: 0;
+      background: var(--panel-el);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .preset-chip:hover { border-color: var(--accent); }
+    .preset-chip.active { background: rgba(211, 178, 119, 0.16); border-color: var(--accent); color: var(--accent); }
+    .preset-chip b { font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--accent); }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: #121416;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(211, 178, 119, 0.06);
+    }
+    .tab-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    .group-box {
+      background: #121517;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .reset-link {
+      background: none; border: none; color: var(--muted);
+      font-size: 10.5px; cursor: pointer; padding: 0;
+    }
+    .reset-link:hover { color: var(--accent); }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 94px 1fr 54px;
+      align-items: center;
+      gap: 8px;
+    }
+    .slider-row label { font-size: 11.5px; color: var(--fg); opacity: 0.9; cursor: pointer; }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; margin: 0; }
+    .slider-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      text-align: right;
+      color: var(--accent);
+      background: #0b0d0e;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
+
+    /* Color Wheels */
+    .wheels-grid { display: flex; flex-direction: column; gap: 12px; }
+    .wheel-card {
+      background: #0e1012;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wheel-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
+    .wheel-readout { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+    .wheel-body { display: flex; align-items: center; gap: 14px; justify-content: center; }
+    .wheel-canvas {
+      width: 146px; height: 146px; border-radius: 50%; cursor: crosshair;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12), 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .luma-col { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+    .luma-col input[type="range"] { writing-mode: vertical-lr; direction: rtl; height: 120px; width: 18px; accent-color: var(--accent); }
+
+    /* Curve Editor */
+    .curve-canvas {
+      width: 280px; height: 280px; margin: 0 auto;
+      background: #090b0c; border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; display: block;
+    }
+    .curve-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* HSL Qualifier */
+    .hsl-pills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .hsl-pill {
+      padding: 6px 4px; border-radius: 6px; border: 1px solid var(--line); background: #0b0d0e; color: var(--fg);
+      font-size: 10.5px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .hsl-pill i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .hsl-pill.active { border-color: var(--accent); background: rgba(211, 178, 119, 0.14); }
+    .hsl-pill.modified { box-shadow: inset 0 -2px 0 var(--accent); }
+
+    /* Bottom Command + Done Bar */
+    .bottombar {
+      background: #0e1112;
+      border-top: 1px solid var(--line);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px 12px;
+      align-items: center;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .cmd-strip { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 380px; flex-wrap: wrap; }
+    .cmd-code {
+      flex: 1 1 160px; min-width: 120px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px; color: var(--accent);
+      background: #07090a; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .save-strip { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 0 1 auto; margin-left: auto; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 8, 9, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 95; padding: 20px;
+    }
+    .modal-card {
+      background: #14181a; border: 1px solid var(--line-brass); border-radius: 16px;
+      max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { margin: 0; font-family: "Libre Baskerville", serif; font-size: 17px; color: var(--fg); }
+    .modal-sheet { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #0a0c0d; }
+    .modal-video { width: 100%; max-height: 60vh; border-radius: 10px; background: #000; }
+
+    .status-toast {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+      background: #141e19; border: 1px solid var(--accent); color: var(--fg);
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55); z-index: 98; display: none;
+    }
+    .drop-overlay {
+      position: fixed; inset: 0; background: rgba(13, 31, 23, 0.88);
+      border: 3px dashed var(--accent); z-index: 100; display: none;
+      align-items: center; justify-content: center; font-family: "Libre Baskerville", serif;
+      font-size: 22px; color: var(--accent); pointer-events: none;
+    }
+  </style>
+</head>
+<body data-surround="neutral" data-mode="easy">
+  <div class="drop-overlay" id="dropOverlay">Drop any video (.mp4 / .mov), photo, or .cube LUT here</div>
+  <div class="status-toast" id="toast"></div>
+
+  <!-- Motion Clip Preview Modal -->
+  <div class="modal-backdrop" id="motionModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>3s Motion Test — Before (Left) vs Graded (Right)</h2>
+        <button class="btn" id="closeMotionBtn" type="button">Close</button>
+      </div>
+      <video class="modal-video" id="motionVideo" controls autoplay loop playsinline></video>
+      <div style="font-size:11.5px; color:var(--muted);" id="motionCaption"></div>
+    </div>
+  </div>
+
+  <!-- Done / Saved Grade Confirmation Modal -->
+  <div class="modal-backdrop" id="doneModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Grade Locked &amp; Ready for Editing</h2>
+        <button class="btn" id="closeDoneBtn" type="button">Keep Tweaking</button>
+      </div>
+      <div style="background:#0d1a14; border:1px solid var(--line-brass); border-radius:10px; padding:12px 14px; font-size:13px;">
+        <b style="color:var(--accent);">Next step:</b> Tell your AI agent <code style="background:#08100c; padding:2px 6px; border-radius:4px; color:var(--fg);">done</code> (or <code style="background:#08100c; padding:2px 6px; border-radius:4px; color:var(--fg);">apply this color grade</code>) — all exact numbers and the compiled LUT are saved!
+      </div>
+      <div id="donePaths" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:4px;"></div>
+      <img class="modal-sheet" id="doneSheetImg" alt="Before and After contact sheet rendered by FFmpeg" />
+    </div>
+  </div>
+
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="brand-title">
+      <div class="brand-dot"></div>
+      <h1>Color Lab</h1>
+      <span id="sourceBadge">LOADING...</span>
+    </div>
+
+    <div class="source-bar">
+      <select id="videoSelect" title="Select a video from your workspace" style="max-width: 225px;"></select>
+      <input type="text" id="customPathInput" placeholder="or paste file path..." style="width: 175px;" />
+      <button class="btn" id="loadPathBtn" type="button">Load</button>
+      <label class="btn" title="Open or drag-and-drop any video, photo, or .cube LUT from your computer">
+        Open Video / Photo
+        <input type="file" id="fileInput" accept="video/*,image/*,.cube" multiple hidden />
+      </label>
+      <button class="btn" id="calibBtn" type="button" title="Load built-in skin-tone & color charts">Charts</button>
+    </div>
+
+    <div class="view-bar">
+      <div class="pill-group" id="uiModeGroup" title="Switch between Simple Guided mode and Pro Studio tools">
+        <button class="pill-btn active" data-mode="easy">Easy Mode</button>
+        <button class="pill-btn" data-mode="pro">Pro Studio</button>
+      </div>
+      <button class="btn" id="undoBtn" type="button" title="Undo (Ctrl+Z)">Undo</button>
+      <button class="btn" id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button class="btn" id="resetAllBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Viewer + Health/Scopes -->
+    <section class="viewer-col">
+      <div class="viewer-toolbar">
+        <div class="view-bar">
+          <button class="btn" id="holdOrigBtn" type="button" title="Press & hold (or press \) to compare original camera footage">Hold for Original</button>
+          <div class="pill-group" id="compareGroup">
+            <button class="pill-btn active" data-compare="graded">Edited Look</button>
+            <button class="pill-btn" data-compare="wipe-orig">Split Wipe</button>
+            <button class="pill-btn pro-only" data-compare="wipe-ffmpeg" id="wipeFfmpegBtn" disabled title="Click Verify FFmpeg first">WebGL | FFmpeg</button>
+            <button class="pill-btn pro-only" data-compare="ffmpeg" id="onlyFfmpegBtn" disabled title="Click Verify FFmpeg first">FFmpeg Exact</button>
+          </div>
+          <button class="btn" id="motionPreviewBtn" type="button" title="Render a quick 3-second Before/After video clip with real FFmpeg">Test 3s Video</button>
+        </div>
+
+        <div class="view-bar">
+          <div class="pill-group" id="frameCountGroup" title="Number of frames shown side-by-side">
+            <button class="pill-btn" data-count="2">2</button>
+            <button class="pill-btn" data-count="3">3</button>
+            <button class="pill-btn active" data-count="4">4</button>
+            <button class="pill-btn pro-only" data-count="6">6</button>
+          </div>
+          <div class="pill-group" id="layoutGroup">
+            <button class="pill-btn active" data-layout="grid">All Side-by-Side</button>
+            <button class="pill-btn" data-layout="1up">Zoom 1</button>
+          </div>
+          <button class="btn pro-only" id="eyedropBtn" type="button" title="Click a neutral gray/white pixel on a frame to fix color cast">WB Picker</button>
+          <select id="surroundSelect" class="pro-only" title="Viewer surround luminance">
+            <option value="neutral">Surround: Neutral</option>
+            <option value="charcoal">Surround: Dark</option>
+            <option value="forest">Surround: Forest</option>
+            <option value="ig">Surround: IG White</option>
+          </select>
+          <button class="btn active pro-only" id="toggleScopesBtn" type="button">Scopes</button>
+        </div>
+      </div>
+
+      <!-- Plain-English Health Check Strip -->
+      <div class="health-strip">
+        <div class="health-pills">
+          <span class="h-pill" id="healthExposure">Brightness: <b>Checking...</b></span>
+          <span class="h-pill" id="healthHighlights">Bright Spots: <b>Checking...</b></span>
+          <span class="h-pill" id="healthWarmth">Warmth: <b>Neutral</b></span>
+          <span class="h-pill" id="healthContrast">Contrast: <b>Balanced</b></span>
+        </div>
+        <span style="color:var(--muted); font-size:11px;">Click any frame to focus · Drag scrubber to pick another moment</span>
+      </div>
+
+      <div class="frames-stage" id="framesStage" data-layout="grid" data-count="4"></div>
+
+      <!-- Real-Time Scopes (Pro Studio Mode) -->
+      <div class="scopes-dock pro-only" id="scopesDock">
+        <div class="scope-panel">
+          <div class="scope-head"><span>LUMA WAVEFORM (IRE)</span><span id="lumaStats">IRE 0–100</span></div>
+          <canvas id="waveformCanvas" width="360" height="144"></canvas>
+        </div>
+        <div class="scope-panel">
+          <div class="scope-head"><span>RGB PARADE &amp; CLIP</span><span id="rgbStats">R · G · B</span></div>
+          <canvas id="paradeCanvas" width="360" height="144"></canvas>
+        </div>
+        <div class="scope-panel">
+          <div class="scope-head"><span>VECTORSCOPE</span><span style="color:#d3b277;">SKIN LINE</span></div>
+          <canvas id="vectorCanvas" width="154" height="144"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Grading Inspector -->
+    <aside class="inspector">
+      <!-- Look Snapshots A / B / C (Available in both Easy & Pro) -->
+      <div class="snapshot-bar">
+        <span style="font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage);">Compare Looks</span>
+        <div class="snap-group">
+          <button class="snap-btn" data-snap-load="A" title="Click to load Look A">Look A</button>
+          <button class="snap-btn" data-snap-save="A" title="Save current settings to Look A">Save A</button>
+          <button class="snap-btn" data-snap-load="B" title="Click to load Look B">Look B</button>
+          <button class="snap-btn" data-snap-save="B" title="Save current settings to Look B">Save B</button>
+          <button class="snap-btn" data-snap-load="C" title="Click to load Look C">Look C</button>
+          <button class="snap-btn" data-snap-save="C" title="Save current settings to Look C">Save C</button>
+        </div>
+        <select id="loadSavedSelect" style="max-width: 140px; font-size: 11px;">
+          <option value="">Saved grades...</option>
+        </select>
+      </div>
+
+      <!-- EASY MODE PANEL -->
+      <div class="easy-scroll easy-only" id="easyPanel">
+        <div class="easy-hero-actions">
+          <button class="btn btn-brass" id="autoBalanceBtn" type="button" style="justify-content:center; padding:8px 12px; font-size:12.5px;">
+            Auto-Fix My Lighting &amp; Color
+          </button>
+          <button class="btn" id="easyOriginalBtn" type="button">Reset</button>
+        </div>
+        <div id="autoBalanceMsg" style="display:none; font-size:11px; color:var(--ok); background:rgba(123,196,138,0.1); border:1px solid rgba(123,196,138,0.3); padding:6px 9px; border-radius:7px;"></div>
+
+        <div class="group-box">
+          <div class="group-head">
+            <span>1. Pick a Vibe (One Click)</span>
+          </div>
+          <div class="mood-grid" id="easyMoodGrid"></div>
+        </div>
+
+        <div class="group-box">
+          <div class="group-head">
+            <span>2. How Strong Should the Look Be?</span>
+            <span class="slider-val" data-val="strength">100%</span>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="strength">Look Strength</label>
+              <small>Dial back if a preset feels too strong</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="strength" min="0" max="1.5" step="0.02" />
+              <span class="slider-val" data-val="strength">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-box">
+          <div class="group-head">
+            <span>3. Fine-Tune in Plain English</span>
+            <button class="reset-link" id="easyTuneResetBtn">Reset Tweaks</button>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="temp">Warmth</label>
+              <small>Left = cooler blue · Right = warmer golden</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="temp" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="temp">0</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="tint">Fix Green / Pink Lights</label>
+              <small>Balances indoor LED or green casts</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="tint" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="tint">0</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="exposure">Overall Brightness</label>
+              <small>Make the whole video lighter or darker</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="exposure" min="-2.0" max="2.0" step="0.02" />
+              <span class="slider-val" data-val="exposure">0.00</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="contrast">Punch (Contrast)</label>
+              <small>Deeper blacks &amp; livelier separation</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="contrast" min="0.50" max="1.80" step="0.01" />
+              <span class="slider-val" data-val="contrast">1.00</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="shadows">Brighten Dark Areas</label>
+              <small>Reveals detail in hair, shirt, or room</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="shadows" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="shadows">0</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="highlights">Save Bright Spots</label>
+              <small>Pull left to fix bright windows/skin glare</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="highlights" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="highlights">0</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="vibrance">Skin-Safe Color Pop</label>
+              <small>Rich colors without turning skin orange</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="vibrance" min="-1.00" max="1.50" step="0.02" />
+              <span class="slider-val" data-val="vibrance">0.00</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="sharpen">Crispness</label>
+              <small>Sharpens eyes &amp; edges (keep gentle)</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="sharpen" min="-1.00" max="2.00" step="0.05" />
+              <span class="slider-val" data-val="sharpen">0.00</span>
+            </div>
+          </div>
+          <div class="easy-slider-item">
+            <div class="easy-slider-top">
+              <label data-reset="vignette">Edge Spotlight</label>
+              <small>Softly darkens edges to focus on you</small>
+            </div>
+            <div class="easy-slider-ctrl">
+              <input type="range" data-param="vignette" min="0" max="100" step="1" />
+              <span class="slider-val" data-val="vignette">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRO STUDIO PANEL -->
+      <div class="preset-strip pro-only">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage);">Looks &amp; Master Strength</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:10.5px; color:var(--muted);">Strength</span>
+            <input type="range" data-param="strength" min="0" max="1.5" step="0.02" style="width:76px; accent-color:var(--accent);" />
+            <span class="slider-val" data-val="strength" style="min-width:44px;">100%</span>
+          </div>
+        </div>
+        <div class="preset-chips" id="presetChips"></div>
+      </div>
+
+      <nav class="tabs-nav pro-only">
+        <button class="tab-btn active" data-tab="primary">Tone &amp; WB</button>
+        <button class="tab-btn" data-tab="wheels">Color Wheels</button>
+        <button class="tab-btn" data-tab="curves">Curves</button>
+        <button class="tab-btn" data-tab="hsl">HSL &amp; LUT</button>
+      </nav>
+
+      <div class="tab-scroll pro-only">
+        <div class="tab-pane active" data-pane="primary">
+          <div class="group-box">
+            <div class="group-head">
+              <span>White Balance</span>
+              <span id="kelvinReadout" style="font-family:'JetBrains Mono',monospace; color:var(--accent);">6500K</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="temp">Temperature</label>
+              <input type="range" data-param="temp" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="temp">0</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="tint">Tint (G / M)</label>
+              <input type="range" data-param="tint" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="tint">0</span>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-head">
+              <span>Exposure &amp; Dynamic Range</span>
+              <button class="reset-link" data-reset-group="tone">Reset Tone</button>
+            </div>
+            <div class="slider-row">
+              <label data-reset="exposure">Exposure (EV)</label>
+              <input type="range" data-param="exposure" min="-2.0" max="2.0" step="0.02" />
+              <span class="slider-val" data-val="exposure">0.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="contrast">Contrast</label>
+              <input type="range" data-param="contrast" min="0.50" max="1.80" step="0.01" />
+              <span class="slider-val" data-val="contrast">1.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="brightness">Brightness</label>
+              <input type="range" data-param="brightness" min="-0.30" max="0.30" step="0.005" />
+              <span class="slider-val" data-val="brightness">0.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="gamma">Gamma</label>
+              <input type="range" data-param="gamma" min="0.50" max="2.00" step="0.01" />
+              <span class="slider-val" data-val="gamma">1.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="highlights">Highlights</label>
+              <input type="range" data-param="highlights" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="highlights">0</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="shadows">Shadows</label>
+              <input type="range" data-param="shadows" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="shadows">0</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="whites">Whites</label>
+              <input type="range" data-param="whites" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="whites">0</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="blacks">Blacks</label>
+              <input type="range" data-param="blacks" min="-100" max="100" step="1" />
+              <span class="slider-val" data-val="blacks">0</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="fade">Film Fade</label>
+              <input type="range" data-param="fade" min="0" max="100" step="1" />
+              <span class="slider-val" data-val="fade">0</span>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-head">
+              <span>Presence &amp; Chroma</span>
+              <button class="reset-link" data-reset-group="chroma">Reset Chroma</button>
+            </div>
+            <div class="slider-row">
+              <label data-reset="saturation">Saturation</label>
+              <input type="range" data-param="saturation" min="0.00" max="2.00" step="0.01" />
+              <span class="slider-val" data-val="saturation">1.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="vibrance">Vibrance</label>
+              <input type="range" data-param="vibrance" min="-1.00" max="1.50" step="0.02" />
+              <span class="slider-val" data-val="vibrance">0.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="hue">Global Hue</label>
+              <input type="range" data-param="hue" min="-45" max="45" step="0.5" />
+              <span class="slider-val" data-val="hue">0°</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" data-pane="wheels">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; cursor:pointer;">
+              <input type="checkbox" id="preserveLumaChk" checked />
+              Preserve Luminance (skin-safe shifts)
+            </label>
+            <button class="reset-link" data-reset-group="wheels">Reset All Wheels</button>
+          </div>
+          <div class="wheels-grid" id="wheelsGrid"></div>
+          <div style="font-size:11px; color:var(--muted);">
+            Drag inside any wheel to shift that range. Hold <b>Shift</b> for 0.25× fine control, or double-click a wheel to center.
+          </div>
+        </div>
+
+        <div class="tab-pane" data-pane="curves">
+          <div class="group-box">
+            <div class="group-head">
+              <span>Spline Tone Curves (PCHIP)</span>
+              <button class="reset-link" id="resetCurveBtn">Reset Channel</button>
+            </div>
+            <div class="pill-group" id="curveChannelGroup" style="width:100%; display:grid; grid-template-columns:repeat(4,1fr);">
+              <button class="pill-btn active" data-ch="master">Luma</button>
+              <button class="pill-btn" data-ch="red" style="color:#ff7b72;">Red</button>
+              <button class="pill-btn" data-ch="green" style="color:#7ee787;">Green</button>
+              <button class="pill-btn" data-ch="blue" style="color:#79c0ff;">Blue</button>
+            </div>
+            <canvas class="curve-canvas" id="curveCanvas" width="320" height="320"></canvas>
+            <div class="curve-presets">
+              <button class="btn" data-curve-preset="linear">Linear</button>
+              <button class="btn" data-curve-preset="soft-s">Soft S</button>
+              <button class="btn" data-curve-preset="punch-s">Punchy S</button>
+              <button class="btn" data-curve-preset="matte">Matte Lift</button>
+              <button class="btn" data-curve-preset="rolloff">Soft Roll-Off</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" data-pane="hsl">
+          <div class="group-box">
+            <div class="group-head">
+              <span>6-Vector HSL Qualifier</span>
+              <button class="reset-link" data-reset-group="hsl">Reset HSL</button>
+            </div>
+            <div class="hsl-pills" id="hslPills"></div>
+            <div class="slider-row">
+              <label>Band Hue</label>
+              <input type="range" id="hslHue" min="-30" max="30" step="0.5" />
+              <span class="slider-val" id="hslHueVal">0°</span>
+            </div>
+            <div class="slider-row">
+              <label>Band Sat</label>
+              <input type="range" id="hslSat" min="-1.0" max="1.0" step="0.02" />
+              <span class="slider-val" id="hslSatVal">0.00</span>
+            </div>
+            <div class="slider-row">
+              <label>Band Luma</label>
+              <input type="range" id="hslLum" min="-0.5" max="0.5" step="0.01" />
+              <span class="slider-val" id="hslLumVal">0.00</span>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-head">
+              <span>Optics &amp; Detail</span>
+              <button class="reset-link" data-reset-group="optics">Reset</button>
+            </div>
+            <div class="slider-row">
+              <label data-reset="sharpen">Sharpen</label>
+              <input type="range" data-param="sharpen" min="-1.00" max="2.00" step="0.05" />
+              <span class="slider-val" data-val="sharpen">0.00</span>
+            </div>
+            <div class="slider-row">
+              <label data-reset="vignette">Vignette</label>
+              <input type="range" data-param="vignette" min="0" max="100" step="1" />
+              <span class="slider-val" data-val="vignette">0</span>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-head">
+              <span>External 3D LUT (.cube)</span>
+              <button class="reset-link" id="clearLutBtn">Clear LUT</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <select id="lutSelect" style="flex:1;"><option value="">None (built from controls)</option></select>
+              <label class="btn" style="flex-shrink:0;">Load .cube<input type="file" id="lutFileInput" accept=".cube" hidden /></label>
+            </div>
+            <div class="slider-row">
+              <label>LUT Intensity</label>
+              <input type="range" data-param="lutMix" min="0" max="1" step="0.01" />
+              <span class="slider-val" data-val="lutMix">1.00</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:11.5px;">
+              <span>Order in Pipeline</span>
+              <select id="lutPlacementSelect">
+                <option value="pre">Pre-Grade (Base Look → Controls)</option>
+                <option value="post">Post-Grade (Controls → Finishing LUT)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Command + Done Bar -->
+  <footer class="bottombar">
+    <div class="cmd-strip pro-only">
+      <button class="btn" id="cmdModeBtn" type="button">Exact LUT</button>
+      <div class="cmd-code" id="ffmpegCmdBar">lut3d=file='out/color-lab/grade.cube':interp=tetrahedral</div>
+      <button class="btn" id="copyCmdBtn" type="button">Copy -vf</button>
+      <button class="btn btn-ok" id="verifyBtn" type="button">Verify FFmpeg</button>
+      <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:var(--muted); white-space:nowrap;">
+        <input type="checkbox" id="autoVerifyChk" /> Auto
+      </label>
+    </div>
+
+    <div class="easy-only" style="font-size:12px; color:var(--muted);">
+      Happy with how the 4 frames look? Save your look and tell your agent <b style="color:var(--accent);">done</b>.
+    </div>
+
+    <div class="save-strip">
+      <select id="targetModeSelect" title="Where to save this look">
+        <option value="default">Save for: This Video (out/color-lab/)</option>
+        <option value="personal">Save as: My Personal Look (brand/)</option>
+        <option value="client">Save for: Freelance Client...</option>
+        <option value="project">Save to: Project Folder...</option>
+      </select>
+      <input type="text" id="targetSlugInput" placeholder="client or project name" style="width: 145px; display: none;" />
+      <input type="text" id="notesInput" placeholder="Optional note (e.g. face clips only)..." style="width: 210px;" />
+      <button class="btn btn-brass" id="doneSaveBtn" type="button" style="padding:7px 14px; font-size:12.5px;">Done — Save Grade</button>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      createDefaultGrade,
+      mergeWithDefault,
+      cloneGrade,
+      GRADE_PRESETS,
+      buildCurveLut,
+      computeWbGains,
+      tempToFfmpegKelvin,
+      wheelXyToRgbOffset,
+      vignetteStrengthToAngle,
+      compileExactFfmpegFilter,
+      compileParametricFfmpegFilter,
+      hsvToRgb,
+      clamp,
+    } from "/color-math.mjs";
+
+    let session = { frames: [], duration: 0, fps: 30, mode: "calibration" };
+    let grade = createDefaultGrade();
+    let uiMode = "easy";
+    let snapshots = { A: null, B: null, C: null };
+    let activeSnap = "";
+    let activePresetId = "neutral";
+    let focusedSlot = 0;
+    let compareMode = "graded";
+    let wipeX = 0.5;
+    let isBypassed = false;
+    let isEyedropper = false;
+    let cmdMode = "exact";
+    let activeCurveChannel = "master";
+    let activeHslBand = "reds";
+    let externalLut = null;
+    let origImages = [];
+    let verifiedImages = [];
+    let hasVerified = false;
+    let undoStack = [];
+    let redoStack = [];
+    let draggingPoint = null;
+    let autoVerifyTimer = 0;
+    let draftTimer = 0;
+    let renderScheduled = false;
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    function showToast(msg, ms = 2800) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, ms);
+    }
+
+    function scheduleDraftSave() {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        fetch("/api/draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            uiMode,
+            snapshots,
+            draftGrade: grade,
+            targetMode: $("#targetModeSelect").value,
+            clientSlug: $("#targetModeSelect").value === "client" ? $("#targetSlugInput").value.trim() : "",
+            projectSlug: $("#targetModeSelect").value === "project" ? $("#targetSlugInput").value.trim() : "",
+            notes: $("#notesInput").value,
+          }),
+        }).catch(() => {});
+      }, 500);
+    }
+
+    function pushUndo() {
+      undoStack.push(cloneGrade(grade));
+      if (undoStack.length > 60) undoStack.shift();
+      redoStack = [];
+      updateHistoryBtns();
+    }
+
+    function updateHistoryBtns() {
+      $("#undoBtn").disabled = undoStack.length === 0;
+      $("#redoBtn").disabled = redoStack.length === 0;
+    }
+
+    function setUiMode(mode) {
+      uiMode = mode === "pro" ? "pro" : "easy";
+      document.body.dataset.mode = uiMode;
+      $$("#uiModeGroup .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === uiMode));
+      if (uiMode === "pro") {
+        setTimeout(() => { updateHealthAndScopes(); drawCurveEditor(); drawAllWheels(); }, 20);
+      }
+      scheduleDraftSave();
+    }
+
+    // ---------------- WebGL2 Shader Engine ----------------
+    const glCanvas = document.createElement("canvas");
+    const gl = glCanvas.getContext("webgl2", { premultipliedAlpha: false, preserveDrawingBuffer: true });
+    if (!gl) alert("WebGL2 is required for real-time Color Lab previews.");
+    if (gl && "drawingBufferColorSpace" in gl) gl.drawingBufferColorSpace = "srgb";
+    if (gl && "unpackColorSpace" in gl) gl.unpackColorSpace = "srgb";
+
+    const VS_SRC = `#version 300 es
+      in vec2 a_pos;
+      out vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        v_uv.y = 1.0 - v_uv.y;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const FS_SRC = `#version 300 es
+      precision highp float;
+      precision highp sampler3D;
+      in vec2 v_uv;
+      out vec4 outColor;
+
+      uniform sampler2D u_tex;
+      uniform sampler2D u_curveTex;
+      uniform sampler3D u_extLut;
+      uniform int u_hasExtLut;
+      uniform int u_lutPlacement;
+      uniform float u_lutMix;
+
+      uniform float u_strength;
+      uniform vec2 u_texelSize;
+      uniform float u_aspect;
+      uniform vec3 u_wb;
+      uniform float u_exposure;
+      uniform float u_contrast;
+      uniform float u_brightness;
+      uniform float u_gamma;
+      uniform float u_highlights;
+      uniform float u_shadows;
+      uniform float u_whites;
+      uniform float u_blacks;
+      uniform float u_fade;
+      uniform float u_saturation;
+      uniform float u_vibrance;
+      uniform float u_hue;
+      uniform int u_preserveLuma;
+      uniform vec3 u_wheelS;
+      uniform vec3 u_wheelM;
+      uniform vec3 u_wheelH;
+      uniform vec3 u_wheelLuma;
+      uniform vec3 u_hsl[6];
+      uniform int u_hslActive;
+      uniform float u_sharpen;
+      uniform float u_vignetteAngle;
+
+      vec3 rgb2hsl(vec3 c) {
+        float mx = max(c.r, max(c.g, c.b));
+        float mn = min(c.r, min(c.g, c.b));
+        float l = (mx + mn) * 0.5;
+        float d = mx - mn;
+        if (d < 1e-6) return vec3(0.0, 0.0, l);
+        float s = l > 0.5 ? d / (2.0 - mx - mn) : d / (mx + mn);
+        float h = 0.0;
+        if (mx == c.r) h = (c.g - c.b) / d + (c.g < c.b ? 6.0 : 0.0);
+        else if (mx == c.g) h = (c.b - c.r) / d + 2.0;
+        else h = (c.r - c.g) / d + 4.0;
+        return vec3(h * 60.0, s, l);
+      }
+
+      float hue2rgb(float p, float q, float t) {
+        if (t < 0.0) t += 1.0;
+        if (t > 1.0) t -= 1.0;
+        if (t < 1.0 / 6.0) return p + (q - p) * 6.0 * t;
+        if (t < 0.5) return q;
+        if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6.0;
+        return p;
+      }
+
+      vec3 hsl2rgb(vec3 hsl) {
+        if (hsl.y <= 1e-6) return vec3(hsl.z);
+        float h = mod(hsl.x, 360.0) / 360.0;
+        float q = hsl.z < 0.5 ? hsl.z * (1.0 + hsl.y) : hsl.z + hsl.y - hsl.z * hsl.y;
+        float p = 2.0 * hsl.z - q;
+        return vec3(hue2rgb(p, q, h + 1.0 / 3.0), hue2rgb(p, q, h), hue2rgb(p, q, h - 1.0 / 3.0));
+      }
+
+      vec3 gradeColor(vec3 orig) {
+        vec3 c = orig;
+        if (u_hasExtLut == 1 && u_lutPlacement == 0 && u_lutMix > 0.001) {
+          c = mix(c, texture(u_extLut, clamp(c, 0.0, 1.0)).rgb, u_lutMix);
+        }
+
+        c = clamp(c * u_wb, 0.0, 1.0);
+
+        if (abs(u_exposure) > 0.001) {
+          c = pow(max(c, vec3(0.0)), vec3(2.2)) * exp2(u_exposure);
+          c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+        }
+
+        float blk = (u_blacks / 100.0) * 0.12;
+        float wht = 1.0 - (u_whites / 100.0) * 0.12;
+        if (abs(blk) > 0.0001 || abs(wht - 1.0) > 0.0001) {
+          c = clamp((c - blk) / max(0.1, wht - blk), 0.0, 1.0);
+        }
+
+        c = clamp((c - 0.5) * u_contrast + 0.5 + u_brightness, 0.0, 1.0);
+        if (abs(u_gamma - 1.0) > 0.0001) {
+          c = pow(c, vec3(1.0 / clamp(u_gamma, 0.25, 4.0)));
+        }
+
+        if (abs(u_shadows) > 0.1 || abs(u_highlights) > 0.1) {
+          float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          float delta = (u_shadows / 100.0) * 0.28 * pow(1.0 - lum, 2.2) + (u_highlights / 100.0) * 0.28 * pow(lum, 2.2);
+          c = clamp(c + delta, 0.0, 1.0);
+        }
+
+        {
+          float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          float wS = smoothstep(0.68, 0.0, lum);
+          float wM = 4.0 * lum * (1.0 - lum);
+          float wH = smoothstep(0.32, 1.0, lum);
+          vec3 d = u_wheelS * wS + u_wheelM * wM + u_wheelH * wH;
+          if (u_preserveLuma == 1) d -= dot(d, vec3(0.2126, 0.7152, 0.0722));
+          c = clamp((c + d + u_wheelLuma.x * 0.25 * wS) * (1.0 + u_wheelLuma.z * 0.35 * wH), 0.0, 1.0);
+          if (abs(u_wheelLuma.y) > 0.0001) c = pow(c, vec3(exp2(-u_wheelLuma.y * 0.55)));
+        }
+
+        c.r = texture(u_curveTex, vec2((0.5 + texture(u_curveTex, vec2((0.5 + clamp(c.r, 0.0, 1.0) * 255.0) / 256.0, 0.5)).a * 255.0) / 256.0, 0.5)).r;
+        c.g = texture(u_curveTex, vec2((0.5 + texture(u_curveTex, vec2((0.5 + clamp(c.g, 0.0, 1.0) * 255.0) / 256.0, 0.5)).a * 255.0) / 256.0, 0.5)).g;
+        c.b = texture(u_curveTex, vec2((0.5 + texture(u_curveTex, vec2((0.5 + clamp(c.b, 0.0, 1.0) * 255.0) / 256.0, 0.5)).a * 255.0) / 256.0, 0.5)).b;
+
+        if (abs(u_hue) > 0.05) {
+          float rad = radians(u_hue);
+          float cs = cos(rad), sn = sin(rad), k = 1.0 / 3.0, sq = sqrt(k);
+          float m00 = cs + (1.0 - cs) * k, m01 = (1.0 - cs) * k - sq * sn, m02 = (1.0 - cs) * k + sq * sn;
+          c = clamp(vec3(c.r*m00 + c.g*m01 + c.b*m02, c.r*m02 + c.g*m00 + c.b*m01, c.r*m01 + c.g*m02 + c.b*m00), 0.0, 1.0);
+        }
+
+        if (abs(u_saturation - 1.0) > 0.0001 || abs(u_vibrance) > 0.0001) {
+          float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          float satScale = u_saturation;
+          if (abs(u_vibrance) > 0.0001) {
+            float curSat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+            float skinGuard = (c.r > c.g && c.g > c.b) ? 0.45 : 1.0;
+            satScale = max(0.0, satScale + u_vibrance * (1.0 - curSat) * skinGuard);
+          }
+          c = clamp(mix(vec3(lum), c, satScale), 0.0, 1.0);
+        }
+
+        if (u_hslActive == 1) {
+          vec3 hsl = rgb2hsl(c);
+          float satMask = smoothstep(0.02, 0.14, hsl.y);
+          if (satMask > 0.0001) {
+            float centers[6] = float[6](0.0, 60.0, 120.0, 180.0, 240.0, 300.0);
+            float dh = 0.0, ds = 0.0, dl = 0.0;
+            for (int i = 0; i < 6; i++) {
+              float diff = abs(hsl.x - centers[i]);
+              if (diff > 180.0) diff = 360.0 - diff;
+              if (diff < 60.0) {
+                float w = cos((diff / 60.0) * 1.5707963);
+                w = w * w;
+                dh += u_hsl[i].x * w; ds += u_hsl[i].y * w; dl += u_hsl[i].z * w;
+              }
+            }
+            hsl.x = mod(hsl.x + dh * satMask + 360.0, 360.0);
+            hsl.y = clamp(hsl.y * (1.0 + ds * satMask), 0.0, 1.0);
+            hsl.z = clamp(hsl.z + dl * 0.35 * satMask, 0.0, 1.0);
+            c = hsl2rgb(hsl);
+          }
+        }
+
+        if (u_fade > 0.1) {
+          float lift = (u_fade / 100.0) * 0.14;
+          c = clamp(c * (1.0 - lift) + lift, 0.0, 1.0);
+        }
+
+        if (u_hasExtLut == 1 && u_lutPlacement == 1 && u_lutMix > 0.001) {
+          c = clamp(mix(c, texture(u_extLut, clamp(c, 0.0, 1.0)).rgb, u_lutMix), 0.0, 1.0);
+        }
+
+        return clamp(mix(orig, c, u_strength), 0.0, 1.0);
+      }
+
+      void main() {
+        vec3 base = texture(u_tex, v_uv).rgb;
+        float effSharpen = u_sharpen * u_strength;
+        if (abs(effSharpen) > 0.01) {
+          vec3 blur = (
+            texture(u_tex, v_uv + vec2(-1.5, -1.5) * u_texelSize).rgb +
+            texture(u_tex, v_uv + vec2( 1.5, -1.5) * u_texelSize).rgb +
+            texture(u_tex, v_uv + vec2(-1.5,  1.5) * u_texelSize).rgb +
+            texture(u_tex, v_uv + vec2( 1.5,  1.5) * u_texelSize).rgb +
+            base
+          ) * 0.2;
+          base = clamp(base + (dot(base, vec3(0.299, 0.587, 0.114)) - dot(blur, vec3(0.299, 0.587, 0.114))) * effSharpen, 0.0, 1.0);
+        }
+
+        vec3 c = gradeColor(base);
+
+        if (u_vignetteAngle > 0.01) {
+          float d = length((v_uv - 0.5) * vec2(u_aspect, 1.0)) / length(vec2(0.5 * u_aspect, 0.5));
+          c *= pow(max(0.0, cos(u_vignetteAngle * d)), 4.0);
+        }
+        outColor = vec4(c, 1.0);
+      }
+    `;
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, VS_SRC));
+    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, FS_SRC));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const posLoc = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const frameTextures = [];
+    const curveTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, curveTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const extLutTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_3D, extLutTex);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
+    gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, 2, 2, 2, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(24));
+
+    const UNIF = {};
+    for (const name of [
+      "u_tex", "u_curveTex", "u_extLut", "u_hasExtLut", "u_lutPlacement", "u_lutMix", "u_strength",
+      "u_texelSize", "u_aspect", "u_wb", "u_exposure", "u_contrast", "u_brightness", "u_gamma",
+      "u_highlights", "u_shadows", "u_whites", "u_blacks", "u_fade", "u_saturation",
+      "u_vibrance", "u_hue", "u_preserveLuma", "u_wheelS", "u_wheelM", "u_wheelH",
+      "u_wheelLuma", "u_hslActive", "u_sharpen", "u_vignetteAngle",
+    ]) {
+      UNIF[name] = gl.getUniformLocation(prog, name);
+    }
+    const HSL_LOCS = Array.from({ length: 6 }, (_, i) => gl.getUniformLocation(prog, `u_hsl[${i}]`));
+
+    function uploadExternalLutTexture(lut) {
+      externalLut = lut;
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_3D, extLutTex);
+      if (!lut) {
+        gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, 2, 2, 2, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(24));
+        return;
+      }
+      const { size, data } = lut;
+      const bytes = new Uint8Array(data.length);
+      for (let i = 0; i < data.length; i++) bytes[i] = Math.round(clamp(data[i], 0, 1) * 255);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, size, size, size, 0, gl.RGB, gl.UNSIGNED_BYTE, bytes);
+    }
+
+    function uploadCurveTexture() {
+      const m = buildCurveLut(grade.curves.master, 256);
+      const r = buildCurveLut(grade.curves.red, 256);
+      const g = buildCurveLut(grade.curves.green, 256);
+      const b = buildCurveLut(grade.curves.blue, 256);
+      const rgba = new Uint8Array(256 * 4);
+      for (let i = 0; i < 256; i++) {
+        rgba[i * 4] = Math.round(r[i] * 255);
+        rgba[i * 4 + 1] = Math.round(g[i] * 255);
+        rgba[i * 4 + 2] = Math.round(b[i] * 255);
+        rgba[i * 4 + 3] = Math.round(m[i] * 255);
+      }
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, curveTex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+    }
+
+    function uploadUniforms(w, h) {
+      gl.useProgram(prog);
+      gl.uniform1i(UNIF.u_tex, 0);
+      gl.uniform1i(UNIF.u_curveTex, 1);
+      gl.uniform1i(UNIF.u_extLut, 2);
+      gl.uniform1i(UNIF.u_hasExtLut, externalLut ? 1 : 0);
+      gl.uniform1i(UNIF.u_lutPlacement, grade.lutPlacement === "post" ? 1 : 0);
+      gl.uniform1f(UNIF.u_lutMix, grade.lutMix);
+      gl.uniform1f(UNIF.u_strength, clamp(grade.strength ?? 1.0, 0, 1.5));
+
+      gl.uniform2f(UNIF.u_texelSize, 1 / w, 1 / h);
+      gl.uniform1f(UNIF.u_aspect, w / h);
+
+      const wb = computeWbGains(grade.temp, grade.tint);
+      gl.uniform3f(UNIF.u_wb, wb[0], wb[1], wb[2]);
+      gl.uniform1f(UNIF.u_exposure, grade.exposure);
+      gl.uniform1f(UNIF.u_contrast, grade.contrast);
+      gl.uniform1f(UNIF.u_brightness, grade.brightness);
+      gl.uniform1f(UNIF.u_gamma, grade.gamma);
+      gl.uniform1f(UNIF.u_highlights, grade.highlights);
+      gl.uniform1f(UNIF.u_shadows, grade.shadows);
+      gl.uniform1f(UNIF.u_whites, grade.whites);
+      gl.uniform1f(UNIF.u_blacks, grade.blacks);
+      gl.uniform1f(UNIF.u_fade, grade.fade);
+      gl.uniform1f(UNIF.u_saturation, grade.saturation);
+      gl.uniform1f(UNIF.u_vibrance, grade.vibrance);
+      gl.uniform1f(UNIF.u_hue, grade.hue);
+      gl.uniform1i(UNIF.u_preserveLuma, grade.preserveLuma ? 1 : 0);
+
+      const ws = wheelXyToRgbOffset(grade.wheels.shadows.x, grade.wheels.shadows.y);
+      const wm = wheelXyToRgbOffset(grade.wheels.midtones.x, grade.wheels.midtones.y);
+      const wh = wheelXyToRgbOffset(grade.wheels.highlights.x, grade.wheels.highlights.y);
+      gl.uniform3f(UNIF.u_wheelS, ws[0], ws[1], ws[2]);
+      gl.uniform3f(UNIF.u_wheelM, wm[0], wm[1], wm[2]);
+      gl.uniform3f(UNIF.u_wheelH, wh[0], wh[1], wh[2]);
+      gl.uniform3f(UNIF.u_wheelLuma, grade.wheels.shadows.luma, grade.wheels.midtones.luma, grade.wheels.highlights.luma);
+
+      const bands = ["reds", "yellows", "greens", "cyans", "blues", "magentas"];
+      let hslActive = 0;
+      bands.forEach((k, i) => {
+        const b = grade.hsl[k];
+        if (Math.abs(b.h) > 0.01 || Math.abs(b.s) > 0.005 || Math.abs(b.l) > 0.005) hslActive = 1;
+        gl.uniform3f(HSL_LOCS[i], b.h, b.s, b.l);
+      });
+      gl.uniform1i(UNIF.u_hslActive, hslActive);
+      gl.uniform1f(UNIF.u_sharpen, grade.sharpen);
+      gl.uniform1f(UNIF.u_vignetteAngle, vignetteStrengthToAngle(grade.vignette * Math.min(1.2, grade.strength ?? 1)));
+    }
+
+    function ensureSlotTexture(slotIdx, img) {
+      if (!frameTextures[slotIdx]) {
+        const t = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        frameTextures[slotIdx] = t;
+      }
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, frameTextures[slotIdx]);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    }
+
+    const scopeCanvas = document.createElement("canvas");
+    const scopeCtx = scopeCanvas.getContext("2d", { willReadFrequently: true });
+    let lastCurveHist = new Uint32Array(256);
+
+    function renderAllFrames() {
+      renderScheduled = false;
+      uploadCurveTexture();
+
+      const cards = $$(".frame-card");
+      cards.forEach((card, idx) => {
+        const img = origImages[idx];
+        const canvas = card.querySelector("canvas");
+        const wipeEl = card.querySelector(".wipe-handle");
+        const badgeRight = card.querySelector(".f-badge-right");
+        if (!img || !img.complete || !img.naturalWidth || !canvas) return;
+
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        const ctx = canvas.getContext("2d");
+
+        if (isBypassed) {
+          ctx.drawImage(img, 0, 0, w, h);
+          wipeEl.style.display = "none";
+          badgeRight.textContent = "ORIGINAL";
+          return;
+        }
+
+        const vImg = verifiedImages[idx];
+        if (compareMode === "ffmpeg" && vImg && vImg.complete && vImg.naturalWidth) {
+          ctx.drawImage(vImg, 0, 0, w, h);
+          wipeEl.style.display = "none";
+          badgeRight.textContent = "FFMPEG EXACT";
+          return;
+        }
+
+        if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, frameTextures[idx]);
+        uploadUniforms(w, h);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        if (compareMode === "wipe-orig") {
+          const splitPx = Math.round(w * wipeX);
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(splitPx, 0, w - splitPx, h);
+          ctx.clip();
+          ctx.drawImage(glCanvas, 0, 0, w, h);
+          ctx.restore();
+          wipeEl.style.display = "block";
+          wipeEl.style.left = `${wipeX * 100}%`;
+          badgeRight.textContent = "BEFORE | AFTER";
+        } else if (compareMode === "wipe-ffmpeg" && vImg && vImg.complete && vImg.naturalWidth) {
+          const splitPx = Math.round(w * wipeX);
+          ctx.drawImage(glCanvas, 0, 0, w, h);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(splitPx, 0, w - splitPx, h);
+          ctx.clip();
+          ctx.drawImage(vImg, 0, 0, w, h);
+          ctx.restore();
+          wipeEl.style.display = "block";
+          wipeEl.style.left = `${wipeX * 100}%`;
+          badgeRight.textContent = "WEBGL | FFMPEG";
+        } else {
+          ctx.drawImage(glCanvas, 0, 0, w, h);
+          wipeEl.style.display = "none";
+          badgeRight.textContent = uiMode === "easy" ? "EDITED" : "WEBGL LIVE";
+        }
+      });
+
+      updateHealthAndScopes();
+      updateFfmpegCommandBar();
+    }
+
+    function scheduleRender(triggerAutoVerify = false) {
+      if (!renderScheduled) {
+        renderScheduled = true;
+        requestAnimationFrame(renderAllFrames);
+      }
+      scheduleDraftSave();
+      if (triggerAutoVerify && $("#autoVerifyChk").checked) {
+        clearTimeout(autoVerifyTimer);
+        autoVerifyTimer = setTimeout(() => verifyWithFfmpeg(true), 380);
+      }
+    }
+
+    function updateHealthAndScopes() {
+      const cards = $$(".frame-card");
+      const card = cards[focusedSlot] || cards[0];
+      const srcCanvas = card?.querySelector("canvas");
+      if (!srcCanvas || !srcCanvas.width) return;
+
+      const sw = 180;
+      const sh = Math.max(90, Math.round((sw * srcCanvas.height) / srcCanvas.width));
+      scopeCanvas.width = sw; scopeCanvas.height = sh;
+      scopeCtx.drawImage(srcCanvas, 0, 0, sw, sh);
+      const data = scopeCtx.getImageData(0, 0, sw, sh).data;
+
+      // Health Check calculation (plain English!)
+      let sumL = 0, clipHi = 0, clipLo = 0, sumRB = 0;
+      const lumas = new Uint8Array(sw * sh);
+      let pIdx = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const l = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+        lumas[pIdx++] = l;
+        sumL += l;
+        if (r > 248 && g > 248 && b > 248) clipHi++;
+        if (r < 7 && g < 7 && b < 7) clipLo++;
+        if (l > 35 && l < 230) sumRB += (r - b);
+      }
+      const nPx = sw * sh;
+      const avgL = sumL / nPx / 255;
+      const hiPct = (clipHi / nPx) * 100;
+      const loPct = (clipLo / nPx) * 100;
+      const rbBias = sumRB / nPx;
+
+      const expEl = $("#healthExposure");
+      if (avgL < 0.27) { expEl.className = "h-pill warn"; expEl.innerHTML = "Brightness: <b>Too Dark</b>"; }
+      else if (avgL > 0.72) { expEl.className = "h-pill warn"; expEl.innerHTML = "Brightness: <b>Very Bright</b>"; }
+      else { expEl.className = "h-pill good"; expEl.innerHTML = "Brightness: <b>Balanced</b>"; }
+
+      const hiEl = $("#healthHighlights");
+      if (hiPct > 6.5) { hiEl.className = "h-pill warn"; hiEl.innerHTML = `Bright Spots: <b>Clipping (${hiPct.toFixed(0)}%)</b>`; }
+      else { hiEl.className = "h-pill good"; hiEl.innerHTML = "Bright Spots: <b>Safe</b>"; }
+
+      const wEl = $("#healthWarmth");
+      if (rbBias > 24) { wEl.className = "h-pill"; wEl.innerHTML = "Warmth: <b>Warm / Golden</b>"; }
+      else if (rbBias < -18) { wEl.className = "h-pill"; wEl.innerHTML = "Warmth: <b>Cool / Blue</b>"; }
+      else { wEl.className = "h-pill good"; wEl.innerHTML = "Warmth: <b>Natural</b>"; }
+
+      const cEl = $("#healthContrast");
+      if (loPct > 18) { cEl.className = "h-pill warn"; cEl.innerHTML = "Contrast: <b>Crushed Shadows</b>"; }
+      else if (grade.contrast > 1.15) { cEl.className = "h-pill"; cEl.innerHTML = "Contrast: <b>Punchy</b>"; }
+      else { cEl.className = "h-pill good"; cEl.innerHTML = "Contrast: <b>Balanced</b>"; }
+
+      if (uiMode !== "pro" || $("#scopesDock").classList.contains("collapsed")) return;
+      drawWaveform(data, sw, sh);
+      drawParadeAndHistogram(data, sw, sh);
+      drawVectorscope(data, sw, sh);
+      if ($('.tab-pane[data-pane="curves"]').classList.contains("active")) drawCurveEditor();
+    }
+
+    function drawWaveform(data, sw, sh) {
+      const c = $("#waveformCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(211, 178, 119, 0.08)"; ctx.fillRect(0, H * 0.30, W, H * 0.15);
+      ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
+      for (const pct of [0.25, 0.5, 0.75]) { ctx.beginPath(); ctx.moveTo(0, H * pct); ctx.lineTo(W, H * pct); ctx.stroke(); }
+
+      const img = ctx.getImageData(0, 0, W, H), px = img.data;
+      let minL = 255, maxL = 0;
+      for (let x = 0; x < sw; x++) {
+        const dx = Math.floor((x / sw) * W);
+        for (let y = 0; y < sh; y++) {
+          const i = (y * sw + x) * 4;
+          const l = Math.round(0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
+          if (l < minL) minL = l; if (l > maxL) maxL = l;
+          const dy = Math.max(0, Math.min(H - 1, Math.floor(((255 - l) / 255) * (H - 4)) + 2));
+          const p = (dy * W + dx) * 4;
+          px[p] = Math.min(255, px[p] + 34); px[p + 1] = Math.min(255, px[p + 1] + 54); px[p + 2] = Math.min(255, px[p + 2] + 40);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      $("#lumaStats").textContent = `IRE ${Math.round((minL / 255) * 100)}–${Math.round((maxL / 255) * 100)}`;
+    }
+
+    function drawParadeAndHistogram(data, sw, sh) {
+      const c = $("#paradeCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      const third = Math.floor(W / 3);
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath(); ctx.moveTo(third, 0); ctx.lineTo(third, H); ctx.moveTo(third * 2, 0); ctx.lineTo(third * 2, H); ctx.stroke();
+
+      const img = ctx.getImageData(0, 0, W, H), px = img.data;
+      lastCurveHist.fill(0);
+      let clipHi = 0, clipLo = 0;
+      for (let x = 0; x < sw; x++) {
+        const subX = Math.floor((x / sw) * (third - 4)) + 2;
+        for (let y = 0; y < sh; y++) {
+          const i = (y * sw + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          lastCurveHist[Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b)]++;
+          if (r === 255 && g === 255 && b === 255) clipHi++;
+          if (r === 0 && g === 0 && b === 0) clipLo++;
+          const yr = Math.max(0, Math.min(H - 1, Math.floor(((255 - r) / 255) * (H - 4)) + 2));
+          const yg = Math.max(0, Math.min(H - 1, Math.floor(((255 - g) / 255) * (H - 4)) + 2));
+          const yb = Math.max(0, Math.min(H - 1, Math.floor(((255 - b) / 255) * (H - 4)) + 2));
+          const pr = (yr * W + subX) * 4, pg = (yg * W + (third + subX)) * 4, pb = (yb * W + (third * 2 + subX)) * 4;
+          px[pr] = Math.min(255, px[pr] + 55); px[pr + 1] = Math.min(255, px[pr + 1] + 12); px[pr + 2] = Math.min(255, px[pr + 2] + 12);
+          px[pg] = Math.min(255, px[pg] + 14); px[pg + 1] = Math.min(255, px[pg + 1] + 55); px[pg + 2] = Math.min(255, px[pg + 2] + 18);
+          px[pb] = Math.min(255, px[pb] + 14); px[pb + 1] = Math.min(255, px[pb + 1] + 24); px[pb + 2] = Math.min(255, px[pb + 2] + 62);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const total = sw * sh;
+      $("#rgbStats").textContent = `LO ${((clipLo / total) * 100).toFixed(1)}% · HI ${((clipHi / total) * 100).toFixed(1)}%`;
+    }
+
+    function drawVectorscope(data, sw, sh) {
+      const c = $("#vectorCanvas"), ctx = c.getContext("2d"), W = c.width, H = c.height;
+      const cx = W / 2, cy = H / 2 + 4, rad = Math.min(W, H) * 0.43;
+      ctx.fillStyle = "#08090a"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,0.09)"; ctx.lineWidth = 1;
+      [0.5, 1.0].forEach((s) => { ctx.beginPath(); ctx.arc(cx, cy, rad * s, 0, Math.PI * 2); ctx.stroke(); });
+      const skinAng = (-123 * Math.PI) / 180;
+      ctx.strokeStyle = "rgba(211, 178, 119, 0.55)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(skinAng) * rad, cy + Math.sin(skinAng) * rad); ctx.stroke();
+      const img = ctx.getImageData(0, 0, W, H), px = img.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+        const cb = -0.1146 * r - 0.3854 * g + 0.5 * b, cr = 0.5 * r - 0.4542 * g - 0.0458 * b;
+        const x = Math.round(cx + cb * 2.0 * rad), y = Math.round(cy - cr * 2.0 * rad);
+        if (x >= 0 && x < W && y >= 0 && y < H) {
+          const p = (y * W + x) * 4;
+          px[p] = Math.min(255, px[p] + Math.round(45 * r + 18));
+          px[p + 1] = Math.min(255, px[p + 1] + Math.round(45 * g + 22));
+          px[p + 2] = Math.min(255, px[p + 2] + Math.round(45 * b + 18));
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // ---------------- Frame Cards & Scrubbing ----------------
+    async function jumpFrameTo(idx, nextTs, card) {
+      const clamped = Math.max(0, Math.min(Math.max(0, session.duration - 0.05), nextTs));
+      const r = await fetch("/api/nudge-frame", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slotIndex: idx, timestampSec: clamped }),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        session.frames[idx] = j.frame;
+        card.querySelector(".f-badge.accent").textContent = `#${idx + 1} · ${j.frame.timecode}`;
+        const scrub = card.querySelector(".frame-scrub");
+        if (scrub) scrub.value = j.frame.timestampSec;
+        loadSlotImage(idx, j.frame.url);
+        hasVerified = false;
+        updateCompareButtons();
+      }
+    }
+
+    function renderFrameCards() {
+      const stage = $("#framesStage");
+      stage.innerHTML = "";
+      origImages = [];
+      const count = Number(stage.dataset.count || 4);
+
+      session.frames.forEach((fr, idx) => {
+        const card = document.createElement("article");
+        card.className = "frame-card" + (idx === focusedSlot ? " is-focused" : "") + (idx >= count ? " is-hidden" : "");
+        card.dataset.slot = idx;
+
+        card.innerHTML = `
+          <div class="canvas-box">
+            <canvas></canvas>
+            <div class="wipe-handle"></div>
+            <div class="frame-badges">
+              <span class="f-badge accent">#${idx + 1} · ${fr.timecode}</span>
+              <span class="f-badge f-badge-right">EDITED</span>
+            </div>
+          </div>
+          <div class="frame-meta">
+            <div class="frame-meta-row">
+              <span>${fr.label || `Frame ${idx + 1}`}</span>
+              <div class="nudge-row">
+                ${session.mode === "video" ? `
+                  <button class="nudge-btn" data-nudge="-1">-1s</button>
+                  <button class="nudge-btn" data-nudge="-0.2">-.2</button>
+                  <button class="nudge-btn" data-nudge="0.2">+.2</button>
+                  <button class="nudge-btn" data-nudge="1">+1s</button>
+                ` : ""}
+              </div>
+            </div>
+            ${session.mode === "video" && session.duration > 0.2 ? `
+              <input type="range" class="frame-scrub" min="0" max="${Math.max(0.1, session.duration - 0.05).toFixed(2)}" step="0.1" value="${fr.timestampSec}" title="Scrub this frame across the video" />
+            ` : ""}
+          </div>
+        `;
+
+        const box = card.querySelector(".canvas-box");
+        box.addEventListener("pointerdown", (e) => {
+          focusedSlot = idx;
+          $$(".frame-card").forEach((c, ci) => c.classList.toggle("is-focused", ci === focusedSlot));
+          if (isEyedropper) { sampleWhiteBalanceAt(card, e); return; }
+          if (compareMode.startsWith("wipe-")) {
+            const updateWipe = (ev) => {
+              const rect = box.getBoundingClientRect();
+              wipeX = clamp((ev.clientX - rect.left) / rect.width, 0.02, 0.98);
+              scheduleRender();
+            };
+            updateWipe(e);
+            const onMove = (ev) => updateWipe(ev);
+            const onUp = () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); };
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+          } else {
+            updateHealthAndScopes();
+          }
+        });
+
+        card.querySelectorAll(".nudge-btn").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            jumpFrameTo(idx, session.frames[idx].timestampSec + Number(btn.dataset.nudge), card);
+          });
+        });
+
+        const scrub = card.querySelector(".frame-scrub");
+        if (scrub) {
+          scrub.addEventListener("change", () => jumpFrameTo(idx, Number(scrub.value), card));
+        }
+
+        stage.appendChild(card);
+        loadSlotImage(idx, fr.url);
+      });
+    }
+
+    function loadSlotImage(idx, url) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => { origImages[idx] = img; ensureSlotTexture(idx, img); scheduleRender(); };
+      img.src = url;
+    }
+
+    function sampleWhiteBalanceAt(card, ev) {
+      const img = origImages[Number(card.dataset.slot)];
+      if (!img) return;
+      const box = card.querySelector(".canvas-box"), rect = box.getBoundingClientRect();
+      const nx = clamp((ev.clientX - rect.left) / rect.width, 0, 1), ny = clamp((ev.clientY - rect.top) / rect.height, 0, 1);
+      const tmp = document.createElement("canvas");
+      tmp.width = img.naturalWidth; tmp.height = img.naturalHeight;
+      const tctx = tmp.getContext("2d"); tctx.drawImage(img, 0, 0);
+      const px = Math.floor(nx * (tmp.width - 1)), py = Math.floor(ny * (tmp.height - 1));
+      const d = tctx.getImageData(Math.max(0, px - 2), Math.max(0, py - 2), 5, 5).data;
+      let sr = 0, sg = 0, sb = 0, n = d.length / 4;
+      for (let i = 0; i < d.length; i += 4) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; }
+      const r = sr / n / 255, g = sg / n / 255, b = sb / n / 255;
+      pushUndo();
+      grade.temp = Math.round(clamp((b - r) * 240, -100, 100));
+      grade.tint = Math.round(clamp((g - (r + b) * 0.5) * 240, -100, 100));
+      isEyedropper = false;
+      $("#eyedropBtn").setAttribute("aria-pressed", "false");
+      $$(".canvas-box").forEach((el) => el.classList.remove("eyedropper"));
+      syncUIFromGrade();
+      scheduleRender(true);
+      showToast(`White balance balanced → Warmth ${grade.temp}, Tint ${grade.tint}`);
+    }
+
+    // ---------------- Color Wheels ----------------
+    function initColorWheels() {
+      const grid = $("#wheelsGrid");
+      const defs = [
+        { key: "shadows", label: "Shadows (Lift)" },
+        { key: "midtones", label: "Midtones (Gamma)" },
+        { key: "highlights", label: "Highlights (Gain)" },
+      ];
+      grid.innerHTML = "";
+      defs.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "wheel-card";
+        card.innerHTML = `
+          <div class="wheel-top"><span>${d.label}</span><span class="wheel-readout" data-wheel-readout="${d.key}">0.00</span></div>
+          <div class="wheel-body">
+            <canvas class="wheel-canvas" data-wheel="${d.key}" width="146" height="146"></canvas>
+            <div class="luma-col"><span>LUMA</span><input type="range" data-wheel-luma="${d.key}" min="-0.50" max="0.50" step="0.01" value="0" /><span data-wheel-luma-val="${d.key}">0.00</span></div>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const wc = card.querySelector("canvas");
+        wc.addEventListener("dblclick", () => {
+          pushUndo(); grade.wheels[d.key].x = 0; grade.wheels[d.key].y = 0; drawSingleWheel(d.key); scheduleRender(true);
+        });
+        wc.addEventListener("pointerdown", (e) => {
+          pushUndo();
+          let prev = { x: e.clientX, y: e.clientY };
+          const update = (ev, fine) => {
+            const rect = wc.getBoundingClientRect();
+            let nx, ny;
+            if (fine) {
+              nx = grade.wheels[d.key].x + ((ev.clientX - prev.x) / (rect.width * 0.5)) * 0.25;
+              ny = grade.wheels[d.key].y + ((ev.clientY - prev.y) / (rect.height * 0.5)) * 0.25;
+            } else {
+              nx = (ev.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.46);
+              ny = (ev.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.46);
+            }
+            const len = Math.hypot(nx, ny);
+            if (len > 1) { nx /= len; ny /= len; }
+            grade.wheels[d.key].x = Number(nx.toFixed(3));
+            grade.wheels[d.key].y = Number(ny.toFixed(3));
+            prev = { x: ev.clientX, y: ev.clientY };
+            drawSingleWheel(d.key);
+            scheduleRender(false);
+          };
+          update(e, false);
+          const onMove = (ev) => update(ev, ev.shiftKey);
+          const onUp = () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); scheduleRender(true); };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+
+        const lumaSlider = card.querySelector(`[data-wheel-luma="${d.key}"]`);
+        lumaSlider.addEventListener("pointerdown", () => pushUndo());
+        lumaSlider.addEventListener("input", () => {
+          grade.wheels[d.key].luma = Number(lumaSlider.value);
+          card.querySelector(`[data-wheel-luma-val="${d.key}"]`).textContent = Number(lumaSlider.value).toFixed(2);
+          scheduleRender(false);
+        });
+        lumaSlider.addEventListener("change", () => scheduleRender(true));
+      });
+      drawAllWheels();
+    }
+
+    function drawSingleWheel(key) {
+      const wc = $(`canvas[data-wheel="${key}"]`);
+      if (!wc) return;
+      const ctx = wc.getContext("2d"), W = wc.width, H = wc.height, cx = W / 2, cy = H / 2, rad = W * 0.46;
+      ctx.clearRect(0, 0, W, H);
+      const img = ctx.createImageData(W, H), px = img.data;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const dx = (x - cx) / rad, dy = (y - cy) / rad, dist = Math.hypot(dx, dy);
+          if (dist <= 1.0) {
+            const hue = ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
+            const [r, g, b] = hsvToRgb(hue, Math.pow(dist, 0.85), 0.78);
+            const p = (y * W + x) * 4;
+            px[p] = Math.round(r * 255); px[p + 1] = Math.round(g * 255); px[p + 2] = Math.round(b * 255); px[p + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6); ctx.stroke();
+
+      const wState = grade.wheels[key];
+      const pxPos = cx + wState.x * rad, pyPos = cy + wState.y * rad;
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pxPos, pyPos, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#101412"; ctx.beginPath(); ctx.arc(pxPos, pyPos, 2.5, 0, Math.PI * 2); ctx.fill();
+
+      const [or, og, ob] = wheelXyToRgbOffset(wState.x, wState.y);
+      const readout = $(`[data-wheel-readout="${key}"]`);
+      if (readout) readout.textContent = `R${or >= 0 ? "+" : ""}${or.toFixed(2)} G${og >= 0 ? "+" : ""}${og.toFixed(2)} B${ob >= 0 ? "+" : ""}${ob.toFixed(2)}`;
+    }
+
+    function drawAllWheels() {
+      ["shadows", "midtones", "highlights"].forEach((k) => {
+        drawSingleWheel(k);
+        const sl = $(`[data-wheel-luma="${k}"]`), vl = $(`[data-wheel-luma-val="${k}"]`);
+        if (sl) sl.value = grade.wheels[k].luma;
+        if (vl) vl.textContent = Number(grade.wheels[k].luma).toFixed(2);
+      });
+    }
+
+    // ---------------- Curve Editor ----------------
+    function drawCurveEditor() {
+      const c = $("#curveCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d"), W = c.width, H = c.height;
+      ctx.fillStyle = "#090b0c"; ctx.fillRect(0, 0, W, H);
+      const maxH = Math.max(1, ...lastCurveHist);
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      for (let i = 0; i < 256; i++) {
+        const bh = (lastCurveHist[i] / maxH) * (H * 0.55);
+        ctx.fillRect((i / 255) * W, H - bh, W / 255 + 1, bh);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
+      for (const q of [0.25, 0.5, 0.75]) {
+        ctx.beginPath(); ctx.moveTo(q * W, 0); ctx.lineTo(q * W, H); ctx.moveTo(0, q * H); ctx.lineTo(W, q * H); ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(W, 0); ctx.stroke();
+
+      const pts = grade.curves[activeCurveChannel], lut = buildCurveLut(pts, 256);
+      const colors = { master: "#d3b277", red: "#ff7b72", green: "#7ee787", blue: "#79c0ff" };
+      ctx.strokeStyle = colors[activeCurveChannel]; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i < 256; i++) {
+        const x = (i / 255) * W, y = (1 - lut[i]) * H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      pts.forEach(([px, py]) => {
+        ctx.fillStyle = "#0e1112"; ctx.strokeStyle = colors[activeCurveChannel]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px * W, (1 - py) * H, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    }
+
+    function initCurveEditor() {
+      const c = $("#curveCanvas");
+      const getNorm = (ev) => {
+        const r = c.getBoundingClientRect();
+        return [clamp((ev.clientX - r.left) / r.width, 0, 1), clamp(1 - (ev.clientY - r.top) / r.height, 0, 1)];
+      };
+      const findNearest = (nx, ny) => {
+        const pts = grade.curves[activeCurveChannel];
+        let best = -1, bestD = 0.055;
+        pts.forEach(([px, py], i) => { const d = Math.hypot(px - nx, py - ny); if (d < bestD) { bestD = d; best = i; } });
+        return best;
+      };
+      c.addEventListener("pointerdown", (e) => {
+        if (e.button === 2) return;
+        const [nx, ny] = getNorm(e), pts = grade.curves[activeCurveChannel];
+        let idx = findNearest(nx, ny);
+        pushUndo();
+        if (idx === -1) { pts.push([Number(nx.toFixed(3)), Number(ny.toFixed(3))]); pts.sort((a, b) => a[0] - b[0]); idx = findNearest(nx, ny); }
+        draggingPoint = idx; drawCurveEditor(); scheduleRender(false);
+        const onMove = (ev) => {
+          if (draggingPoint < 0) return;
+          const [mx, my] = getNorm(ev);
+          const minX = draggingPoint === 0 ? 0 : pts[draggingPoint - 1][0] + 0.015;
+          const maxX = draggingPoint === pts.length - 1 ? 1 : pts[draggingPoint + 1][0] - 0.015;
+          pts[draggingPoint][0] = draggingPoint === 0 ? 0 : draggingPoint === pts.length - 1 ? 1 : Number(clamp(mx, minX, maxX).toFixed(3));
+          pts[draggingPoint][1] = Number(clamp(my, 0, 1).toFixed(3));
+          drawCurveEditor(); scheduleRender(false);
+        };
+        const onUp = () => { draggingPoint = null; window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); scheduleRender(true); };
+        window.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp);
+      });
+      const removeAt = (e) => {
+        e.preventDefault();
+        const [nx, ny] = getNorm(e), pts = grade.curves[activeCurveChannel], idx = findNearest(nx, ny);
+        if (idx > 0 && idx < pts.length - 1) { pushUndo(); pts.splice(idx, 1); drawCurveEditor(); scheduleRender(true); }
+      };
+      c.addEventListener("dblclick", removeAt); c.addEventListener("contextmenu", removeAt);
+      $$("#curveChannelGroup .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCurveChannel = btn.dataset.ch;
+          $$("#curveChannelGroup .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          drawCurveEditor();
+        });
+      });
+      $("#resetCurveBtn").addEventListener("click", () => { pushUndo(); grade.curves[activeCurveChannel] = [[0, 0], [1, 1]]; drawCurveEditor(); scheduleRender(true); });
+      const CURVE_PRESETS = {
+        linear: [[0, 0], [1, 1]],
+        "soft-s": [[0, 0.01], [0.25, 0.22], [0.75, 0.78], [1, 0.99]],
+        "punch-s": [[0, 0.0], [0.22, 0.16], [0.5, 0.5], [0.78, 0.84], [1, 1]],
+        matte: [[0, 0.05], [0.25, 0.24], [0.75, 0.77], [1, 0.96]],
+        rolloff: [[0, 0], [0.5, 0.52], [0.8, 0.84], [1, 0.94]],
+      };
+      $$("[data-curve-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => { pushUndo(); grade.curves[activeCurveChannel] = CURVE_PRESETS[btn.dataset.curvePreset].map((p) => [...p]); drawCurveEditor(); scheduleRender(true); });
+      });
+    }
+
+    // ---------------- HSL Qualifier ----------------
+    const HSL_META = [
+      { key: "reds", label: "Red", color: "#e5534b" },
+      { key: "yellows", label: "Yel", color: "#e0b44b" },
+      { key: "greens", label: "Grn", color: "#57ab5a" },
+      { key: "cyans", label: "Cyn", color: "#56b6c2" },
+      { key: "blues", label: "Blu", color: "#539bf5" },
+      { key: "magentas", label: "Mag", color: "#b083f0" },
+    ];
+    function initHslUI() {
+      const pills = $("#hslPills"); pills.innerHTML = "";
+      HSL_META.forEach((m) => {
+        const b = document.createElement("button");
+        b.className = "hsl-pill" + (m.key === activeHslBand ? " active" : "");
+        b.dataset.band = m.key;
+        b.innerHTML = `<i style="background:${m.color};"></i><span>${m.label}</span>`;
+        b.addEventListener("click", () => { activeHslBand = m.key; syncHslUI(); });
+        pills.appendChild(b);
+      });
+      const bindHsl = (el, prop) => {
+        el.addEventListener("pointerdown", () => pushUndo());
+        el.addEventListener("input", () => { grade.hsl[activeHslBand][prop] = Number(el.value); syncHslUI(); scheduleRender(false); });
+        el.addEventListener("change", () => scheduleRender(true));
+      };
+      bindHsl($("#hslHue"), "h"); bindHsl($("#hslSat"), "s"); bindHsl($("#hslLum"), "l");
+    }
+    function syncHslUI() {
+      const band = grade.hsl[activeHslBand];
+      $("#hslHue").value = band.h; $("#hslHueVal").textContent = `${band.h.toFixed(1)}°`;
+      $("#hslSat").value = band.s; $("#hslSatVal").textContent = band.s.toFixed(2);
+      $("#hslLum").value = band.l; $("#hslLumVal").textContent = band.l.toFixed(2);
+      $$("#hslPills .hsl-pill").forEach((el) => {
+        const v = grade.hsl[el.dataset.band];
+        el.classList.toggle("active", el.dataset.band === activeHslBand);
+        el.classList.toggle("modified", Math.abs(v.h) > 0.1 || Math.abs(v.s) > 0.005 || Math.abs(v.l) > 0.005);
+      });
+    }
+
+    // ---------------- Sync Controls <-> Grade ----------------
+    function formatSliderVal(key, val) {
+      if (key === "strength") return `${Math.round(Number(val) * 100)}%`;
+      if (["temp", "tint", "highlights", "shadows", "whites", "blacks", "fade", "vignette"].includes(key)) return `${Math.round(val)}`;
+      if (key === "hue") return `${Number(val).toFixed(1)}°`;
+      return Number(val).toFixed(2);
+    }
+
+    function syncUIFromGrade() {
+      $$("input[data-param]").forEach((inp) => {
+        const k = inp.dataset.param;
+        inp.value = grade[k];
+      });
+      $$("[data-val]").forEach((vEl) => {
+        const k = vEl.dataset.val;
+        vEl.textContent = formatSliderVal(k, grade[k]);
+      });
+      $("#kelvinReadout").textContent = `${tempToFfmpegKelvin(grade.temp)}K`;
+      $("#preserveLumaChk").checked = Boolean(grade.preserveLuma);
+      $("#lutSelect").value = grade.lutPath || "";
+      $("#lutPlacementSelect").value = grade.lutPlacement || "pre";
+      drawAllWheels(); drawCurveEditor(); syncHslUI(); updateFfmpegCommandBar(); updatePresetChips();
+    }
+
+    function updateFfmpegCommandBar() {
+      const txt = cmdMode === "exact" ? compileExactFfmpegFilter(grade, "out/color-lab/grade.cube") : compileParametricFfmpegFilter(grade);
+      $("#ffmpegCmdBar").textContent = txt;
+      $("#cmdModeBtn").textContent = cmdMode === "exact" ? "Exact LUT" : "Parametric";
+    }
+
+    function bindPrimarySliders() {
+      const def = createDefaultGrade();
+      $$("input[data-param]").forEach((inp) => {
+        const k = inp.dataset.param;
+        inp.addEventListener("pointerdown", () => pushUndo());
+        inp.addEventListener("input", () => {
+          grade[k] = Number(inp.value);
+          // Sync duplicate inputs (e.g. strength exists in Easy & Pro!)
+          $$(`input[data-param="${k}"]`).forEach((other) => { if (other !== inp) other.value = inp.value; });
+          $$(`[data-val="${k}"]`).forEach((vEl) => { vEl.textContent = formatSliderVal(k, grade[k]); });
+          if (k === "temp") $("#kelvinReadout").textContent = `${tempToFfmpegKelvin(grade.temp)}K`;
+          if (k !== "strength") activePresetId = "";
+          updatePresetChips();
+          scheduleRender(false);
+        });
+        inp.addEventListener("change", () => scheduleRender(true));
+      });
+
+      $$("label[data-reset]").forEach((lbl) => {
+        lbl.title = "Double-click to reset";
+        lbl.addEventListener("dblclick", () => {
+          const k = lbl.dataset.reset;
+          pushUndo(); grade[k] = def[k]; syncUIFromGrade(); scheduleRender(true);
+        });
+      });
+
+      $$("[data-reset-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const grp = btn.dataset.resetGroup;
+          pushUndo();
+          if (grp === "tone") for (const k of ["exposure", "contrast", "brightness", "gamma", "highlights", "shadows", "whites", "blacks", "fade"]) grade[k] = def[k];
+          else if (grp === "chroma") for (const k of ["saturation", "vibrance", "hue"]) grade[k] = def[k];
+          else if (grp === "wheels") grade.wheels = cloneGrade(def).wheels;
+          else if (grp === "hsl") grade.hsl = cloneGrade(def).hsl;
+          else if (grp === "optics") { grade.sharpen = 0; grade.vignette = 0; }
+          syncUIFromGrade(); scheduleRender(true);
+        });
+      });
+
+      $("#preserveLumaChk").addEventListener("change", () => { pushUndo(); grade.preserveLuma = $("#preserveLumaChk").checked; scheduleRender(true); });
+    }
+
+    function updatePresetChips() {
+      $$(".preset-chip, .mood-card").forEach((c) => c.classList.toggle("active", c.dataset.preset === activePresetId));
+    }
+
+    function applyPreset(p) {
+      pushUndo();
+      grade = mergeWithDefault(cloneGrade(p.patch));
+      activePresetId = p.id;
+      updatePresetChips();
+      syncUIFromGrade();
+      scheduleRender(true);
+      showToast(`Applied: ${p.name}`);
+    }
+
+    function initPresets() {
+      const proWrap = $("#presetChips"); proWrap.innerHTML = "";
+      const easyWrap = $("#easyMoodGrid"); easyWrap.innerHTML = "";
+
+      GRADE_PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "preset-chip" + (p.id === activePresetId ? " active" : "");
+        b.dataset.preset = p.id; b.title = p.description;
+        b.innerHTML = `<b>${p.badge}</b><span>${p.name}</span>`;
+        b.addEventListener("click", () => applyPreset(p));
+        proWrap.appendChild(b);
+
+        if (p.id !== "neutral") {
+          const mc = document.createElement("button");
+          mc.className = "mood-card" + (p.id === activePresetId ? " active" : "");
+          mc.dataset.preset = p.id;
+          mc.innerHTML = `<strong><span>${p.name}</span><b>${p.badge}</b></strong><span>${p.easyDesc || p.description}</span>`;
+          mc.addEventListener("click", () => applyPreset(p));
+          easyWrap.appendChild(mc);
+        }
+      });
+    }
+
+    // ---------------- Snapshots A/B/C ----------------
+    function refreshSnapshotUI() {
+      ["A", "B", "C"].forEach((k) => {
+        const btn = $(`[data-snap-load="${k}"]`);
+        btn.classList.toggle("has-data", Boolean(snapshots[k]));
+        btn.classList.toggle("active", activeSnap === k && Boolean(snapshots[k]));
+      });
+    }
+    $$("[data-snap-save]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.snapSave;
+        snapshots[k] = { grade: cloneGrade(grade), presetId: activePresetId };
+        activeSnap = k;
+        refreshSnapshotUI();
+        scheduleDraftSave();
+        showToast(`Saved current look to Look ${k}`);
+      });
+    });
+    $$("[data-snap-load]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.snapLoad;
+        if (!snapshots[k]) return showToast(`Look ${k} is empty — click "Save ${k}" first`);
+        pushUndo();
+        const snap = snapshots[k];
+        const snapGrade = snap.grade ? snap.grade : snap;
+        grade = mergeWithDefault(cloneGrade(snapGrade));
+        activePresetId = snap.presetId || "";
+        activeSnap = k;
+        refreshSnapshotUI();
+        syncUIFromGrade();
+        scheduleRender(true);
+        showToast(`Switched to Look ${k}`);
+      });
+    });
+
+    // ---------------- Verification & Motion Clip & Save ----------------
+    function updateCompareButtons() {
+      $("#wipeFfmpegBtn").disabled = !hasVerified;
+      $("#onlyFfmpegBtn").disabled = !hasVerified;
+    }
+
+    async function verifyWithFfmpeg(silent = false) {
+      const btn = $("#verifyBtn");
+      btn.disabled = true; btn.textContent = "Rendering...";
+      try {
+        const r = await fetch("/api/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ grade }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "FFmpeg verify failed");
+        await Promise.all(j.frames.map((fr) => new Promise((res) => { const im = new Image(); im.onload = () => { verifiedImages[fr.index] = im; res(); }; im.onerror = res; im.src = fr.url; })));
+        hasVerified = true;
+        updateCompareButtons();
+        if (uiMode === "pro" && compareMode === "graded") setCompareMode("wipe-ffmpeg");
+        else scheduleRender();
+        if (!silent) showToast(`FFmpeg verified in ${j.elapsedMs}ms!`);
+      } catch (err) {
+        showToast(`FFmpeg error: ${err.message}`, 4000);
+      } finally {
+        btn.disabled = false; btn.textContent = "Verify FFmpeg";
+      }
+    }
+
+    function setCompareMode(mode) {
+      compareMode = mode;
+      $$("#compareGroup .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.compare === mode));
+      scheduleRender();
+    }
+
+    async function loadExternalLutByPath(lutPath) {
+      if (!lutPath) { uploadExternalLutTexture(null); scheduleRender(true); return; }
+      const r = await fetch(`/api/lut?path=${encodeURIComponent(lutPath)}`);
+      if (!r.ok) throw new Error("Failed to load LUT");
+      const j = await r.json();
+      uploadExternalLutTexture({ ...j, data: new Float32Array(j.data) });
+      scheduleRender(true);
+    }
+
+    async function handleDroppedFiles(files) {
+      const arr = Array.from(files || []);
+      if (!arr.length) return;
+      const lutFile = arr.find((f) => f.name.toLowerCase().endsWith(".cube"));
+      if (lutFile) {
+        const content = await lutFile.text();
+        const r = await fetch("/api/upload-lut", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: lutFile.name, content }),
+        });
+        const j = await r.json();
+        if (!r.ok) return showToast(j.error || "Invalid .cube file", 4000);
+        populateLutsDropdown(j.luts);
+        grade.lutPath = j.lut.path;
+        uploadExternalLutTexture({ ...j.parsed, data: new Float32Array(j.parsed.data) });
+        syncUIFromGrade(); scheduleRender(true);
+        showToast(`Loaded LUT: ${j.lut.name}`);
+        return;
+      }
+
+      const vid = arr.find((f) => f.type.startsWith("video/") || /\.(mp4|mov|mkv|webm|m4v)$/i.test(f.name));
+      if (vid) {
+        showToast(`Reading 4 frames from ${vid.name}...`);
+        const url = URL.createObjectURL(vid);
+        const video = document.createElement("video"); video.muted = true; video.src = url;
+        await new Promise((res, rej) => { video.onloadedmetadata = res; video.onerror = rej; });
+        const dur = video.duration || 5;
+        const w = Math.min(540, video.videoWidth || 540);
+        const h = Math.round((w * (video.videoHeight || 960)) / (video.videoWidth || 540));
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        const count = Number($("#framesStage").dataset.count || 4);
+        const fracs = count === 2 ? [0.22, 0.72] : count === 3 ? [0.14, 0.5, 0.84] : [0.1, 0.35, 0.62, 0.86];
+        const frames = [];
+        for (let i = 0; i < fracs.length; i++) {
+          const ts = Math.min(Math.max(0.05, dur * fracs[i]), Math.max(0.05, dur - 0.1));
+          video.currentTime = ts;
+          await new Promise((res) => { video.onseeked = res; });
+          ctx.drawImage(video, 0, 0, w, h);
+          frames.push({ label: `${vid.name} · ${ts.toFixed(1)}s`, timestampSec: ts, dataUrl: c.toDataURL("image/png") });
+        }
+        URL.revokeObjectURL(url);
+        const r = await fetch("/api/upload-frames", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sourceName: vid.name, duration: dur, width: w, height: h, frames }),
+        });
+        const j = await r.json();
+        if (j.ok) applyNewSession(j.session);
+        return;
+      }
+
+      const imgs = arr.filter((f) => f.type.startsWith("image/")).slice(0, 6);
+      if (imgs.length) {
+        const frames = await Promise.all(imgs.map((f) => new Promise((res) => {
+          const rd = new FileReader(); rd.onload = () => res({ label: f.name, timestampSec: 0, dataUrl: rd.result }); rd.readAsDataURL(f);
+        })));
+        const r = await fetch("/api/upload-frames", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sourceName: imgs[0].name, frames }),
+        });
+        const j = await r.json();
+        if (j.ok) applyNewSession(j.session);
+      }
+    }
+
+    function populateLutsDropdown(luts) {
+      const sel = $("#lutSelect"), prev = grade.lutPath;
+      sel.innerHTML = '<option value="">None (built from controls)</option>';
+      (luts || []).forEach((l) => { const opt = document.createElement("option"); opt.value = l.path; opt.textContent = l.name; if (l.description) opt.title = l.description; sel.appendChild(opt); });
+      sel.value = prev || "";
+    }
+
+    function populateSavedGrades(list) {
+      const sel = $("#loadSavedSelect");
+      sel.innerHTML = '<option value="">Saved grades...</option>';
+      (list || []).filter((g) => g.exists).forEach((g) => {
+        const opt = document.createElement("option"); opt.value = g.path; opt.textContent = g.label; sel.appendChild(opt);
+      });
+    }
+
+    function applyNewSession(nextSession) {
+      session = nextSession;
+      hasVerified = false; verifiedImages = []; updateCompareButtons();
+      if (compareMode.includes("ffmpeg")) setCompareMode("graded");
+      $("#sourceBadge").textContent = session.sourceVideo.split("/").pop();
+      $("#motionPreviewBtn").disabled = session.mode !== "video";
+      renderFrameCards();
+    }
+
+    // ---------------- Wire Events ----------------
+    $$("#uiModeGroup .pill-btn").forEach((btn) => btn.addEventListener("click", () => setUiMode(btn.dataset.mode)));
+
+    $$(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        $$(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $$(".tab-pane").forEach((p) => p.classList.toggle("active", p.dataset.pane === tab));
+        if (tab === "curves") drawCurveEditor();
+      });
+    });
+
+    $$("#frameCountGroup .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const count = Number(btn.dataset.count);
+        $$("#frameCountGroup .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("#framesStage").dataset.count = String(count);
+        if (session.mode === "video" && session.sourceVideo) {
+          const r = await fetch("/api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ videoPath: session.sourceVideo, frames: count }) });
+          const j = await r.json();
+          if (j.ok) applyNewSession(j.session);
+        } else {
+          renderFrameCards();
+        }
+      });
+    });
+
+    $$("#layoutGroup .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#layoutGroup .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("#framesStage").dataset.layout = btn.dataset.layout;
+      });
+    });
+
+    $$("#compareGroup .pill-btn").forEach((btn) => btn.addEventListener("click", () => setCompareMode(btn.dataset.compare)));
+
+    // Hold-for-Original button
+    const holdBtn = $("#holdOrigBtn");
+    const setBypass = (on) => { isBypassed = on; holdBtn.setAttribute("aria-pressed", String(on)); scheduleRender(); };
+    holdBtn.addEventListener("pointerdown", () => setBypass(true));
+    holdBtn.addEventListener("pointerup", () => setBypass(false));
+    holdBtn.addEventListener("pointerleave", () => { if (isBypassed) setBypass(false); });
+
+    $("#surroundSelect").addEventListener("change", () => { document.body.dataset.surround = $("#surroundSelect").value; });
+    $("#toggleScopesBtn").addEventListener("click", () => {
+      const dock = $("#scopesDock");
+      dock.classList.toggle("collapsed");
+      $("#toggleScopesBtn").classList.toggle("active", !dock.classList.contains("collapsed"));
+      if (!dock.classList.contains("collapsed")) updateHealthAndScopes();
+    });
+
+    $("#eyedropBtn").addEventListener("click", () => {
+      isEyedropper = !isEyedropper;
+      $("#eyedropBtn").setAttribute("aria-pressed", String(isEyedropper));
+      $$(".canvas-box").forEach((el) => el.classList.toggle("eyedropper", isEyedropper));
+      if (isEyedropper) showToast("Click a white or gray area on any frame");
+    });
+
+    $("#autoBalanceBtn").addEventListener("click", async () => {
+      const btn = $("#autoBalanceBtn");
+      btn.disabled = true; btn.textContent = "Analyzing frames...";
+      try {
+        const r = await fetch("/api/auto-balance", { method: "POST" });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Auto-balance failed");
+        pushUndo();
+        grade = mergeWithDefault({ ...grade, ...j.patch });
+        activePresetId = "";
+        syncUIFromGrade();
+        scheduleRender(true);
+        const msgEl = $("#autoBalanceMsg");
+        msgEl.textContent = j.summary;
+        msgEl.style.display = "block";
+        showToast("Lighting & color balanced!");
+      } catch (err) {
+        showToast(err.message, 4000);
+      } finally {
+        btn.disabled = false; btn.textContent = "Auto-Fix My Lighting & Color";
+      }
+    });
+
+    $("#easyTuneResetBtn").addEventListener("click", () => {
+      pushUndo();
+      const def = createDefaultGrade();
+      for (const k of ["temp", "tint", "exposure", "contrast", "shadows", "highlights", "vibrance", "sharpen", "vignette", "strength"]) {
+        grade[k] = def[k];
+      }
+      syncUIFromGrade(); scheduleRender(true);
+    });
+
+    $("#undoBtn").addEventListener("click", () => {
+      if (!undoStack.length) return;
+      redoStack.push(cloneGrade(grade)); grade = undoStack.pop();
+      updateHistoryBtns(); syncUIFromGrade(); scheduleRender(true);
+    });
+    $("#redoBtn").addEventListener("click", () => {
+      if (!redoStack.length) return;
+      undoStack.push(cloneGrade(grade)); grade = redoStack.pop();
+      updateHistoryBtns(); syncUIFromGrade(); scheduleRender(true);
+    });
+
+    const resetAll = () => {
+      pushUndo();
+      grade = createDefaultGrade(); activePresetId = "neutral";
+      uploadExternalLutTexture(null);
+      $("#autoBalanceMsg").style.display = "none";
+      syncUIFromGrade(); scheduleRender(true);
+      showToast("Reset back to original");
+    };
+    $("#resetAllBtn").addEventListener("click", resetAll);
+    $("#easyOriginalBtn").addEventListener("click", resetAll);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (e.key === "\\") setBypass(true);
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) $("#redoBtn").click(); else $("#undoBtn").click(); }
+    });
+    window.addEventListener("keyup", (e) => { if (e.key === "\\") setBypass(false); });
+
+    $("#videoSelect").addEventListener("change", async () => {
+      const vp = $("#videoSelect").value;
+      if (!vp) return;
+      const count = Number($("#framesStage").dataset.count || 4);
+      showToast(`Loading frames from ${vp}...`);
+      const r = await fetch("/api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ videoPath: vp, frames: count }) });
+      const j = await r.json();
+      if (j.ok) applyNewSession(j.session);
+      else showToast(j.error || "Failed to load video", 4000);
+    });
+
+    $("#loadPathBtn").addEventListener("click", async () => {
+      const vp = $("#customPathInput").value.trim();
+      if (!vp) return;
+      const count = Number($("#framesStage").dataset.count || 4);
+      const r = await fetch("/api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ videoPath: vp, frames: count }) });
+      const j = await r.json();
+      if (j.ok) { applyNewSession(j.session); showToast(`Loaded ${vp}`); }
+      else showToast(j.error || "Failed to load path", 4000);
+    });
+
+    $("#calibBtn").addEventListener("click", async () => {
+      const r = await fetch("/api/generate-calibration", { method: "POST" });
+      const j = await r.json();
+      if (j.ok) {
+        $("#videoSelect").value = "";
+        applyNewSession(j.session);
+        showToast("Loaded Calibration Charts");
+      }
+    });
+
+    $("#fileInput").addEventListener("change", (e) => handleDroppedFiles(e.target.files));
+    window.addEventListener("dragover", (e) => { e.preventDefault(); $("#dropOverlay").style.display = "flex"; });
+    window.addEventListener("dragleave", (e) => { if (e.relatedTarget === null) $("#dropOverlay").style.display = "none"; });
+    window.addEventListener("drop", (e) => { e.preventDefault(); $("#dropOverlay").style.display = "none"; handleDroppedFiles(e.dataTransfer.files); });
+
+    $("#lutSelect").addEventListener("change", async () => { pushUndo(); grade.lutPath = $("#lutSelect").value; await loadExternalLutByPath(grade.lutPath); });
+    $("#lutPlacementSelect").addEventListener("change", () => { pushUndo(); grade.lutPlacement = $("#lutPlacementSelect").value; scheduleRender(true); });
+    $("#clearLutBtn").addEventListener("click", () => { pushUndo(); grade.lutPath = ""; $("#lutSelect").value = ""; uploadExternalLutTexture(null); scheduleRender(true); });
+    $("#lutFileInput").addEventListener("change", (e) => handleDroppedFiles(e.target.files));
+
+    $("#cmdModeBtn").addEventListener("click", () => { cmdMode = cmdMode === "exact" ? "parametric" : "exact"; updateFfmpegCommandBar(); });
+    $("#copyCmdBtn").addEventListener("click", async () => { await navigator.clipboard.writeText($("#ffmpegCmdBar").textContent); showToast("Copied FFmpeg -vf filter"); });
+    $("#verifyBtn").addEventListener("click", () => verifyWithFfmpeg(false));
+
+    $("#motionPreviewBtn").addEventListener("click", async () => {
+      const btn = $("#motionPreviewBtn");
+      btn.disabled = true; btn.textContent = "Rendering 3s...";
+      try {
+        const r = await fetch("/api/preview-clip", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ grade, slotIndex: focusedSlot }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Could not render clip");
+        $("#motionVideo").src = j.url;
+        $("#motionCaption").textContent = `Rendered 3.0s from ${j.startSec}s in ${j.elapsedMs}ms via exact FFmpeg LUT pipeline.`;
+        $("#motionModal").style.display = "flex";
+      } catch (err) {
+        showToast(err.message, 4000);
+      } finally {
+        btn.disabled = session.mode !== "video"; btn.textContent = "Test 3s Video";
+      }
+    });
+    $("#closeMotionBtn").addEventListener("click", () => { $("#motionVideo").pause(); $("#motionModal").style.display = "none"; });
+
+    $("#targetModeSelect").addEventListener("change", () => {
+      const mode = $("#targetModeSelect").value, slugIn = $("#targetSlugInput");
+      slugIn.style.display = mode === "client" || mode === "project" ? "inline-block" : "none";
+      slugIn.placeholder = mode === "client" ? "client slug (e.g. acme)" : "project slug (e.g. ai-reel)";
+      scheduleDraftSave();
+    });
+    $("#targetSlugInput").addEventListener("input", scheduleDraftSave);
+    $("#notesInput").addEventListener("input", scheduleDraftSave);
+
+    $("#loadSavedSelect").addEventListener("change", async () => {
+      const p = $("#loadSavedSelect").value;
+      if (!p) return;
+      const r = await fetch(`/api/load-grade?path=${encodeURIComponent(p)}`);
+      if (!r.ok) return showToast("Could not load saved grade", 3000);
+      const j = await r.json();
+      pushUndo(); grade = mergeWithDefault(j.params || {}); $("#notesInput").value = j.notes || "";
+      if (grade.lutPath) await loadExternalLutByPath(grade.lutPath).catch(() => {}); else uploadExternalLutTexture(null);
+      syncUIFromGrade(); scheduleRender(true);
+      showToast(`Loaded ${p}`);
+    });
+
+    $("#doneSaveBtn").addEventListener("click", async () => {
+      const btn = $("#doneSaveBtn"), mode = $("#targetModeSelect").value, slug = $("#targetSlugInput").value.trim();
+      btn.disabled = true; btn.textContent = "Saving Look...";
+      try {
+        const r = await fetch("/api/save", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            grade, targetMode: mode,
+            clientSlug: mode === "client" ? slug : "",
+            projectSlug: mode === "project" ? slug : "",
+            notes: $("#notesInput").value,
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Save failed");
+        populateSavedGrades(j.savedGrades);
+        $("#donePaths").innerHTML = `<div>Grade JSON: <b>${j.gradePath}</b></div><div>3D LUT (.cube): <b>${j.cubePath}</b></div><div>FFmpeg -vf: <b>${j.ffmpegFilter}</b></div>`;
+        if (j.previewSheetUrl) { $("#doneSheetImg").src = j.previewSheetUrl; $("#doneSheetImg").style.display = "block"; }
+        else $("#doneSheetImg").style.display = "none";
+        $("#doneModal").style.display = "flex";
+      } catch (err) {
+        showToast(`Save error: ${err.message}`, 4000);
+      } finally {
+        btn.disabled = false; btn.textContent = "Done — Save Grade";
+      }
+    });
+    $("#closeDoneBtn").addEventListener("click", () => { $("#doneModal").style.display = "none"; });
+
+    async function boot() {
+      initPresets(); initColorWheels(); initCurveEditor(); initHslUI(); bindPrimarySliders();
+      const r = await fetch("/api/init");
+      const data = await r.json();
+
+      const vsel = $("#videoSelect");
+      vsel.innerHTML = '<option value="">-- Repo Videos --</option>';
+      (data.videos || []).forEach((v) => { const opt = document.createElement("option"); opt.value = v.path; opt.textContent = `${v.label} (${v.sizeMb} MB)`; vsel.appendChild(opt); });
+      if (data.session?.sourceVideo) vsel.value = data.session.sourceVideo;
+
+      populateLutsDropdown(data.luts);
+      populateSavedGrades(data.savedGrades);
+
+      if (data.defaults) {
+        grade = mergeWithDefault(data.defaults.grade || {});
+        snapshots = data.defaults.snapshots || { A: null, B: null, C: null };
+        refreshSnapshotUI();
+        setUiMode(data.defaults.uiMode || "easy");
+        $("#targetModeSelect").value = data.defaults.targetMode || "default";
+        $("#targetModeSelect").dispatchEvent(new Event("change"));
+        if (data.defaults.clientSlug) $("#targetSlugInput").value = data.defaults.clientSlug;
+        if (data.defaults.projectSlug) $("#targetSlugInput").value = data.defaults.projectSlug;
+        $("#notesInput").value = data.defaults.notes || "";
+        if (grade.lutPath) await loadExternalLutByPath(grade.lutPath).catch(() => {});
+      }
+
+      applyNewSession(data.session);
+      syncUIFromGrade();
+      updateHistoryBtns();
+    }
+
+    boot().catch((err) => { console.error(err); showToast(`Init failed: ${err.message}`, 5000); });
+  </script>
+</body>
+</html>

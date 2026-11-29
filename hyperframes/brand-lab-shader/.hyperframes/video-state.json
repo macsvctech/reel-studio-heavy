@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "historyId": "fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "d4134fab2469c7e5f8402cfbb74cda013cf593354b12251ae804fcf546d4827f",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\d4\\d4134fab2469c7e5f8402cfbb74cda013cf593354b12251ae804fcf546d4827f"
+    },
+    "meta.json": {
+      "hash": "c8e063e3df78f0688b9103eed55a009176eddeb04815e906aa1fdf506386a8ae",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\c8\\c8e063e3df78f0688b9103eed55a009176eddeb04815e906aa1fdf506386a8ae"
+    },
+    "package.json": {
+      "hash": "9b6b95a5b6e64e5f7748e5a22e5400143a25a8acbbeefd277060aba19c07dae4",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\fd661f31-59d3-4da7-ae1c-aa1b9f6ec2bb\\blobs\\9b\\9b6b95a5b6e64e5f7748e5a22e5400143a25a8acbbeefd277060aba19c07dae4"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "aa888a4a-133b-49f6-a097-eb06bfba244c"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "aa888a4a-133b-49f6-a097-eb06bfba244c",
+        "scope": "project",
+        "report": "C:\\Users\\Anshuman\\Desktop\\reel-studio-v2\\hyperframes\\brand-lab-shader\\.hyperframes\\artifacts\\checks\\aa888a4a-133b-49f6-a097-eb06bfba244c.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795639991920,
+        "contentHash": "ec56f06f1fd51ab6238e8569822d624e2cde970446186f51ce2696b2577e2483",
+        "revision": null,
+        "inputFingerprint": "96e7c3af03ae590cbab736802ffe5a67899c9f9e70a5f8a6e8fbf03282b87d3f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "03dfbcbe-08ba-4d99-b690-f9853f0af92d",
+      "completedAt": 1795640037234,
+      "output": "C:\\Users\\Anshuman\\Desktop\\reel-studio-v2\\hyperframes\\brand-lab-shader\\renders\\shader-transition.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "official_templates_repo": "Comfy-Org/workflow_templates",
+  "agent_kit_repo": "SlavaSexton/ComfyUI-Agent-Kit",
+  "workflows": [
+    {
+      "id": "sam3_ben2_cutout",
+      "file": "sam3_ben2_cutout.json",
+      "official_template_ref": "templates/video_segmentation_sam3_ben2",
+      "requires_hf_token": true,
+      "fallback_id": "sam2_ben2_cutout_fallback",
+      "purpose": "Primary talking-head foreground matte extraction (SAM 3.1 + BEN v2 MIT hair refinement) for Clean-Plate compositing."
+    },
+    {
+      "id": "sam2_ben2_cutout_fallback",
+      "file": "sam2_ben2_cutout_fallback.json",
+      "official_template_ref": "templates/video_segmentation_sam2",
+      "requires_hf_token": false,
+      "purpose": "Open-weights fallback when HF_TOKEN is unset: SAM 2.1 hiera_large + BEN v2 MIT hair matting."
+    },
+    {
+      "id": "video_depth_anything",
+      "file": "video_depth_anything.json",
+      "official_template_ref": "templates/video_depth_anything_da3",
+      "requires_hf_token": false,
+      "purpose": "Temporal-consistent 16-bit depth pass (Video Depth Anything / DA3) for lens bokeh & parallax graphics."
+    },
+    {
+      "id": "seedvr2_upscale",
+      "file": "seedvr2_upscale.json",
+      "official_template_ref": "templates/video_upscale_seedvr2",
+      "requires_hf_token": false,
+      "purpose": "1080p/4K restoration ONLY for isolated B-roll or archival clips (never full talking-head VAE passes)."
+    },
+    {
+      "id": "ocio_aces_pass",
+      "file": "ocio_aces_pass.json",
+      "official_template_ref": "templates/color_ocio_aces2",
+      "requires_hf_token": false,
+      "purpose": "OpenColorIO ACES 2.0 / AgX color transform pass for matching 3D/VFX plates to Color Lab grades."
+    }
+  ]
+}

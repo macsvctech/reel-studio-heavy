@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:ital,wght@0,700;1,700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d1f17;
+        --bg-soft: #16241d;
+        --surface: #1a2a22;
+        --ink: #f4f1e1;
+        --sage: #7a9684;
+        --accent: #d3b277;
+        --brass-dark: #9a773c;
+        --forest: #163a2a;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 58%, #0b1912 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 90px;
+      }
+      .card {
+        width: 900px;
+        background: var(--surface);
+        border: 1px solid rgba(122, 150, 132, 0.22);
+        border-radius: 28px;
+        padding: 50px 46px;
+        box-shadow: 0 18px 46px rgba(10, 15, 12, 0.42);
+      }
+      .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #e8a365;
+        margin-bottom: 12px;
+      }
+      .title {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 46px;
+        color: var(--ink);
+        margin-bottom: 36px;
+      }
+      .rows { display: flex; flex-direction: column; gap: 26px; }
+      .row { opacity: 0; transform: translateY(20px); }
+      .row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+      }
+      .name {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 30px;
+        color: var(--ink);
+      }
+      .val {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        position: relative;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--bg);
+        box-shadow: inset 4px 4px 8px #101b15, inset -4px -4px 8px #21352a;
+        border: 1px solid rgba(122, 150, 132, 0.2);
+        padding: 4px;
+      }
+      .fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--forest), var(--sage));
+      }
+      .fill.top {
+        background: linear-gradient(90deg, var(--brass-dark), var(--accent));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <div class="card">
+        <div class="eyebrow">HYPERFRAMES HTML // RANKED BARS</div>
+        <div class="title">Top Reel Retention Drivers</div>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div>
+    <script>
+      const DATA = [
+        { name: "Measured Word Sync", value: 48200, top: true },
+        { name: "50/50 B-Roll Cut", value: 34900, top: false },
+        { name: "Script-Page Quote", value: 24600, top: false },
+        { name: "Brass Stat Card", value: 18900, top: false },
+        { name: "Iris Transition", value: 11400, top: false },
+      ];
+      const maxVal = DATA[0].value;
+      const rowsEl = document.getElementById("rows");
+      const fmt = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      DATA.forEach((d, i) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          '<div class="row-top"><span class="name">' +
+          d.name +
+          '</span><span class="val" id="v' +
+          i +
+          '">0</span></div>' +
+          '<div class="track"><div class="fill ' +
+          (d.top ? "top" : "") +
+          '" id="f' +
+          i +
+          '"></div></div>';
+        rowsEl.appendChild(row);
+
+        const at = 0.1 + i * 0.2;
+        const pct = (d.value / maxVal) * 100;
+        const state = { v: 0 };
+
+        tl.to(row, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at);
+        tl.to("#f" + i, { width: pct + "%", duration: 1.05, ease: "power3.out" }, at + 0.05);
+        tl.to(
+          state,
+          {
+            v: d.value,
+            duration: 1.05,
+            ease: "power3.out",
+            onUpdate: () => {
+              document.getElementById("v" + i).textContent = fmt(Math.round(state.v));
+            },
+          },
+          at + 0.05
+        );
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

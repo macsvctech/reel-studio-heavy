@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Libre+Baskerville:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d1f17;
+        --paper: #f4f1e1;
+        --paper-alt: #eae4ce;
+        --accent: #d3b277;
+        --amber: #e8a365;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 90px;
+      }
+      .scene-a { background: linear-gradient(180deg, #0d1f17 0%, #16241d 100%); color: var(--paper); }
+      .scene-b {
+        background: linear-gradient(180deg, var(--paper) 0%, var(--paper-alt) 100%);
+        color: var(--bg);
+        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      }
+      .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 22px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .scene-a .eyebrow { color: var(--amber); }
+      .scene-b .eyebrow { color: #163a2a; }
+      h1 {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 76px;
+        line-height: 1.15;
+      }
+      h1 em { font-style: italic; }
+      .scene-a h1 em { color: var(--accent); }
+      .scene-b h1 em { color: #163a2a; }
+      .leak {
+        position: absolute;
+        top: -20%;
+        height: 140%;
+        width: 340px;
+        left: -460px;
+        transform: skewX(-14deg);
+        filter: blur(28px);
+        background: linear-gradient(90deg, transparent, rgba(232, 163, 101, 0.72) 30%, #fff7e2 50%, rgba(211, 178, 119, 0.85) 70%, transparent);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <div class="scene scene-a">
+        <div class="eyebrow">HYPERFRAMES HTML // LIGHT LEAK WIPE</div>
+        <h1>Pine <em>Setup</em></h1>
+      </div>
+      <div class="scene scene-b" id="sceneB">
+        <div class="eyebrow">WARM BRASS FILM BURN</div>
+        <h1>Parchment <em>Payoff</em></h1>
+      </div>
+      <div class="leak" id="leak"></div>
+    </div>
+    <script>
+      const state = { p: 0 };
+      const sceneB = document.getElementById("sceneB");
+      const leak = document.getElementById("leak");
+      function render() {
+        const p = state.p;
+        const topX = p * 145 - 5;
+        const botX = p * 145 - 40;
+        sceneB.style.clipPath = `polygon(0 0, ${topX}% 0, ${botX}% 100%, 0 100%)`;
+        leak.style.left = `${(p * 145 - 24) * 10.8}px`;
+      }
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, onUpdate: render });
+      tl.to(state, { p: 1, duration: 1.25, ease: "power3.inOut" }, 0.75);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      render();
+    </script>
+  </body>
+</html>

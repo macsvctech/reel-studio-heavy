@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "id": "ocio_aces_pass",
+    "color_space": "ACES 2.0 / AgX"
+  },
+  "prompt": {
+    "1": {
+      "class_type": "VHS_LoadVideo",
+      "inputs": {
+        "video": "public/broll-ai/clip.mp4",
+        "force_rate": 30,
+        "frame_load_cap": 0
+      }
+    },
+    "2": {
+      "class_type": "OCIOColorTransform",
+      "inputs": {
+        "images": ["1", 0],
+        "src_colorspace": "ACEScg",
+        "dst_colorspace": "sRGB - Display",
+        "view_transform": "AgX - Medium High Contrast"
+      }
+    },
+    "9": {
+      "class_type": "VHS_VideoCombine",
+      "inputs": {
+        "images": ["2", 0],
+        "frame_rate": 30,
+        "format": "video/h264-mp4",
+        "crf": 16,
+        "filename_prefix": "broll-ai/ocio_graded"
+      }
+    }
+  }
+}

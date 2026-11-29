@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "historyId": "e9d66589-af37-4654-b9e8-6debed6aa2bf",
+  "currentRevision": "60e766ce-62bc-4717-93ac-5e8480c1320e",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "a9d99dfcc6c7dd2fee8fb07aa7730e504b1f10562412c4fb889cb0a438c9e8bb",
+      "content": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\e9d66589-af37-4654-b9e8-6debed6aa2bf\\blobs\\a9\\a9d99dfcc6c7dd2fee8fb07aa7730e504b1f10562412c4fb889cb0a438c9e8bb"
+    }
+  },
+  "revisions": {
+    "60e766ce-62bc-4717-93ac-5e8480c1320e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795699042749,
+      "endedAt": 1795699042752,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\e9d66589-af37-4654-b9e8-6debed6aa2bf\\blobs\\25\\25d7a04de2ecbb0b502de66388861fdd59085c630e7a02f103be69440eef6466",
+          "after": "C:\\Users\\Anshuman\\.cache\\hyperframes\\history\\e9d66589-af37-4654-b9e8-6debed6aa2bf\\blobs\\a9\\a9d99dfcc6c7dd2fee8fb07aa7730e504b1f10562412c4fb889cb0a438c9e8bb"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "1b71d2a0-aaf5-488f-a0c0-1943f9a01fd0",
+      "completedAt": 1795699056988,
+      "output": "C:\\Users\\Anshuman\\Desktop\\reel-studio-v2\\out\\studio\\clips\\hf-06.mp4",
+      "status": "completed",
+      "revision": "60e766ce-62bc-4717-93ac-5e8480c1320e"
+    },
+    "retainedRevisions": [
+      "60e766ce-62bc-4717-93ac-5e8480c1320e"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

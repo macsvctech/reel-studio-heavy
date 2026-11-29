@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-revision="__REVISION__" data-fonts="__FONTS__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Archive in Motion · Brand Lab</title>
+  <style>__FONT_CSS__
+__LAB_CSS__</style>
+</head>
+<body>
+  <a class="skip" href="#player">Skip to motion preview</a>
+  <div class="wrap">
+    <header class="mast">
+      <a class="site-signature" href="https://anshuman3kdka.in/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="index-mark"></span> anshuman3kdka.in</a>
+      <nav aria-label="Lab sections"><a href="#audit">Site audit</a><a href="#review">Round notes <span aria-hidden="true">↘</span></a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="lab-title">
+        <div>
+          <p class="eyebrow">Brand Lab · Website studies / Round 01</p>
+          <h1 id="lab-title">Archive in <em>Motion.</em></h1>
+          <p class="lede">What should feel like <em>you</em> every time? Twenty editing decisions drawn from your website. Watch the change, then choose what deserves to recur.</p>
+        </div>
+        <div class="hero-progress">
+          <p class="eyebrow">An unlocked working copy</p>
+          <progress id="round-progress" max="20" value="0" aria-labelledby="progress-label"></progress>
+          <div class="count-line"><span id="progress-label">0 of 20 rated</span><a href="#review">View notes ↘</a></div>
+        </div>
+      </section>
+
+      <noscript><p class="paper-note">Open this file in a browser with JavaScript enabled to play and rate the studies.</p></noscript>
+      <div class="workbench">
+        <aside class="catalog panel" aria-labelledby="catalog-title">
+          <div class="panel-head">
+            <div class="eyebrow">01 / Index</div>
+            <h2 id="catalog-title">Five rooms.</h2>
+            <label class="small-check"><input type="checkbox" id="unrated-only"> Show only unrated</label>
+          </div>
+          <nav id="catalog" class="catalog-scroll" aria-label="Motion studies"></nav>
+        </aside>
+
+        <section class="player panel" id="player" aria-labelledby="player-title">
+          <div class="player-header">
+            <div><h2 class="eyebrow" id="player-title">02 / Motion preview</h2><p id="frame-meta" class="muted tiny">9:16 · 30 fps · silent</p></div>
+            <div class="study-arrows"><button id="previous" type="button" aria-label="Previous study">←</button><button id="next" type="button" aria-label="Next study">→</button></div>
+          </div>
+          <label for="study-select" class="sr-only">Go to a study</label><select id="study-select"></select>
+          <div class="frame-well">
+            <div id="stage" class="stage" role="img" aria-labelledby="study-title" aria-describedby="study-move"></div>
+          </div>
+          <div class="transport" role="group" aria-label="Frame controls">
+            <div class="transport-main">
+              <button id="play" class="primary play" type="button" aria-controls="stage">Play study</button>
+              <button id="back-frame" type="button" aria-label="Back one frame">−1f</button>
+              <button id="forward-frame" type="button" aria-label="Forward one frame">+1f</button>
+              <output id="frame-readout" for="scrub" aria-live="off" class="frame-readout">f000 / 107</output>
+            </div>
+            <div class="timeline">
+              <label for="scrub" class="sr-only">Seek to frame</label>
+              <input type="range" id="scrub" min="0" max="107" value="0" step="1" aria-controls="stage">
+              <div class="cue-points" aria-hidden="true"><i class="cue-point"></i><i class="hold-point"></i></div>
+            </div>
+            <div class="transport-anchors"><div class="jumps" role="group" aria-label="Compare states">
+              <button id="setup" type="button" title="Go to the opening frame" aria-label="Go to setup frame" aria-controls="stage">Setup</button>
+              <button id="change" type="button" title="Go to the change cue" aria-label="Go to change cue frame" aria-controls="stage">Change</button>
+              <button id="hold" type="button" title="Go to the settled frame" aria-label="Go to settled hold frame" aria-controls="stage">Hold</button>
+            </div><label class="small-check safe-check"><input type="checkbox" id="safe-crop"> 4:5 safe area</label></div>
+          </div>
+        </section>
+
+        <section class="decision panel" aria-labelledby="study-title">
+          <div id="study-chapter" class="eyebrow">03 / Doorway</div>
+          <h2 id="study-title" tabindex="-1">One Word of Gold</h2>
+          <p class="study-type" id="study-type"></p>
+          <p id="study-move" class="study-move"></p>
+          <div class="decision-divider"></div>
+          <div id="study-question" class="question"></div>
+          <div id="ratings" class="ratings" role="group" aria-labelledby="study-question">
+            <button type="button" data-rating="Keep" aria-pressed="false">Keep</button>
+            <button type="button" data-rating="Maybe" aria-pressed="false">Maybe</button>
+            <button type="button" data-rating="Drop" aria-pressed="false">Drop</button>
+          </div>
+          <div class="rating-options">
+            <label id="scope-wrap" hidden>Use it <select id="scope"><option value="conditional">only when it fits</option><option value="default">as a default</option></select></label>
+            <button type="button" id="clear-rating" class="text-button" hidden>Clear choice</button>
+          </div>
+          <label for="study-note" class="eyebrow note-label">Note for this study</label>
+          <textarea id="study-note" rows="3" maxlength="1400" placeholder="Where would you use it, or what would you change?"></textarea>
+          <div class="site-evidence">
+            <p class="eyebrow">Drawn from</p>
+            <a id="study-link" href="https://anshuman3kdka.in/" target="_blank" rel="noopener noreferrer"></a>
+            <p id="site-fact"></p>
+          </div>
+          <details class="handoff">
+            <summary>When to use it · heavy workflow</summary>
+            <p id="study-use"></p><p id="study-handoff"></p>
+          </details>
+        </section>
+      </div>
+
+      <section class="audit section" id="audit" aria-labelledby="audit-title">
+        <div class="section-header"><p class="eyebrow">04 / Design evidence</p><h2 id="audit-title">What the site actually does.</h2>
+          <p class="section-lede">Large type invites. Smaller type gets out of the way and lets you read. A collection, a personal detail, and a factual answer each have their own rhythm.</p></div>
+        <div class="audit-modes" id="audit-modes"></div>
+        <div class="type-and-color">
+          <div class="panel field-note"><p class="eyebrow">Typography &amp; timing</p><h3>Words that <em>stay.</em></h3>
+            <p>Libre Baskerville makes the entrance. Source Serif 4 carries the read. On the site, the 80px hero sample used tight tracking and a 0.98 line height; its 16px reading type used a 1.85 line height.</p>
+            <p>The site's quick moves take about 320–520 ms. These studies translate that ease into frame cues and hold the result long enough to read. They don't copy page navigation or invent an audio style.</p>
+            <p id="font-status" class="muted tiny"></p>
+          </div>
+          <div class="panel field-note"><p class="eyebrow">Sampled site colors</p><h3>Gold is a verb, not a wash.</h3>
+            <div class="swatches" id="swatches" aria-label="Site color tokens"></div>
+            <p>Dark surfaces separate by light and shadow. Ivory carries copy. Brass is reserved for a turn, a selected detail, or a useful mark.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section round panel" id="review" aria-labelledby="round-title">
+        <div><p class="eyebrow">05 / Round 01 handoff</p><h2 id="round-title">Keep the decisions, not the effects.</h2>
+          <p class="section-lede">Keep can mean default or situational. Maybe is a rebuild, not a yes. Drop stays on the record so it doesn't return under a different name.</p></div>
+        <div id="round-tally" class="tally" aria-live="off"></div>
+        <label class="eyebrow note-label" for="round-note">Note for the whole style</label>
+        <textarea id="round-note" rows="3" maxlength="5000" placeholder="What feels like your site? What should never carry over to a reel?"></textarea>
+        <div class="round-actions">
+          <button class="primary" type="button" id="download">Download round notes</button>
+          <button type="button" id="import">Import this revision’s notes</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+          <span id="storage-status" class="muted tiny"></span>
+        </div>
+        <p id="review-status" class="tiny" role="status"></p>
+        <p class="muted tiny revision">Nothing is submitted from this page. Send back the JSON when you’re ready. · Build <code id="revision"></code></p>
+      </section>
+    </main>
+    <footer><span>ARCHIVE IN MOTION · DECISIONS BEFORE RENDERS</span><a href="#lab-title">Back to top ↑</a></footer>
+  </div>
+  <script type="application/json" id="font-licenses">__FONT_LICENSES__</script>
+  <script>__LAB_JS__</script>
+</body>
+</html>

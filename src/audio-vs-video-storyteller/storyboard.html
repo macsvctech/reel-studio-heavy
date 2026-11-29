@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which One Would You Stop Watching? · Storyboard</title>
+<style>
+  :root{color-scheme:dark;--pine:#0d1f17;--surface:#1a2a22;--paper:#f4f1e1;--sage:#b3c2b5;--brass:#d3b277;--line:#40594b}
+  *{box-sizing:border-box}body{margin:0;background:var(--pine);color:var(--paper);font:16px/1.55 system-ui,sans-serif}
+  main{max-width:1160px;margin:auto;padding:28px clamp(17px,5vw,60px) 60px}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:.25em 0}h1{font-size:clamp(36px,7vw,75px);max-width:18ch}h2{font-size:34px}p{margin:.45em 0 1em;max-width:72ch}
+  .tag,small{font:600 12px/1.5 ui-monospace,monospace;color:var(--brass);letter-spacing:.09em;text-transform:uppercase}.muted,summary{color:var(--sage)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:start}.panel,article,details{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}.player{text-align:center}.player video{display:block;height:min(66vh,660px);max-width:100%;margin:auto;aspect-ratio:9/16;background:#080e0b}.player button{margin-top:12px}
+  .jump{display:grid;gap:6px}.jump button{text-align:left}.jump small{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px;margin:16px 0}.heading{margin-top:42px}.choices{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  button,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--pine);padding:7px 10px}button,summary{cursor:pointer}button:hover,button:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}button[aria-pressed=true],#submit{background:var(--brass);color:var(--pine);font-weight:700}textarea{width:100%;min-height:80px;resize:vertical}a{color:var(--brass)}
+  #study{display:block;border:0;width:min(100%,260px);aspect-ratio:9/16;margin:12px auto}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style>
+<main>
+  <span class="tag">Storyboard / Round 1 / 9:16 · 30 fps</span>
+  <h1>Which One Would You Stop Watching?</h1>
+  <p>Start with the question and a real frame from the demo. Hear the two original clips back to back. Then try the eyes-closed test yourself.</p>
+  <p class="muted">Listen with sound on. No added music, effects, or leveling over the source comparisons. This is a watermarked review cut.</p>
+  <section class="layout" id="watch" aria-label="Playback">
+    <div class="panel player"><video id="movie" src="preview.mp4" controls playsinline preload="metadata" aria-label="Full reel preview"></video><button id="full">Play full cut</button><p id="playing" class="tag" role="status">Full cut</p></div>
+    <div class="panel jump" id="jump"><span class="tag">Jump to a beat</span></div>
+  </section>
+  <h2 class="heading">Rate the beats</h2><p class="muted" id="progress" role="status"></p><section class="cards" id="beats"></section>
+  <h2 class="heading">Brand & motion</h2>
+  <div class="cards">
+    <article><span class="tag">Locked kit</span><h3>Deep pine / parchment / brass</h3><p>Short phrase captions in Inter, subtle editorial framing, no logo opener. The review watermark stays on.</p><button id="brand">See captions in context</button></article>
+    <article><span class="tag">Remotion / RVE</span><h3>Editorial lower third</h3><p>Optional: call out the quiet-room tip without introducing a new prop. Rate it in your overall notes.</p><button id="rule">Play motion study</button></article>
+    <article><span class="tag">HyperFrames / RVE</span><h3>Hand-drawn callout</h3><p>Optional motion study, not layered over the proof. Use this only if it draws attention to real footage better than a cut.</p><button id="callout">Play study</button><iframe id="study" title="Optional hand-drawn callout" sandbox="allow-scripts" hidden></iframe></article>
+  </div>
+  <div class="panel" id="review"><label for="general"><b>Notes for the whole reel</b></label><textarea id="general" maxlength="5000" placeholder="What would you keep, change, or cut?"></textarea><div class="choices"><button id="submit">Submit review</button><button id="download">Download notes</button></div><p id="status" role="status"></p></div>
+  <p class="muted"><small>Preview score: <a href="https://www.jamendo.com/track/1640794">The darkest hour — zero-project</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · excerpt, faded under narration.</small></p>
+</main>
+<script type="application/json" id="plan">__STORYBOARD_BEATS__</script>
+<script>
+  const beats=JSON.parse(document.querySelector('#plan').textContent), project='audio-vs-video-storyteller';
+  const $=id=>document.getElementById(id), movie=$('movie');
+  const key=project+':round1'; let notes={};
+  try {notes=JSON.parse(localStorage.getItem(key)||'{}')||{}} catch {}
+  const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n};
+  function play(beat){movie.src=beat?'storyboard-clips/beat-'+beat.id+'.mp4':'preview.mp4';$('playing').textContent=beat?beat.title+' · f'+beat.from+'–'+(beat.to-1):'Full cut';$('watch').scrollIntoView({block:'start'});movie.play().catch(()=>{});}
+  const controls=[];
+  function sync(){$('progress').textContent=beats.filter(b=>notes[b.id]?.rating).length+' of '+beats.length+' rated';for(const [button,id,rating] of controls)button.setAttribute('aria-pressed',String(notes[id]?.rating===rating));try{localStorage.setItem(key,JSON.stringify(notes))}catch{}}
+  for(const b of beats){
+    const label='f'+b.from+'–'+(b.to-1)+' · '+(b.from/30).toFixed(2)+'s';
+    const jump=add($('jump'),'button',b.title);add(jump,'small',label);jump.onclick=()=>play(b);
+    const card=add($('beats'),'article');add(card,'div',label,'tag');add(card,'h3',b.title);add(card,'p',b.note);const group=add(card,'div',null,'choices');
+    const p=add(group,'button','Play');p.onclick=()=>play(b);
+    for(const rating of ['Keep','Maybe','Drop']){const button=add(group,'button',rating);controls.push([button,b.id,rating]);button.onclick=()=>{notes[b.id]={...notes[b.id],rating:notes[b.id]?.rating===rating?'':rating};sync()}}
+    const field=add(card,'textarea');field.setAttribute('aria-label','Notes for '+b.title);field.placeholder='Notes';field.maxLength=2000;field.value=notes[b.id]?.note||'';field.oninput=()=>{notes[b.id]={...notes[b.id],note:field.value};sync()};
+  }
+  $('full').onclick=()=>play();$('brand').onclick=()=>play(beats[0]);$('rule').onclick=()=>{movie.src='storyboard-clips/rule-study.mp4';$('playing').textContent='Optional editorial lower third';$('watch').scrollIntoView({block:'start'});movie.play().catch(()=>{})};
+  $('callout').onclick=()=>{const study=$('study');study.src='hyperframes-callout.html';study.hidden=false};
+  $('general').value=notes.general||'';$('general').oninput=()=>{notes.general=$('general').value;sync()};
+  const data=()=>({project,round:1,general:notes.general||'',beats:Object.fromEntries(beats.map(b=>[b.id,{title:b.title,rating:notes[b.id]?.rating||'',note:notes[b.id]?.note||''}]))});
+  $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));a.download=project+'-round1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  $('submit').onclick=async()=>{const button=$('submit');button.disabled=true;try{const r=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data())});if(!r.ok)throw Error();$('status').textContent='Review saved. This session will close.'}catch{button.disabled=false;$('status').textContent='Could not submit. Download your notes to keep them.'}};
+  sync();
+</script>
+</html>

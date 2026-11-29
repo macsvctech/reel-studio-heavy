@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "id": "seedvr2_upscale",
+    "clean_plate_note": "Use ONLY on isolated B-roll or archival clips; never pass clean talking-head takes through a generative VAE."
+  },
+  "prompt": {
+    "1": {
+      "class_type": "VHS_LoadVideo",
+      "inputs": {
+        "video": "public/broll-ai/clip.mp4",
+        "force_rate": 30,
+        "frame_load_cap": 0
+      }
+    },
+    "2": {
+      "class_type": "SeedVR2VideoUpscaler",
+      "inputs": {
+        "images": ["1", 0],
+        "target_short_edge": 1080,
+        "preserve_grain": 0.15
+      }
+    },
+    "9": {
+      "class_type": "VHS_VideoCombine",
+      "inputs": {
+        "images": ["2", 0],
+        "frame_rate": 30,
+        "format": "video/h264-mp4",
+        "crf": 16,
+        "filename_prefix": "broll-ai/upscaled"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d1f17;
+        --bg-soft: #16241d;
+        --surface: #1a2a22;
+        --ink: #f4f1e1;
+        --sage: #7a9684;
+        --accent: #d3b277;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 58%, #0b1912 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 90px;
+      }
+      .card {
+        position: relative;
+        width: 900px;
+        background: var(--surface);
+        border: 1px solid rgba(122, 150, 132, 0.24);
+        border-radius: 28px;
+        padding: 62px 52px;
+        box-shadow: 0 18px 46px rgba(10, 15, 12, 0.42);
+      }
+      .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 21px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #e8a365;
+        margin-bottom: 16px;
+      }
+      .headline {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 54px;
+        line-height: 1.32;
+        color: var(--ink);
+        margin-bottom: 36px;
+      }
+      .focus-word {
+        position: relative;
+        display: inline-block;
+        color: var(--accent);
+        font-style: italic;
+        padding: 2px 14px;
+      }
+      .note {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 23px;
+        color: var(--sage);
+      }
+      .draw-svg {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <div class="card">
+        <div class="eyebrow">HYPERFRAMES // HAND-DRAWN CALLOUT</div>
+        <div class="headline">
+          Hold viewers past <span class="focus-word" id="target">3.0 sec</span> before the cut.
+        </div>
+        <div class="note">Transparent MOV layer · composites cleanly over talking head</div>
+      </div>
+
+      <svg class="draw-svg" viewBox="0 0 1080 1920">
+        <path
+          id="circlePath"
+          fill="none"
+          stroke="#d3b277"
+          stroke-width="6"
+          stroke-linecap="round"
+          pathLength="1000"
+          stroke-dasharray="1000"
+          stroke-dashoffset="1000"
+        />
+        <path
+          id="arrowStem"
+          fill="none"
+          stroke="#e8a365"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          pathLength="1000"
+          stroke-dasharray="1000"
+          stroke-dashoffset="1000"
+        />
+        <path
+          id="arrowHead"
+          fill="none"
+          stroke="#e8a365"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          pathLength="1000"
+          stroke-dasharray="1000"
+          stroke-dashoffset="1000"
+        />
+      </svg>
+    </div>
+    <script>
+      function layoutCallout() {
+        const r = document.getElementById("target").getBoundingClientRect();
+        const cx = (r.left + r.right) / 2;
+        const cy = (r.top + r.bottom) / 2;
+        const rx = r.width * 0.58;
+        const ry = r.height * 0.64;
+
+        const circleD =
+          `M ${cx - rx * 0.2} ${cy - ry} ` +
+          `C ${cx + rx * 0.75} ${cy - ry * 1.12}, ${cx + rx * 1.18} ${cy - ry * 0.35}, ${cx + rx} ${cy + ry * 0.15} ` +
+          `C ${cx + rx * 0.85} ${cy + ry * 1.08}, ${cx - rx * 0.72} ${cy + ry * 1.12}, ${cx - rx * 0.96} ${cy + ry * 0.25} ` +
+          `C ${cx - rx * 1.12} ${cy - ry * 0.55}, ${cx - rx * 0.4} ${cy - ry * 0.98}, ${cx + rx * 0.25} ${cy - ry * 0.92}`;
+        document.getElementById("circlePath").setAttribute("d", circleD);
+
+        const tipX = cx + 8;
+        const tipY = cy - ry - 18;
+        const startX = cx - 220;
+        const startY = tipY - 140;
+        document.getElementById("arrowStem").setAttribute("d", `M ${startX} ${startY} Q ${cx - 95} ${tipY - 130}, ${tipX} ${tipY}`);
+        document.getElementById("arrowHead").setAttribute("d", `M ${tipX - 34} ${tipY - 12} L ${tipX + 4} ${tipY + 3} L ${tipX - 8} ${tipY - 36}`);
+      }
+
+      layoutCallout();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(layoutCallout);
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#arrowStem", { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 0.2);
+      tl.to("#arrowHead", { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, 0.68);
+      tl.to("#circlePath", { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 0.85);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

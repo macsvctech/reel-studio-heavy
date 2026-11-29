@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "color_management": "AgX / OpenColorIO",
+    "film_transparent": true,
+    "allowed_plate_containers": ["mov_prores_4444", "webm_vp9_rgba"],
+    "forbidden_plate_containers": ["mp4_h264_opaque"]
+  },
+  "qc_protocol": {
+    "samples": 64,
+    "safe_band_y": [285, 1635],
+    "max_passes": 3
+  },
+  "rigs": [
+    {
+      "id": "glass_stat_card",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/glass_stat_card.blend",
+      "hdri": "studio_small_09_4k.exr",
+      "materials": ["DispersionGlass", "BrushedBrass", "ParchmentInk"],
+      "params": {
+        "metric": "94%",
+        "label": "CLEAN RETENTION"
+      }
+    },
+    {
+      "id": "editorial_3d_callout",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/editorial_3d_callout.blend",
+      "hdri": "photo_studio_loft_hall_4k.exr",
+      "materials": ["EditorialStone", "BrushedBrass", "ParchmentInk"],
+      "params": {
+        "title": "THE REAL SHIFT",
+        "subtitle": "01 / STUDIO PROOF"
+      }
+    },
+    {
+      "id": "luxury_spatial_title",
+      "blend_file": "heavy-stack-cloud-only/templates/rigs/luxury_spatial_title.blend",
+      "hdri": "moonless_golf_4k.exr",
+      "materials": ["BrushedBrass", "ParchmentInk"],
+      "params": {
+        "eyebrow": "REEL STUDIO",
+        "title": "BUILT IN SILENCE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "id": "video_depth_anything",
+    "requires_hf_token": false
+  },
+  "prompt": {
+    "1": {
+      "class_type": "VHS_LoadVideo",
+      "inputs": {
+        "video": "public/recordings/take.mp4",
+        "force_rate": 30,
+        "frame_load_cap": 0
+      }
+    },
+    "2": {
+      "class_type": "VideoDepthAnythingProcess",
+      "inputs": {
+        "model": "Video-Depth-Anything-Large",
+        "secondary_refiner": "Depth-Anything-3",
+        "images": ["1", 0],
+        "temporal_consistency": true
+      }
+    },
+    "9": {
+      "class_type": "VHS_VideoCombine",
+      "inputs": {
+        "images": ["2", 0],
+        "frame_rate": 30,
+        "format": "video/h264-mp4",
+        "crf": 14,
+        "filename_prefix": "mattes/speaker_depth"
+      }
+    }
+  }
+}
